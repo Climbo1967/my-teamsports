@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { coachFillIns } from "@/lib/coachEmailPlan";
+import { coachFillIns, groupEmailLog } from "@/lib/coachEmailPlan";
 import { loadCoachSnapshot } from "@/lib/coachEmail";
 import { loadAiUseRows } from "@/lib/aiUse";
 import { summarizeAiUse } from "@/lib/aiUseSummary";
@@ -52,11 +52,13 @@ export default async function AdminPage() {
     }
     const { data: log } = await admin
       .from("coach_emails")
-      .select("id, email, kind, subject, status, created_at")
+      .select("id, email, kind, subject, status, created_at, provider_id")
       .neq("status", "seeded")
       .order("created_at", { ascending: false })
-      .limit(100);
-    emailLog = log || [];
+      .limit(300);
+    // One line per email, not per log row (a combined trial note logs a row
+    // per trial). 300 rows is enough to fill the 100 lines shown.
+    emailLog = groupEmailLog(log || [], 100);
 
     const use = await loadAiUseRows(admin);
     if (use.ok) {
