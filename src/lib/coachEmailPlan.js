@@ -424,3 +424,30 @@ export function planLifecycle(snapshot, { now = new Date() } = {}) {
 export function coachEmailFooter(token) {
   return `My-Team Sports · my-teamsports.com\nUnsubscribe from these emails: ${unsubscribeLinks(token).page}`;
 }
+
+// ---------- admin sent log ----------
+
+// One email can leave several rows in coach_emails: a trial note that covers a
+// team's season trial and its AI trial is ONE message, logged once per trial
+// (each row is that trial's "already told them" marker). The admin list showed
+// such a message two or three times and its count was inflated. Rows that
+// share a provider id and an address are the same message: keep the first one
+// (rows arrive newest first) and note how many it covers. A row with no
+// provider id stands alone.
+export function groupEmailLog(rows, limit = 100) {
+  const byMessage = new Map();
+  const out = [];
+  for (const r of rows || []) {
+    const key = r.provider_id ? `${r.provider_id}|${String(r.email || "").toLowerCase()}` : `row:${r.id}`;
+    const seen = byMessage.get(key);
+    if (seen) {
+      seen.covers += 1;
+      if (r.status === "failed") seen.status = "failed";
+      continue;
+    }
+    const entry = { id: r.id, email: r.email, kind: r.kind, subject: r.subject, status: r.status, created_at: r.created_at, covers: 1 };
+    byMessage.set(key, entry);
+    out.push(entry);
+  }
+  return out.slice(0, limit);
+}
