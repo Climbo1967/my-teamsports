@@ -52,7 +52,7 @@ export async function POST(request) {
   }
 
   // Notify the support inbox; a reply goes straight back to the coach.
-  await sendEmail({
+  const mail = await sendEmail({
     to: SUPPORT_INBOX,
     replyTo: user.email,
     subject: `[Support] ${cleanSubject}`,
@@ -63,6 +63,12 @@ export async function POST(request) {
       footer: `From ${coachName ? coachName + " " : ""}${user.email}${teamName ? " · " + teamName : ""} — reply to this email to respond directly.`,
     }),
   });
+  // The ticket is already saved and shows in the admin Support list, so the
+  // coach still gets a success. A failed notice must not be silent, though:
+  // without this line nobody would know the inbox never heard about it.
+  if (!mail?.ok) {
+    console.error(`[support] notification email failed (ticket saved) for coach ${user.id}: ${mail?.error || "unknown error"}`);
+  }
 
   return NextResponse.json({ ok: true });
 }
