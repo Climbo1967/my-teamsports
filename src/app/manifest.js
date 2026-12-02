@@ -3,7 +3,7 @@ export default function manifest() {
     name: "My-Team Sports",
     short_name: "My-Team",
     description:
-      "Your team's roster, schedule, live scores, stats, photos and film — free, no app store needed.",
+      "Your team's roster, schedule, live scoring, stats, playbook, photos and film in one place. Parents need no app and no account.",
     start_url: "/",
     display: "standalone",
     orientation: "portrait",
