@@ -96,7 +96,13 @@ export default async function TeamManageLayout({ children, params }) {
       <TeamTabs teamId={team.id} showBoard={team.board_enabled} />
 
       <div className="mt-8">
-        <BillingGate teamId={team.id} expired={!access.active}>
+        {/* trialOnly: never had a Season Pass and not a league team, so the
+            lock card says the free trial ended instead of "expired / renew". */}
+        <BillingGate
+          teamId={team.id}
+          expired={!access.active}
+          trialOnly={!team.paid_through && !team.league_id}
+        >
           {children}
         </BillingGate>
       </div>
