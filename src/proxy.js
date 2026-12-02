@@ -15,9 +15,26 @@ import { createServerClient } from "@supabase/ssr";
 
 const AUTH_COOKIE = /^sb-.*-auth-token/;
 
+// A logged-out visit to a dashboard page is almost always a link in one of our
+// emails ("add your next game", Support). Send it to the login page and carry
+// the destination along, so the coach lands on that page after logging in
+// instead of on the dashboard home. Plain /dashboard needs no destination.
+function loginRedirect(request) {
+  const { pathname, search } = request.nextUrl;
+  const url = request.nextUrl.clone();
+  url.pathname = "/login";
+  url.search = "";
+  if (pathname !== "/dashboard") url.searchParams.set("next", pathname + search);
+  return NextResponse.redirect(url);
+}
+
 export async function proxy(request) {
+  const { pathname } = request.nextUrl;
+  const dashboardPage =
+    request.method === "GET" && (pathname === "/dashboard" || pathname.startsWith("/dashboard/"));
+
   const hasSession = request.cookies.getAll().some((c) => AUTH_COOKIE.test(c.name));
-  if (!hasSession) return NextResponse.next();
+  if (!hasSession) return dashboardPage ? loginRedirect(request) : NextResponse.next();
 
   let response = NextResponse.next({ request });
   try {
@@ -43,7 +60,14 @@ export async function proxy(request) {
     // access token has expired, which is what triggers setAll above. The
     // result is not used or trusted here: each page still runs its own
     // getUser(), so this costs nothing extra while the token is valid.
-    await supabase.auth.getSession();
+    const { data, error } = await supabase.auth.getSession();
+    // A cookie that holds no session at all (signed out elsewhere, or junk):
+    // same treatment as no cookie. A refresh that failed is left to the page.
+    if (dashboardPage && !error && !data?.session) {
+      const redirect = loginRedirect(request);
+      response.cookies.getAll().forEach((c) => redirect.cookies.set(c));
+      return redirect;
+    }
   } catch {
     // Never block a page over a refresh problem (missing env, Supabase down,
     // malformed cookie); the page's own auth check still decides what the
