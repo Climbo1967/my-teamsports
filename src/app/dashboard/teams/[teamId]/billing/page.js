@@ -151,6 +151,12 @@ export default function BillingPage({ params }) {
               {" "}— ends {new Date(access.trialEndsAt).toLocaleDateString("en-US", { month: "short", day: "numeric" })}.
               Buy the Season Pass to keep coaching without interruption.
             </p>
+          ) : !team.paid_through && !team.league_id ? (
+            // Never had a Season Pass: the free trial ended, nothing "expired".
+            <p className="text-slate-300">
+              <span className="text-red-400 font-semibold">Free trial ended</span>
+              {" "}— your team site is still live for parents, but coach tools are locked until you get the Season Pass.
+            </p>
           ) : (
             <p className="text-slate-300">
               <span className="text-red-400 font-semibold">Expired</span>
