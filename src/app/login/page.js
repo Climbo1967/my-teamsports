@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import Turnstile, { captchaEnabled } from "@/components/Turnstile";
+import { safeDashboardNext } from "@/lib/authText";
 
 export default function LoginPage() {
   return (
@@ -18,6 +19,9 @@ function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const message = searchParams.get("message");
+  // Set when a logged-out coach opened a dashboard link (usually from one of
+  // our emails): after logging in they go to that page, not the dashboard home.
+  const next = safeDashboardNext(searchParams.get("next"));
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
@@ -48,7 +52,7 @@ function LoginForm() {
       return;
     }
 
-    router.push("/dashboard");
+    router.push(next || "/dashboard");
     router.refresh();
   }
 
@@ -75,6 +79,11 @@ function LoginForm() {
         </Link>
         <div className="bg-white/[0.04] border border-white/[0.08] rounded-2xl p-8">
           <h1 className="text-2xl font-bold text-center mb-6">COACH LOGIN</h1>
+          {next && !message && !error && (
+            <div className="bg-white/[0.04] border border-white/[0.08] rounded-lg px-4 py-3 text-sm text-slate-400 mb-4">
+              Log in and we&apos;ll take you straight to the page you opened.
+            </div>
+          )}
           {message === "email_confirmed_login" && !error && (
             <div className="bg-green-500/10 border border-green-500/30 rounded-lg px-4 py-3 text-sm text-[var(--color-accent-green)] mb-4">
               ✓ Your email is confirmed — just log in below.
