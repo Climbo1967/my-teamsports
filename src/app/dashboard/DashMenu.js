@@ -45,6 +45,13 @@ export default function DashMenu({ isAdmin, hasLeagues = false, email }) {
               🛡️ Admin
             </Link>
           ) : null}
+          <Link
+            href="/dashboard/support"
+            onClick={() => setOpen(false)}
+            className="py-3 text-sm font-medium text-slate-300 hover:text-white transition-colors border-b border-white/5"
+          >
+            🛟 Support
+          </Link>
           <div className="py-3 text-xs text-slate-500 border-b border-white/5">{email}</div>
           <div className="py-3">
             <LogoutButton />
