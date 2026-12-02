@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import Turnstile, { captchaEnabled } from "@/components/Turnstile";
+import { PASSWORD_HINT, friendlyAuthError } from "@/lib/authText";
 
 /**
  * Signup attribution. Captured into auth metadata at sign-up; the
@@ -43,6 +44,7 @@ export default function SignupPage() {
   const [existingAccount, setExistingAccount] = useState(false);
   const [captchaToken, setCaptchaToken] = useState(null);
   const [captchaReset, setCaptchaReset] = useState(0);
+  const [resendState, setResendState] = useState("idle"); // idle | sending | sent | failed
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -64,7 +66,7 @@ export default function SignupPage() {
 
     if (signUpError) {
       setCaptchaReset((n) => n + 1); // tokens are single-use
-      setError(signUpError.message);
+      setError(friendlyAuthError(signUpError.message));
       return;
     }
 
@@ -80,12 +82,38 @@ export default function SignupPage() {
 
     // If email confirmation is enabled, there's no session yet
     if (!data.session) {
+      setResendState("idle");
+      setCaptchaToken(null); // the sign-up used it; the next screen gets its own
       setNeedsConfirm(true);
       return;
     }
 
     router.push("/dashboard");
     router.refresh();
+  }
+
+  // The "check your email" screen used to be a dead end: no way to ask for the
+  // email again, and a mistyped address meant starting over from nothing.
+  async function resendConfirmation() {
+    setResendState("sending");
+    const supabase = createClient();
+    const { error: resendError } = await supabase.auth.resend({
+      type: "signup",
+      email,
+      options: { captchaToken: captchaToken || undefined },
+    });
+    setCaptchaReset((n) => n + 1); // tokens are single-use
+    setResendState(resendError ? "failed" : "sent");
+  }
+
+  // Back to the form with everything still filled in, so only the address
+  // needs fixing.
+  function fixAddress() {
+    setNeedsConfirm(false);
+    setResendState("idle");
+    setError(null);
+    setCaptchaToken(null);
+    setCaptchaReset((n) => n + 1);
   }
 
   if (needsConfirm) {
@@ -100,6 +128,41 @@ export default function SignupPage() {
           <p>📬 Don&apos;t see it? <span className="text-white">Check your spam or Promotions folder.</span></p>
           <p>📱 The link works from <span className="text-white">any device</span> — phone or computer.</p>
         </div>
+        <div className="bg-white/[0.04] border border-white/[0.08] rounded-lg px-4 py-3 mt-3 text-sm text-slate-400 text-left space-y-2">
+          {resendState === "sent" ? (
+            <p className="text-[var(--color-accent-green)]">
+              Sent again to <span className="font-semibold">{email}</span>. Give it a couple of minutes, and check spam.
+            </p>
+          ) : (
+            <>
+              <p>
+                Still nothing after a few minutes?{" "}
+                <button
+                  type="button"
+                  onClick={resendConfirmation}
+                  disabled={resendState === "sending" || (captchaEnabled && !captchaToken)}
+                  className="text-[var(--color-accent-blue)] font-medium hover:underline disabled:opacity-50"
+                >
+                  {resendState === "sending" ? "Sending..." : "Send it again"}
+                </button>
+              </p>
+              {resendState === "failed" && (
+                <p className="text-red-400">Could not send. Wait a minute and try again.</p>
+              )}
+              <Turnstile onToken={setCaptchaToken} resetSignal={captchaReset} />
+            </>
+          )}
+          <p>
+            Typed the wrong address?{" "}
+            <button
+              type="button"
+              onClick={fixAddress}
+              className="text-[var(--color-accent-blue)] font-medium hover:underline"
+            >
+              Go back and fix it
+            </button>
+          </p>
+        </div>
         <p className="text-slate-500 text-sm text-center mt-5">
           Already confirmed?{" "}
           <Link href="/login" className="text-[var(--color-accent-blue)] hover:underline">Log in</Link>
@@ -113,7 +176,7 @@ export default function SignupPage() {
       <form onSubmit={handleSubmit} className="space-y-4">
         <Field label="Your Name" type="text" value={fullName} onChange={setFullName} placeholder="Coach Smith" required />
         <Field label="Email" type="email" value={email} onChange={setEmail} placeholder="you@example.com" required />
-        <Field label="Password" type="password" value={password} onChange={setPassword} placeholder="At least 6 characters" required minLength={6} />
+        <Field label="Password" type="password" value={password} onChange={setPassword} placeholder="At least 6 characters" required minLength={6} hint={PASSWORD_HINT} />
         <Turnstile onToken={setCaptchaToken} resetSignal={captchaReset} />
         {error && <p className="text-red-400 text-sm">{error}</p>}
         {existingAccount && (
@@ -162,7 +225,7 @@ function AuthShell({ title, subtitle, children }) {
   );
 }
 
-function Field({ label, type, value, onChange, placeholder, required, minLength }) {
+function Field({ label, type, value, onChange, placeholder, required, minLength, hint }) {
   // Label tied to the input (screen readers, tapping the label to focus).
   const id = `signup-${label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
   return (
@@ -176,8 +239,10 @@ function Field({ label, type, value, onChange, placeholder, required, minLength 
         placeholder={placeholder}
         required={required}
         minLength={minLength}
+        aria-describedby={hint ? `${id}-hint` : undefined}
         className="w-full bg-white/[0.05] border border-white/[0.1] rounded-lg px-4 py-3 text-white placeholder:text-slate-600 focus:outline-none focus:border-[var(--color-accent-blue)] transition-colors"
       />
+      {hint && <p id={`${id}-hint`} className="text-xs text-slate-500 mt-1.5">{hint}</p>}
     </div>
   );
 }
