@@ -213,7 +213,7 @@ export default function ManualPage() {
 
           <Section id="support" title="Support">
             <p>
-              Stuck, found a bug, or have an idea? Open the Support tab, write what is going on, and send it. It goes straight to the My-Team Sports team and we reply by email to your account address. We read every one.
+              Stuck, found a bug, or have an idea? Open the Support tab, write what is going on, and send it. It goes straight to the My-Team Sports team and we reply by email to your account address. We read every one. Support is also in the main menu at the top of the dashboard, so you can reach it from any page, even before you create a team.
             </p>
           </Section>
 
