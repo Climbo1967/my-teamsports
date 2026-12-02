@@ -185,6 +185,15 @@ export default function NewTeamPage() {
       <div className="max-w-xl mx-auto text-center">
         <div className="text-6xl mb-4">🎉</div>
         <h1 className="text-3xl md:text-4xl font-bold mb-2">YOUR TEAM IS LIVE!</h1>
+        {/* Coaches who spotted a typo here used to create the team a second
+            time to fix it. Show the name and say where it can be changed. */}
+        <p className="text-slate-400">
+          <span className="text-white font-semibold break-words">{created.name}</span>
+          <span className="mx-2 text-slate-600">·</span>
+          <Link href={`/dashboard/teams/${created.id}/settings`} className="text-[var(--color-accent-blue)] hover:underline whitespace-nowrap">
+            Fix the name or details
+          </Link>
+        </p>
         {firstTool ? (
           <div className="mt-6 mb-10">
             <Link
