@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { PASSWORD_HINT, friendlyAuthError } from "@/lib/authText";
 
 export default function ResetPasswordPage() {
   const router = useRouter();
@@ -43,7 +44,7 @@ export default function ResetPasswordPage() {
     const { error: err } = await supabase.auth.updateUser({ password });
     setLoading(false);
     if (err) {
-      setError(err.message);
+      setError(friendlyAuthError(err.message));
       return;
     }
     router.push("/dashboard");
@@ -90,8 +91,10 @@ export default function ResetPasswordPage() {
                     required
                     minLength={6}
                     placeholder="At least 6 characters"
+                    aria-describedby="reset-password-hint"
                     className="w-full bg-white/[0.05] border border-white/[0.1] rounded-lg px-4 py-3 text-white placeholder:text-slate-600 focus:outline-none focus:border-[var(--color-accent-blue)] transition-colors"
                   />
+                  <p id="reset-password-hint" className="text-xs text-slate-500 mt-1.5">{PASSWORD_HINT}</p>
                 </div>
                 <div>
                   <label htmlFor="reset-confirm" className="block text-sm font-medium text-slate-400 mb-1.5">Confirm New Password</label>
