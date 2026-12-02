@@ -19,12 +19,24 @@ const AUTH_COOKIE = /^sb-.*-auth-token/;
 // emails ("add your next game", Support). Send it to the login page and carry
 // the destination along, so the coach lands on that page after logging in
 // instead of on the dashboard home. Plain /dashboard needs no destination.
+//
+// Campaign tags on that address ride along too. The Play Store app opens
+// /dashboard?utm_source=play_store, and the attribution script in the root
+// layout only reads the address of the first page it runs on, which after
+// this redirect is the login page. Without this a coach who signs up from the
+// app is not counted as a Play sign-up.
+const ATTR_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src"];
+
 function loginRedirect(request) {
-  const { pathname, search } = request.nextUrl;
+  const { pathname, search, searchParams } = request.nextUrl;
   const url = request.nextUrl.clone();
   url.pathname = "/login";
   url.search = "";
   if (pathname !== "/dashboard") url.searchParams.set("next", pathname + search);
+  for (const key of ATTR_PARAMS) {
+    const value = searchParams.get(key);
+    if (value) url.searchParams.set(key, value.slice(0, 200));
+  }
   return NextResponse.redirect(url);
 }
 
