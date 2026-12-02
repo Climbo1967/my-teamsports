@@ -46,7 +46,19 @@ export default async function TeamManageLayout({ children, params }) {
           </div>
         )}
         <div className="flex-1 min-w-[200px]">
-          <h1 className="text-2xl md:text-3xl font-bold">{team.name.toUpperCase()}</h1>
+          <div className="flex flex-wrap items-baseline gap-x-3">
+            <h1 className="text-2xl md:text-3xl font-bold">{team.name.toUpperCase()}</h1>
+            {/* Settings is the last of 15 tabs; coaches re-created a team
+                rather than find it. Hidden while the dashboard is locked. */}
+            {access.active && (
+              <Link
+                href={`/dashboard/teams/${team.id}/settings`}
+                className="text-xs text-slate-500 hover:text-white transition-colors whitespace-nowrap"
+              >
+                ✏️ Edit team
+              </Link>
+            )}
+          </div>
           <p className="text-sm text-slate-500 capitalize">
             {sportLabel(team.sport)}{team.season ? ` · ${team.season}` : ""}{team.age_group ? ` · ${team.age_group}` : ""}
           </p>
