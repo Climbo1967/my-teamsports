@@ -51,7 +51,9 @@ export async function POST(request) {
     return NextResponse.json({ error: "Could not submit your request. Try again." }, { status: 500 });
   }
 
-  // Notify the support inbox; a reply goes straight back to the coach.
+  // Notify the support inbox. Answering is done from the admin console, which
+  // sends the reply from My-Team Sports Support; hitting Reply on this notice
+  // would send from whatever mailbox it was read in (Ron, 2026-12-03).
   const mail = await sendEmail({
     to: SUPPORT_INBOX,
     replyTo: user.email,
@@ -60,7 +62,7 @@ export async function POST(request) {
     html: basicHtml({
       heading: cleanSubject,
       body: cleanMessage,
-      footer: `From ${coachName ? coachName + " " : ""}${user.email}${teamName ? " · " + teamName : ""} — reply to this email to respond directly.`,
+      footer: `From ${coachName ? coachName + " " : ""}${user.email}${teamName ? " · " + teamName : ""} — answer from the admin console (Support requests) so it goes out from My-Team Sports: https://my-teamsports.com/dashboard/admin`,
     }),
   });
   // The ticket is already saved and shows in the admin Support list, so the
