@@ -111,7 +111,7 @@ export default async function TeamPage({ params, searchParams }) {
       {coachPreview ? (
         <CoachPreviewBar teamId={coachPreview.teamId} passcode={coachPreview.passcode} />
       ) : (
-        <ViewPing pageKey="team" />
+        <ViewPing pageKey="team" teamSlug={normalizedSlug} />
       )}
       {/* TEAM HEADER */}
       <header className="relative bg-gradient-to-b from-[#0d1f3c] to-[var(--color-navy)] border-b border-white/5 px-6 py-14 text-center overflow-hidden">
