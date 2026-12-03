@@ -25,6 +25,9 @@ export default async function AdminPage() {
     .select("*")
     .order("created_at", { ascending: false });
 
+  // Shown as a tile in the summary row at the top of the page.
+  const openSupport = (support || []).filter((s) => s.status === "open").length;
+
   // Replies already sent from this console (admin-only by RLS). Null when the
   // support_replies migration is not applied; the list then shows none.
   const { data: supportReplies } = await supabase
@@ -78,10 +81,13 @@ export default async function AdminPage() {
     <>
       {/* The three panels render inside the directory, under the summary
           tiles and above the Email Coaches card. */}
-      <AdminDirectory data={data} counters={counters || {}} emailMeta={emailMeta} emailLog={emailLog}>
+      <AdminDirectory data={data} counters={counters || {}} emailMeta={emailMeta} emailLog={emailLog} openSupport={openSupport}>
         <AdminActivation data={data} />
         <AdminAiUse summary={aiUse} truncated={aiUseTruncated} />
-        <AdminSupport initial={support || []} replies={supportReplies || []} />
+        {/* Target of the "Open support tickets" tile. */}
+        <div id="support-requests" className="scroll-mt-24">
+          <AdminSupport initial={support || []} replies={supportReplies || []} />
+        </div>
       </AdminDirectory>
     </>
   );
