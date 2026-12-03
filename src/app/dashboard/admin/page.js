@@ -25,6 +25,13 @@ export default async function AdminPage() {
     .select("*")
     .order("created_at", { ascending: false });
 
+  // Replies already sent from this console (admin-only by RLS). Null when the
+  // support_replies migration is not applied; the list then shows none.
+  const { data: supportReplies } = await supabase
+    .from("support_replies")
+    .select("id, request_id, body, created_at")
+    .order("created_at", { ascending: true });
+
   // All site counters ({key: views}); admin-only RPC, null for anyone else.
   const { data: counters } = await supabase.rpc("admin_counters");
 
@@ -74,7 +81,7 @@ export default async function AdminPage() {
       <AdminDirectory data={data} counters={counters || {}} emailMeta={emailMeta} emailLog={emailLog}>
         <AdminActivation data={data} />
         <AdminAiUse summary={aiUse} truncated={aiUseTruncated} />
-        <AdminSupport initial={support || []} />
+        <AdminSupport initial={support || []} replies={supportReplies || []} />
       </AdminDirectory>
     </>
   );
