@@ -546,6 +546,9 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
               <th className="py-3 px-4 text-slate-400 font-medium">Team</th>
               <th className="py-3 px-4 text-slate-400 font-medium">Sport</th>
               <th className="py-3 px-4 text-slate-400 font-medium">Players</th>
+              <th className="py-3 px-4 text-slate-400 font-medium">Events</th>
+              <th className="py-3 px-4 text-slate-400 font-medium">Photos</th>
+              <th className="py-3 px-4 text-slate-400 font-medium">Subscribers</th>
               <th className="py-3 px-4 text-slate-400 font-medium">Coaches</th>
               <th className="py-3 px-4 text-slate-400 font-medium">Created</th>
             </tr>
@@ -561,6 +564,10 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
                 </td>
                 <td className="py-3 px-4 text-slate-300 capitalize">{(SPORT_EMOJI[t.sport] || "🏆") + " " + sportLabel(t.sport)}</td>
                 <td className="py-3 px-4 text-slate-300">{t.players}</td>
+                {/* Per-team counts behind the Events / Photos / Subscribers tiles. */}
+                <td className="py-3 px-4 text-slate-300">{t.events ?? 0}</td>
+                <td className="py-3 px-4 text-slate-300">{t.photos ?? 0}</td>
+                <td className="py-3 px-4 text-slate-300">{t.subscribers ?? 0}</td>
                 <td className="py-3 px-4 text-xs text-slate-400">{t.coach_emails.join(", ")}</td>
                 <td className="py-3 px-4 text-slate-400 whitespace-nowrap">
                   {new Date(t.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
