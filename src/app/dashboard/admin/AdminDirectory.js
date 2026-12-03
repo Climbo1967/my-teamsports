@@ -60,7 +60,7 @@ function ListToggle({ id, title, note, open, onToggle, controls }) {
 // emailLog: the most recent emails the app sent to coaches.
 // children: panels the page wants directly under the summary tiles and above
 // the Email Coaches card (activation funnel, AI Coach use, support requests).
-export default function AdminDirectory({ data, counters = {}, emailMeta = null, emailLog = [], openSupport = 0, children = null }) {
+export default function AdminDirectory({ data, counters = {}, emailMeta = null, emailLog = [], openSupport = 0, teamViews = null, children = null }) {
   const { totals, teams, coaches } = data;
   const [roleFilter, setRoleFilter] = useState("all");
   const [sportFilter, setSportFilter] = useState("all");
@@ -222,7 +222,10 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
     { label: "Photos", value: totals.photos, icon: "📸", ...TEAMS },
     { label: "Subscribers", value: totals.subscribers, icon: "🔔", ...TEAMS },
     { label: "Homepage views", value: fmt(totals.homepage_views), icon: "🏠", ...FUNNEL },
-    { label: "Team-site views", value: fmt(totals.team_views), icon: "👁️", ...TEAMS },
+    // The big number is every parent view ever. The line under it comes from
+    // the per-team view log (started 2026-12-03) and leaves out the demo teams.
+    { label: "Team-site views", value: fmt(totals.team_views), icon: "👁️", ...TEAMS,
+      note: teamViews ? `${fmt(teamViews.today)} today · ${fmt(teamViews.d7)} in 7 days` : null },
     // The two share actions — the only real "value" signals in onboarding.
     // Counted since 2026-09-29; coach previews of their own site are excluded
     // from "Team-site views" above, so that one stays parents-only.
@@ -257,6 +260,7 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
             <div className="text-2xl mb-1">{s.icon}</div>
             <p className={`font-[family-name:var(--font-oswald)] text-3xl font-bold ${s.alert ? "text-orange-400" : "text-white"}`}>{s.value}</p>
             <p className={`text-xs ${s.alert ? "text-orange-300" : "text-slate-500"}`}>{s.label}</p>
+            {s.note ? <p className="text-xs text-slate-400 mt-1">{s.note}</p> : null}
           </button>
         ))}
       </div>
@@ -549,6 +553,8 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
               <th className="py-3 px-4 text-slate-400 font-medium">Events</th>
               <th className="py-3 px-4 text-slate-400 font-medium">Photos</th>
               <th className="py-3 px-4 text-slate-400 font-medium">Subscribers</th>
+              <th className="py-3 px-4 text-slate-400 font-medium whitespace-nowrap">Parent views (7d)</th>
+              <th className="py-3 px-4 text-slate-400 font-medium whitespace-nowrap">Last viewed</th>
               <th className="py-3 px-4 text-slate-400 font-medium">Coaches</th>
               <th className="py-3 px-4 text-slate-400 font-medium">Created</th>
             </tr>
@@ -568,6 +574,16 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
                 <td className="py-3 px-4 text-slate-300">{t.events ?? 0}</td>
                 <td className="py-3 px-4 text-slate-300">{t.photos ?? 0}</td>
                 <td className="py-3 px-4 text-slate-300">{t.subscribers ?? 0}</td>
+                {/* Parent views from the per-team log; demo teams are flagged. */}
+                <td className="py-3 px-4 text-slate-300">
+                  {teamViews?.teams?.[t.id]?.d7 ?? 0}
+                  {teamViews?.teams?.[t.id]?.demo ? <span className="text-xs text-slate-500"> demo</span> : null}
+                </td>
+                <td className="py-3 px-4 text-slate-400 whitespace-nowrap">
+                  {teamViews?.teams?.[t.id]?.last
+                    ? new Date(teamViews.teams[t.id].last).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
+                    : "—"}
+                </td>
                 <td className="py-3 px-4 text-xs text-slate-400">{t.coach_emails.join(", ")}</td>
                 <td className="py-3 px-4 text-slate-400 whitespace-nowrap">
                   {new Date(t.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
