@@ -35,9 +35,9 @@ function useOpenFlag(key) {
 }
 
 // Heading that shows or hides the list under it.
-function ListToggle({ title, note, open, onToggle, controls }) {
+function ListToggle({ id, title, note, open, onToggle, controls }) {
   return (
-    <h2 className="text-xl font-bold mb-4">
+    <h2 id={id} className="text-xl font-bold mb-4 scroll-mt-24">
       <button
         type="button"
         onClick={onToggle}
@@ -209,24 +209,36 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
 
   const fmt = (n) => Number(n || 0).toLocaleString();
 
+  // Every tile jumps to the part of this page that is closest to its number.
+  // `open` is the saved flag of a collapsed list to open first.
+  const COACHES = { to: "admin-coaches", open: "mts-admin-coaches-open" };
+  const TEAMS = { to: "admin-teams", open: "mts-admin-teams-open" };
+  const FUNNEL = { to: "admin-panels" };
   const summary = [
-    { label: "Coaches", value: totals.coaches, icon: "🧢" },
-    { label: "Teams", value: totals.teams, icon: "🏟️" },
-    { label: "Players", value: totals.players, icon: "📋" },
-    { label: "Events", value: totals.events, icon: "📅" },
-    { label: "Photos", value: totals.photos, icon: "📸" },
-    { label: "Subscribers", value: totals.subscribers, icon: "🔔" },
-    { label: "Homepage views", value: fmt(totals.homepage_views), icon: "🏠" },
-    { label: "Team-site views", value: fmt(totals.team_views), icon: "👁️" },
+    { label: "Coaches", value: totals.coaches, icon: "🧢", ...COACHES },
+    { label: "Teams", value: totals.teams, icon: "🏟️", ...TEAMS },
+    { label: "Players", value: totals.players, icon: "📋", ...TEAMS },
+    { label: "Events", value: totals.events, icon: "📅", ...TEAMS },
+    { label: "Photos", value: totals.photos, icon: "📸", ...TEAMS },
+    { label: "Subscribers", value: totals.subscribers, icon: "🔔", ...TEAMS },
+    { label: "Homepage views", value: fmt(totals.homepage_views), icon: "🏠", ...FUNNEL },
+    { label: "Team-site views", value: fmt(totals.team_views), icon: "👁️", ...TEAMS },
     // The two share actions — the only real "value" signals in onboarding.
     // Counted since 2026-09-29; coach previews of their own site are excluded
     // from "Team-site views" above, so that one stays parents-only.
-    { label: "Invite copied", value: fmt(counters.invite_copied), icon: "📋" },
-    { label: "Coach viewed own site", value: fmt(counters.team_site_viewed), icon: "👀" },
-    // Support tickets still open. Turns orange when there is one; the tile
-    // jumps to the Support requests list further down this page.
-    { label: "Open support tickets", value: fmt(openSupport), icon: "🛟", href: "#support-requests", alert: openSupport > 0 },
+    { label: "Invite copied", value: fmt(counters.invite_copied), icon: "📋", ...FUNNEL },
+    { label: "Coach viewed own site", value: fmt(counters.team_site_viewed), icon: "👀", ...FUNNEL },
+    // Support tickets still open. Turns orange when there is one.
+    { label: "Open support tickets", value: fmt(openSupport), icon: "🛟", to: "support-requests", alert: openSupport > 0 },
   ];
+
+  function goTo(tile) {
+    if (tile.open) writeFlag(tile.open, true);
+    // Wait a beat so a list that was just opened is on the page before scrolling.
+    window.setTimeout(() => {
+      document.getElementById(tile.to)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
+  }
 
   return (
     <div>
@@ -235,24 +247,23 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
 
       {/* SUMMARY */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-10">
-        {summary.map((s) => {
-          const Tile = s.href ? "a" : "div";
-          return (
-            <Tile
-              key={s.label}
-              href={s.href}
-              className={`block rounded-2xl p-5 text-center border ${s.alert ? "bg-orange-500/10 border-orange-500/50" : "bg-white/[0.03] border-white/[0.06]"} ${s.href ? "hover:border-orange-500/60 transition-colors" : ""}`}
-            >
-              <div className="text-2xl mb-1">{s.icon}</div>
-              <p className={`font-[family-name:var(--font-oswald)] text-3xl font-bold ${s.alert ? "text-orange-400" : "text-white"}`}>{s.value}</p>
-              <p className={`text-xs ${s.alert ? "text-orange-300" : "text-slate-500"}`}>{s.label}</p>
-            </Tile>
-          );
-        })}
+        {summary.map((s) => (
+          <button
+            key={s.label}
+            type="button"
+            onClick={() => goTo(s)}
+            className={`block w-full rounded-2xl p-5 text-center border cursor-pointer transition-colors ${s.alert ? "bg-orange-500/10 border-orange-500/50 hover:border-orange-500/80" : "bg-white/[0.03] border-white/[0.06] hover:bg-white/[0.06] hover:border-white/20"}`}
+          >
+            <div className="text-2xl mb-1">{s.icon}</div>
+            <p className={`font-[family-name:var(--font-oswald)] text-3xl font-bold ${s.alert ? "text-orange-400" : "text-white"}`}>{s.value}</p>
+            <p className={`text-xs ${s.alert ? "text-orange-300" : "text-slate-500"}`}>{s.label}</p>
+          </button>
+        ))}
       </div>
 
-      {/* ACTIVATION FUNNEL, AI COACH USE, SUPPORT REQUESTS (passed in by the page) */}
-      {children}
+      {/* ACTIVATION FUNNEL, AI COACH USE, SUPPORT REQUESTS (passed in by the page).
+          The funnel is first, so this anchor lands on it. */}
+      <div id="admin-panels" className="scroll-mt-24">{children}</div>
 
       {/* COACH DIRECTORY + EMAIL TOOLS */}
       <Card className="mb-10">
@@ -429,6 +440,7 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
 
       {/* COACHES TABLE (collapsed until opened; the checkboxes keep their state either way) */}
       <ListToggle
+        id="admin-coaches"
         title={`COACHES (${filtered.length})`}
         note={selected.size > 0 ? `${selected.size} checked` : null}
         open={coachesOpen}
@@ -520,6 +532,7 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
 
       {/* TEAMS TABLE (collapsed until opened) */}
       <ListToggle
+        id="admin-teams"
         title={`TEAMS (${teams.length})`}
         open={teamsOpen}
         onToggle={toggleTeams}
