@@ -38,6 +38,10 @@ export default async function AdminPage() {
   // All site counters ({key: views}); admin-only RPC, null for anyone else.
   const { data: counters } = await supabase.rpc("admin_counters");
 
+  // Parent views of team sites, per team (admin-only RPC). Null until the
+  // team_views migration is applied; the page then shows no view numbers.
+  const { data: teamViews } = await supabase.rpc("admin_team_views");
+
   // Email tools: per-coach fill-in values + opt-outs, and the sent log. Only
   // reached once admin_overview() has succeeded, i.e. the viewer IS an admin.
   // Null/empty when the email-log migration isn't applied — the card then
@@ -81,7 +85,7 @@ export default async function AdminPage() {
     <>
       {/* The three panels render inside the directory, under the summary
           tiles and above the Email Coaches card. */}
-      <AdminDirectory data={data} counters={counters || {}} emailMeta={emailMeta} emailLog={emailLog} openSupport={openSupport}>
+      <AdminDirectory data={data} counters={counters || {}} emailMeta={emailMeta} emailLog={emailLog} openSupport={openSupport} teamViews={teamViews || null}>
         <AdminActivation data={data} />
         <AdminAiUse summary={aiUse} truncated={aiUseTruncated} />
         {/* Target of the "Open support tickets" tile. */}
