@@ -27,6 +27,10 @@ export function isDeliverableEmail(value) {
 export const MAIL_FROM = "My-Team Sports <noreply@my-teamsports.com>";
 export const SUPPORT_INBOX = "support@2bcreations.com";
 
+// Replies to support tickets go out from the app, never from the admin's own
+// mailbox. If the coach answers, it lands in the support inbox.
+export const SUPPORT_FROM = "My-Team Sports Support <noreply@my-teamsports.com>";
+
 // Coach-facing mail (welcome, trial reminders, admin notes) is signed by Ron and
 // replies come back to him. Same verified sending address as everything else.
 export const COACH_FROM = "Ron at My-Team Sports <noreply@my-teamsports.com>";
@@ -109,8 +113,10 @@ export async function sendEmailBatch(messages) {
   }
 }
 
-// Wrap plain text into a simple branded HTML email.
-export function basicHtml({ heading, body, footer, unsubscribeUrl }) {
+// Wrap plain text into a simple branded HTML email. `quote` ({ label, text })
+// adds an indented block under the body, used to show the message being
+// answered.
+export function basicHtml({ heading, body, footer, unsubscribeUrl, quote }) {
   const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   const paras = String(body || "")
     .split(/\n{2,}/)
@@ -124,6 +130,7 @@ export function basicHtml({ heading, body, footer, unsubscribeUrl }) {
     <div style="padding:28px;">
       ${heading ? `<h1 style="margin:0 0 16px;font-size:20px;color:#0f172a;">${esc(heading)}</h1>` : ""}
       ${paras}
+      ${quote?.text ? `<div style="margin:8px 0 0;padding:12px 16px;border-left:3px solid #cbd5e1;background:#f8fafc;color:#475569;font-size:13px;line-height:1.6;">${quote.label ? `<div style="margin:0 0 6px;font-weight:600;color:#64748b;">${esc(quote.label)}</div>` : ""}${esc(quote.text).replace(/\n/g, "<br/>")}</div>` : ""}
     </div>
     ${footer || unsubscribeUrl ? `<div style="padding:16px 28px;border-top:1px solid #e2e8f0;color:#64748b;font-size:12px;">${esc(footer || "")}${unsubscribeUrl ? `<div style="margin-top:8px;"><a href="${esc(unsubscribeUrl)}" style="color:#64748b;text-decoration:underline;">Unsubscribe from these emails</a></div>` : ""}</div>` : ""}
   </div>
