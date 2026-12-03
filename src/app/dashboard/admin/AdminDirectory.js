@@ -60,7 +60,7 @@ function ListToggle({ title, note, open, onToggle, controls }) {
 // emailLog: the most recent emails the app sent to coaches.
 // children: panels the page wants directly under the summary tiles and above
 // the Email Coaches card (activation funnel, AI Coach use, support requests).
-export default function AdminDirectory({ data, counters = {}, emailMeta = null, emailLog = [], children = null }) {
+export default function AdminDirectory({ data, counters = {}, emailMeta = null, emailLog = [], openSupport = 0, children = null }) {
   const { totals, teams, coaches } = data;
   const [roleFilter, setRoleFilter] = useState("all");
   const [sportFilter, setSportFilter] = useState("all");
@@ -223,6 +223,9 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
     // from "Team-site views" above, so that one stays parents-only.
     { label: "Invite copied", value: fmt(counters.invite_copied), icon: "📋" },
     { label: "Coach viewed own site", value: fmt(counters.team_site_viewed), icon: "👀" },
+    // Support tickets still open. Turns orange when there is one; the tile
+    // jumps to the Support requests list further down this page.
+    { label: "Open support tickets", value: fmt(openSupport), icon: "🛟", href: "#support-requests", alert: openSupport > 0 },
   ];
 
   return (
@@ -232,13 +235,20 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
 
       {/* SUMMARY */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-10">
-        {summary.map((s) => (
-          <div key={s.label} className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-5 text-center">
-            <div className="text-2xl mb-1">{s.icon}</div>
-            <p className="font-[family-name:var(--font-oswald)] text-3xl font-bold text-white">{s.value}</p>
-            <p className="text-xs text-slate-500">{s.label}</p>
-          </div>
-        ))}
+        {summary.map((s) => {
+          const Tile = s.href ? "a" : "div";
+          return (
+            <Tile
+              key={s.label}
+              href={s.href}
+              className={`block rounded-2xl p-5 text-center border ${s.alert ? "bg-orange-500/10 border-orange-500/50" : "bg-white/[0.03] border-white/[0.06]"} ${s.href ? "hover:border-orange-500/60 transition-colors" : ""}`}
+            >
+              <div className="text-2xl mb-1">{s.icon}</div>
+              <p className={`font-[family-name:var(--font-oswald)] text-3xl font-bold ${s.alert ? "text-orange-400" : "text-white"}`}>{s.value}</p>
+              <p className={`text-xs ${s.alert ? "text-orange-300" : "text-slate-500"}`}>{s.label}</p>
+            </Tile>
+          );
+        })}
       </div>
 
       {/* ACTIVATION FUNNEL, AI COACH USE, SUPPORT REQUESTS (passed in by the page) */}
