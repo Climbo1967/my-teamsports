@@ -196,6 +196,15 @@ export default function SignupPage() {
         >
           {loading ? "Creating account..." : "SIGN UP"}
         </button>
+        {/* The Terms require a coach to be 18 or older (section 4) and the
+            child-safety page says children never sign up, but this form never
+            said so or linked either page. New tabs, so the filled-in form stays. */}
+        <p className="text-xs text-slate-500 text-center leading-relaxed">
+          By signing up you confirm you are 18 or older and agree to the{" "}
+          <Link href="/terms" target="_blank" rel="noopener noreferrer" className="text-slate-400 underline hover:text-white">Terms</Link>
+          {" "}and{" "}
+          <Link href="/privacy" target="_blank" rel="noopener noreferrer" className="text-slate-400 underline hover:text-white">Privacy Policy</Link>.
+        </p>
       </form>
       <p className="text-sm text-slate-500 text-center mt-6">
         Already have an account?{" "}

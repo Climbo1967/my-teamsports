@@ -1,9 +1,9 @@
 // Team addresses (/team/<slug>) are lowercase letters, digits and single
 // hyphens. Links get mangled on the way to a parent: phones and document apps
 // swap hyphens for typographic dashes, and a pasted link can drag a trailing
-// period or bracket along. On 2026-12-04 a visitor opened a link to
-// aspire-nw-13-2 with en dashes where two of the hyphens belong, typed the
-// right passcode and was told it was wrong, because the address matched no team.
+// period or bracket along. On 2026-12-04 a visitor opened a team link with en
+// dashes where two of the hyphens belong, typed the right passcode and was
+// told it was wrong, because the address matched no team.
 //
 // cleanTeamSlug() turns what was typed into the address we would have issued.
 // Pure and idempotent: cleanTeamSlug(cleanTeamSlug(x)) === cleanTeamSlug(x).
