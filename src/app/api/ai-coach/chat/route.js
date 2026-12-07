@@ -7,6 +7,7 @@ import { logAiUse } from "@/lib/aiUse";
 import { aiActiveFor } from "@/lib/pricing";
 import { aiMonthlyUse, aiCapMessage, monthStart } from "@/lib/aiCap";
 import { fetchAll } from "@/lib/supabase/fetchAll";
+import { eventDay } from "@/lib/aiDates";
 
 // A briefing or practice plan can take 20–40 s to generate; give the function
 // room so the platform doesn't cut it off with an HTML error page.
@@ -66,7 +67,9 @@ export async function POST(request) {
   } catch {
     return NextResponse.json({ error: "Bad request." }, { status: 400 });
   }
-  const { teamId } = payload || {};
+  // tz: the coach's browser time zone, so event dates read the way the coach
+  // sees them (lib/aiDates.js).
+  const { teamId, tz } = payload || {};
   const message = String(payload?.message || "").trim();
   if (!teamId) return NextResponse.json({ error: "Missing team." }, { status: 400 });
   if (!message) return NextResponse.json({ error: "Type a message first." }, { status: 400 });
@@ -124,7 +127,7 @@ export async function POST(request) {
   const now = Date.now();
   const past = evs.filter((e) => e.result).slice(-6).map((e) => `${e.opponent ? "vs " + e.opponent : "Game"}: ${e.result}`);
   const upcoming = evs.filter((e) => new Date(e.starts_at).getTime() >= now).slice(0, 5).map((e) =>
-    `${new Date(e.starts_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })} ${e.event_type === "game" ? (e.opponent ? "vs " + e.opponent : "Game") : e.event_type}`);
+    `${eventDay(e.starts_at, tz)} ${e.event_type === "game" ? (e.opponent ? "vs " + e.opponent : "Game") : e.event_type}`);
 
   const legend = keys.map((k) => `${k.abbr}=${k.label}`).join(", ");
   const rosterLines = roster.map((p) => `- ${nameById[p.id]}${p.position ? ` (${p.position})` : ""}`);

@@ -7,6 +7,7 @@ import { logAiUse } from "@/lib/aiUse";
 import { aiActiveFor } from "@/lib/pricing";
 import { aiMonthlyUse, aiCapMessage } from "@/lib/aiCap";
 import { fetchAll } from "@/lib/supabase/fetchAll";
+import { eventDay } from "@/lib/aiDates";
 
 // A briefing or practice plan can take 20–40 s to generate; give the function
 // room so the platform doesn't cut it off with an HTML error page.
@@ -36,6 +37,9 @@ export async function POST(request) {
   if (!teamId) return NextResponse.json({ error: "Missing team." }, { status: 400 });
   const minutes = MINUTES.has(Number(body?.minutes)) ? Number(body.minutes) : 75;
   const focus = FOCI[body?.focus] ? body.focus : "auto";
+  // The coach's browser time zone, so the next game's date reads the way the
+  // coach sees it (lib/aiDates.js).
+  const tz = body?.tz;
 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -83,7 +87,7 @@ export async function POST(request) {
   const past = evs.filter((e) => e.result).slice(-6).map((e) => `${e.opponent ? "vs " + e.opponent : "Game"}: ${e.result}`);
   const nextGame = evs.filter((e) => e.event_type === "game" && new Date(e.starts_at).getTime() >= now)[0];
   const nextStr = nextGame
-    ? `${nextGame.opponent ? "vs " + nextGame.opponent : "Game"} on ${new Date(nextGame.starts_at).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}`
+    ? `${nextGame.opponent ? "vs " + nextGame.opponent : "Game"} on ${eventDay(nextGame.starts_at, tz, { weekday: "short", month: "short", day: "numeric" })}`
     : "none scheduled";
 
   const legend = keys.map((k) => `${k.abbr}=${k.label}`).join(", ");

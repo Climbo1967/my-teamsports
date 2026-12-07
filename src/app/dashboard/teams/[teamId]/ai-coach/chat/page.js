@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Button, Card, ErrorText, Spinner, TextArea } from "@/components/ui";
 import { confirmDialog } from "@/components/confirm";
 import { aiActiveFor } from "@/lib/pricing";
+import { browserTimeZone } from "@/lib/aiDates";
 
 const SUGGESTIONS = [
   "What should we focus on at the next practice?",
@@ -66,7 +67,7 @@ export default function AiChatPage({ params }) {
     try {
       const res = await fetch("/api/ai-coach/chat", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ teamId, message }),
+        body: JSON.stringify({ teamId, message, tz: browserTimeZone() }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "The assistant coach couldn't answer.");

@@ -87,7 +87,7 @@ export default async function TeamOverviewPage({ params }) {
             {nextEvents.map((e) => (
               <li key={e.id} className="text-sm">
                 <p className="font-semibold text-white">
-                  {e.event_type === "game" && e.opponent ? `vs ${e.opponent}` : e.title || (e.event_type === "practice" ? "Practice" : "Event")}
+                  {e.event_type === "game" && e.opponent ? `vs ${e.opponent}` : e.title || (e.event_type === "practice" ? "Practice" : e.event_type === "game" ? "Game" : "Event")}
                 </p>
                 {/* Formatted in the browser: this is a server component, and the
                     server clock is UTC, so formatting here showed times 5 hours off. */}

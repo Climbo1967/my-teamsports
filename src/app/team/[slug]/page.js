@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createPasscodeClient, lockedOut, LOCKOUT_MSG } from "@/lib/supabase/passcode";
 import { signMediaUrls } from "@/lib/media";
+import { cleanTeamSlug, isTeamSlug } from "@/lib/teamSlug";
 import { SPORT_EMOJI, sportLabel, computeRecord, formatRecord, hexToRgba, DEFAULT_TEAM_COLOR } from "@/lib/constants";
 import PasscodeGate from "./PasscodeGate";
 import CoachPreviewBar from "./CoachPreviewBar";
@@ -23,6 +24,14 @@ export default async function TeamPage({ params, searchParams }) {
   const { slug } = await params;
   const { from } = (await searchParams) || {};
   const normalizedSlug = String(slug).toLowerCase();
+
+  // A link that was retyped or reformatted (typographic dashes for hyphens, a
+  // trailing period) matches no team, and the passcode form then refuses the
+  // right passcode. Send it to the address we issued (lib/teamSlug.js).
+  const cleanedSlug = cleanTeamSlug(slug);
+  if (cleanedSlug !== normalizedSlug && isTeamSlug(cleanedSlug)) {
+    redirect(`/team/${cleanedSlug}`);
+  }
 
   const cookieStore = await cookies();
   const passcode = cookieStore.get(`team_access_${normalizedSlug}`)?.value;

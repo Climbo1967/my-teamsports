@@ -179,7 +179,7 @@ function EventRow({ event, past, players, rsvps, onEdit, onDelete, onStats }) {
         </div>
         <div className="flex-1 min-w-[180px]">
           <p className="font-semibold text-white">
-            {event.event_type === "game" && event.opponent ? `vs ${event.opponent}` : event.title || (event.event_type === "practice" ? "Practice" : "Team Event")}
+            {event.event_type === "game" && event.opponent ? `vs ${event.opponent}` : event.title || (event.event_type === "practice" ? "Practice" : event.event_type === "game" ? "Game" : "Team Event")}
             {event.result && <span className="ml-2 text-[var(--color-accent-green)] font-bold">{event.result}</span>}
             {event.league_game_id && event.title && <span className="ml-2 text-xs font-semibold uppercase tracking-wider text-yellow-400">{event.title}</span>}
           </p>

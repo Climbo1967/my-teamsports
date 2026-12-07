@@ -216,7 +216,7 @@ function EventCard({ event, past, players, rsvps, slug }) {
           <p className="font-semibold text-white">
             {event.event_type === "game" && event.opponent
               ? `vs ${event.opponent}`
-              : event.title || (event.event_type === "practice" ? "Practice" : "Team Event")}
+              : event.title || (event.event_type === "practice" ? "Practice" : event.event_type === "game" ? "Game" : "Team Event")}
             {event.result && <span className="ml-2 text-[var(--color-accent-green)] font-bold">{event.result}</span>}
           </p>
           <p className="text-sm text-slate-400">

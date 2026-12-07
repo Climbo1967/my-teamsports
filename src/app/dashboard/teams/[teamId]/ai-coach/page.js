@@ -5,6 +5,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { Button, Card, EmptyState, ErrorText, Select, Spinner } from "@/components/ui";
 import { aiActiveFor } from "@/lib/pricing";
+import { browserTimeZone } from "@/lib/aiDates";
 
 function pingAiSeen(teamId) {
   try {
@@ -71,7 +72,7 @@ export default function AiCoachPage({ params }) {
     try {
       const res = await fetch("/api/ai-coach", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ teamId }),
+        body: JSON.stringify({ teamId, tz: browserTimeZone() }),
       });
       // A platform timeout answers with an HTML page, not JSON; don't let that
       // surface as "Unexpected token" to the coach.
@@ -101,7 +102,7 @@ export default function AiCoachPage({ params }) {
     try {
       const res = await fetch("/api/ai-coach/practice", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ teamId, minutes: planMinutes, focus: planFocus }),
+        body: JSON.stringify({ teamId, minutes: planMinutes, focus: planFocus, tz: browserTimeZone() }),
       });
       // A platform timeout answers with an HTML page, not JSON; don't let that
       // surface as "Unexpected token" to the coach.
