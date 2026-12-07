@@ -1,8 +1,8 @@
 // How a game reads on a schedule.
 //
 // Until 2026-12-07 a coach could not say whether a game was home or away, so
-// they typed it into the Opponent box ("at Roxborough Charter") and parents
-// read "vs at Roxborough Charter". Games now carry events.is_home:
+// they typed it into the Opponent box ("at Tigers") and parents read
+// "vs at Tigers". Games now carry events.is_home:
 //   true  -> home
 //   false -> away
 //   null  -> the coach did not say (every game entered before this)

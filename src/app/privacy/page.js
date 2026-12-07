@@ -15,7 +15,7 @@ export const metadata = {
   },
 };
 
-const UPDATED = "October 9, 2026";
+const UPDATED = "December 7, 2026";
 
 const SUMMARY = [
   "We store only what a coach or parent chooses to add, plus the basic technical data needed to run the site.",
@@ -29,7 +29,7 @@ const SECTIONS = [
   {
     h: "Who we are",
     body: [
-      "My-Team Sports is a team-website service operated by 2bcreations. It gives a youth sports coach a simple, private website for one team — roster, schedule, stats, photos, and game film — that families reach with a link and a passcode. There is no app to download and no parent accounts to create.",
+      "My-Team Sports is a team-website service operated by 2bcreations. It gives a youth sports coach a simple, private website for one team — roster, schedule, stats, photos, and game film — that families reach with a link and a passcode. Parents need no app and no account: the team site opens in any web browser. Coaches manage their team on this website or, if they choose, in the My-Team Sports app for Android, which opens this same website. This policy applies to the app in the same way.",
       "This policy explains what information the service stores, why, who can see it, and the choices you have. If you have a question about anything here, email us at support@2bcreations.com.",
     ],
   },
