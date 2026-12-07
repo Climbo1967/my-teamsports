@@ -15,7 +15,7 @@ export const metadata = {
   },
 };
 
-const UPDATED = "October 9, 2026";
+const UPDATED = "December 7, 2026";
 
 const SECTIONS = [
   {
@@ -99,7 +99,7 @@ const SECTIONS = [
   {
     h: "11. Deleting content, teams, and accounts",
     body: [
-      "You may delete content, delete a team, or request deletion of your account at any time. Deleting a team permanently removes its roster, schedule, posts, and photos. To close your account, email support@2bcreations.com.",
+      "You may delete content, delete a team, or delete your account at any time. Deleting a team permanently removes its roster, schedule, posts, and photos. You can delete your account yourself from the Account page in the dashboard, which also deletes every team you own, or by emailing support@2bcreations.com. The steps are at my-teamsports.com/delete-account.",
     ],
   },
   {

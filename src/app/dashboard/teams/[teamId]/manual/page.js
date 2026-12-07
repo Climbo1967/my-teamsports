@@ -225,6 +225,7 @@ export default function ManualPage() {
               <Step><strong>Sport</strong> &mdash; you can change it, but if the team already has stats you&apos;ll be asked to confirm, since stats are tied to the old sport.</Step>
               <Step><strong>Staff</strong> &mdash; invite assistant coaches by email (they get access when they sign up with that address). Owners can also promote an assistant to head coach or step a head coach down to assistant &mdash; you just can&apos;t change your own role.</Step>
               <Step><strong>Delete team</strong> &mdash; permanently removes the team and its data. This cannot be undone.</Step>
+              <Step><strong>Delete your account</strong> &mdash; not in Settings: open <strong>Account</strong> from the top menu (your email address, or the menu button on a phone). It removes your account and every team you own, for good.</Step>
             </ul>
           </Section>
 

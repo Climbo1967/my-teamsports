@@ -2,8 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { rateLimited, RATE_MSG } from "@/lib/ratelimit";
-
-const BUCKET = "team-media";
+import { removeTeamFiles } from "@/lib/teamFiles";
 
 // Deletes a team and its files. The browser used to delete the row directly,
 // which left every object under `<teamId>/` (logo, headshots, gallery) and
@@ -34,39 +33,7 @@ export async function POST(request) {
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
   if (!gone || gone.length === 0) return NextResponse.json({ error: "Only the head coach can delete this team." }, { status: 403 });
 
-  const admin = createAdminClient();
-  let removed = 0;
-  let leftover = 0;
-  if (admin) {
-    for (const prefix of [teamId, `parent-uploads/${teamId}`]) {
-      const paths = await listAll(admin, prefix);
-      for (let i = 0; i < paths.length; i += 100) {
-        const chunk = paths.slice(i, i + 100);
-        const { error: rmErr } = await admin.storage.from(BUCKET).remove(chunk);
-        if (rmErr) leftover += chunk.length; else removed += chunk.length;
-      }
-    }
-  }
+  const { removed, leftover } = await removeTeamFiles(createAdminClient(), teamId);
   if (leftover) console.error(`[team/delete] team ${teamId}: ${leftover} storage objects could not be removed`);
   return NextResponse.json({ ok: true, removed, leftover });
-}
-
-// Storage list is one folder level at a time; our tree is at most
-// <teamId>/<kind>/<file>, so two levels cover it (and a third just in case).
-async function listAll(admin, prefix, depth = 0) {
-  const out = [];
-  let offset = 0;
-  for (;;) {
-    const { data, error } = await admin.storage.from(BUCKET).list(prefix, { limit: 1000, offset });
-    if (error || !data) break;
-    for (const entry of data) {
-      const full = `${prefix}/${entry.name}`;
-      // Folders come back with no id/metadata.
-      if (entry.id || entry.metadata) out.push(full);
-      else if (depth < 3) out.push(...(await listAll(admin, full, depth + 1)));
-    }
-    if (data.length < 1000) break;
-    offset += data.length;
-  }
-  return out;
 }

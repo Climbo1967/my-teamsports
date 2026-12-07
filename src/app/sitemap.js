@@ -45,7 +45,8 @@ export default async function sitemap() {
       priority: 0.6,
     })),
     { url: `${BASE}/child-safety`, lastModified: now, changeFrequency: "yearly", priority: 0.6 },
-    { url: `${BASE}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
-    { url: `${BASE}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
+    { url: `${BASE}/privacy`, lastModified: new Date("2026-12-07"), changeFrequency: "yearly", priority: 0.5 },
+    { url: `${BASE}/delete-account`, lastModified: new Date("2026-12-07"), changeFrequency: "yearly", priority: 0.3 },
+    { url: `${BASE}/terms`, lastModified: new Date("2026-12-07"), changeFrequency: "yearly", priority: 0.5 },
   ];
 }

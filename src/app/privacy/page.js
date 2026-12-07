@@ -21,7 +21,7 @@ const SUMMARY = [
   "We store only what a coach or parent chooses to add, plus the basic technical data needed to run the site.",
   "Team pages are private — locked behind a passcode the coach controls, and hidden from search engines.",
   "We never sell your information, and there are no ads.",
-  "A coach can delete any photo, remove any player, or delete the whole team at any time.",
+  "A coach can delete any photo, remove any player, delete the whole team, or delete their account at any time.",
   "Children do not have accounts. Adults manage everything.",
 ];
 
@@ -110,7 +110,9 @@ const SECTIONS = [
     body: [
       "We keep team information while the team is in use. We do not keep children's personal information longer than is reasonably needed to run the team site.",
       "A coach can delete any photo, remove any player, or delete the entire team at any time from the dashboard. Deleting a team permanently removes its roster, schedule, posts, and photos, including the photo files themselves from storage. Removing a player also removes that player's recorded stats.",
-      "To delete a coach account, or to request removal of specific information, email support@2bcreations.com.",
+      "A coach can delete their whole account from the Account page in the dashboard, on the website or in the app. It takes effect right away and removes the account, every team the coach owns, and those teams' files. The steps, and exactly what is deleted and kept, are at my-teamsports.com/delete-account.",
+      "If you bought a Season Pass or the AI assistant coach, we keep the record of that payment (date, amount, product, and team name) for tax and accounting after the account or team is deleted.",
+      "If you cannot sign in, or to request removal of specific information, email support@2bcreations.com.",
     ],
   },
   {
@@ -197,7 +199,8 @@ export default function PrivacyPage() {
               support@2bcreations.com
             </a>
             <p className="text-sm text-slate-500 mt-5">
-              See also our{" "}
+              See also{" "}
+              <Link href="/delete-account" className="text-[var(--color-accent-blue)] hover:underline">how to delete your account</Link>, our{" "}
               <Link href="/child-safety" className="text-[var(--color-accent-blue)] hover:underline">Child Safety</Link>{" "}
               page and our{" "}
               <Link href="/terms" className="text-[var(--color-accent-blue)] hover:underline">Terms of Service</Link>.

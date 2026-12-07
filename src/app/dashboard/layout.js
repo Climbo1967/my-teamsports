@@ -64,7 +64,13 @@ export default async function DashboardLayout({ children }) {
               🛡️ Admin
             </Link>
           )}
-          <span className="hidden sm:block min-w-0 truncate text-sm text-slate-400" title={user.email}>{user.email}</span>
+          <Link
+            href="/dashboard/account"
+            className="hidden sm:block min-w-0 truncate text-sm text-slate-400 hover:text-white transition-colors"
+            title={`Account: ${user.email}`}
+          >
+            👤 {user.email}
+          </Link>
           <div className="shrink-0 whitespace-nowrap">
             <LogoutButton />
           </div>
