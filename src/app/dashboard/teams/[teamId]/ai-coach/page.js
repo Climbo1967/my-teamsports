@@ -254,7 +254,9 @@ export default function AiCoachPage({ params }) {
             <h2 className="text-xl font-bold">📝 Practice planner</h2>
             <p className="text-slate-400 text-sm">A timed, printable practice plan aimed at what your team needs.</p>
           </div>
-          <div className="flex items-end gap-2">
+          {/* flex-wrap: on a phone the two pickers and the button are wider than
+              the screen, and "Build plan" ran off the right edge. */}
+          <div className="flex flex-wrap items-end gap-2">
             <div>
               <label className="block text-[11px] text-slate-500 mb-1">Length</label>
               <Select value={planMinutes} onChange={(e) => setPlanMinutes(Number(e.target.value))} className="!w-auto py-2">
