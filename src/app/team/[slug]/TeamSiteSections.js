@@ -6,6 +6,7 @@ import { STAT_KEYS, DERIVED_STATS, formatDerived } from "@/lib/constants";
 import { videoEmbedUrl } from "@/lib/video";
 import PlayField from "@/components/PlayField";
 import LocalDateTime from "@/components/LocalDateTime";
+import { opponentLabel, homeAwayTag } from "@/lib/eventLabel";
 import BoardSection from "./BoardSection";
 
 const NAV = [
@@ -215,7 +216,7 @@ function EventCard({ event, past, players, rsvps, slug }) {
         <div className="flex-1 min-w-[200px]">
           <p className="font-semibold text-white">
             {event.event_type === "game" && event.opponent
-              ? `vs ${event.opponent}`
+              ? opponentLabel(event)
               : event.title || (event.event_type === "practice" ? "Practice" : event.event_type === "game" ? "Game" : "Team Event")}
             {event.result && <span className="ml-2 text-[var(--color-accent-green)] font-bold">{event.result}</span>}
           </p>
@@ -230,7 +231,7 @@ function EventCard({ event, past, players, rsvps, slug }) {
             ? "bg-blue-500/10 text-[var(--color-accent-blue)] border border-blue-500/25"
             : "bg-green-500/10 text-green-400 border border-green-500/25"
         }`}>
-          {event.event_type}
+          {event.event_type}{homeAwayTag(event) ? ` \u00b7 ${homeAwayTag(event)}` : ""}
         </span>
       </div>
       {!past && players.length > 0 && (

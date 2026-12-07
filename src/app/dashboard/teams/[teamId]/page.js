@@ -4,6 +4,7 @@ import { computeRecord, formatRecord } from "@/lib/constants";
 import CopyInviteButton from "./CopyInviteButton";
 import PasscodeManager from "@/components/PasscodeManager";
 import LocalDateTime from "@/components/LocalDateTime";
+import { opponentLabel } from "@/lib/eventLabel";
 
 export default async function TeamOverviewPage({ params }) {
   const { teamId } = await params;
@@ -20,7 +21,7 @@ export default async function TeamOverviewPage({ params }) {
   const [{ data: nextEvents }, { data: resultRows }] = await Promise.all([
     supabase
       .from("events")
-      .select("id, event_type, opponent, title, location, starts_at")
+      .select("id, event_type, opponent, is_home, title, location, starts_at")
       .eq("team_id", teamId)
       .gte("starts_at", new Date().toISOString())
       .order("starts_at")
@@ -87,7 +88,7 @@ export default async function TeamOverviewPage({ params }) {
             {nextEvents.map((e) => (
               <li key={e.id} className="text-sm">
                 <p className="font-semibold text-white">
-                  {e.event_type === "game" && e.opponent ? `vs ${e.opponent}` : e.title || (e.event_type === "practice" ? "Practice" : e.event_type === "game" ? "Game" : "Event")}
+                  {e.event_type === "game" && e.opponent ? opponentLabel(e) : e.title || (e.event_type === "practice" ? "Practice" : e.event_type === "game" ? "Game" : "Event")}
                 </p>
                 {/* Formatted in the browser: this is a server component, and the
                     server clock is UTC, so formatting here showed times 5 hours off. */}

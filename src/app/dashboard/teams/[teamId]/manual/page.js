@@ -88,7 +88,7 @@ export default function ManualPage() {
           <Section id="schedule" title="Schedule, results & stats">
             <p>The Schedule tab is your season calendar and your stat book.</p>
             <ul className="list-disc pl-5 space-y-1.5">
-              <Step><strong>Add games and events</strong> with opponent, date, time, and location. Any note you add to an event shows on your own schedule row and on the public site.</Step>
+              <Step><strong>Add games and events</strong> with opponent, date, time, and location. For a game, pick <strong>Home</strong> or <strong>Away</strong>: an away game shows as &quot;at Tigers&quot; instead of &quot;vs Tigers&quot; on your schedule and on the public site, so there is no need to type &quot;at&quot; into the opponent box. Any note you add to an event shows on your own schedule row and on the public site.</Step>
               <Step><strong>Record a result</strong> on a finished game with the <strong>Win / Loss / Tie</strong> buttons and the &quot;us&quot; and &quot;them&quot; score boxes. Your win-loss record is calculated automatically and shown on the public header &mdash; no more typing free text that might not count.</Step>
               <Step><strong>Enter stats</strong> per player per game in the stat grid. The columns match your sport (batting stats for baseball, points / goals / TDs for other sports, and so on). Season totals and averages build up automatically.</Step>
             </ul>

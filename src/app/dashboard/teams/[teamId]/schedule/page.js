@@ -6,6 +6,7 @@ import { STAT_KEYS } from "@/lib/constants";
 import { Input, Select, Label, Button, Card, EmptyState, ErrorText, Spinner, TextArea } from "@/components/ui";
 import { queueScheduleAlert } from "@/lib/pushClient";
 import { confirmDialog } from "@/components/confirm";
+import { opponentLabel, homeAwayTag } from "@/lib/eventLabel";
 
 // Push slice 3: build the human-readable alert line for a schedule change.
 // Formatted on the client so times render in the coach's local timezone.
@@ -18,7 +19,7 @@ function isUpcoming(iso) {
 function scheduleAlertPayload(kind, row) {
   const isGame = row.event_type === "game";
   const label = isGame
-    ? `Game${row.opponent ? " vs " + row.opponent : ""}`
+    ? `Game${row.opponent ? " " + opponentLabel(row) : ""}`
     : (row.title || (row.event_type === "practice" ? "Practice" : "Event"));
   const when = new Date(row.starts_at).toLocaleString("en-US", {
     weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
@@ -179,7 +180,7 @@ function EventRow({ event, past, players, rsvps, onEdit, onDelete, onStats }) {
         </div>
         <div className="flex-1 min-w-[180px]">
           <p className="font-semibold text-white">
-            {event.event_type === "game" && event.opponent ? `vs ${event.opponent}` : event.title || (event.event_type === "practice" ? "Practice" : event.event_type === "game" ? "Game" : "Team Event")}
+            {event.event_type === "game" && event.opponent ? opponentLabel(event) : event.title || (event.event_type === "practice" ? "Practice" : event.event_type === "game" ? "Game" : "Team Event")}
             {event.result && <span className="ml-2 text-[var(--color-accent-green)] font-bold">{event.result}</span>}
             {event.league_game_id && event.title && <span className="ml-2 text-xs font-semibold uppercase tracking-wider text-yellow-400">{event.title}</span>}
           </p>
@@ -201,7 +202,7 @@ function EventRow({ event, past, players, rsvps, onEdit, onDelete, onStats }) {
               ? "bg-blue-500/10 text-[var(--color-accent-blue)] border border-blue-500/25"
               : "bg-green-500/10 text-green-400 border border-green-500/25"
           }`}>
-            {event.event_type}
+            {event.event_type}{homeAwayTag(event) ? ` \u00b7 ${homeAwayTag(event)}` : ""}
           </span>
         )}
         <div className="flex gap-3 items-center">
@@ -319,7 +320,7 @@ function StatsEditor({ teamId, event, players, sport, onClose }) {
     <Card className="mb-6 border-green-500/25">
       <div className="flex items-center justify-between mb-1">
         <h3 className="font-bold text-lg">
-          📊 GAME STATS {event.opponent ? `— VS ${event.opponent.toUpperCase()}` : ""}
+          📊 GAME STATS {event.opponent ? `— ${opponentLabel(event).toUpperCase()}` : ""}
         </h3>
         <span className="text-xs text-slate-500">{d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>
       </div>
@@ -403,6 +404,8 @@ function EventForm({ teamId, event, onDone, onCancel }) {
   const supabase = createClient();
   const [type, setType] = useState(event?.event_type || "game");
   const [opponent, setOpponent] = useState(event?.opponent || "");
+  // "" = not said, "home", "away". Stored as events.is_home (null / true / false).
+  const [homeAway, setHomeAway] = useState(event?.is_home === true ? "home" : event?.is_home === false ? "away" : "");
   const [title, setTitle] = useState(event?.title || "");
   const [location, setLocation] = useState(event?.location || "");
   const [startsAt, setStartsAt] = useState(toLocalInputValue(event?.starts_at));
@@ -427,6 +430,7 @@ function EventForm({ teamId, event, onDone, onCancel }) {
       team_id: teamId,
       event_type: type,
       opponent: type === "game" ? opponent.trim() || null : null,
+      is_home: type === "game" ? (homeAway === "home" ? true : homeAway === "away" ? false : null) : null,
       title: title.trim() || null,
       location: location.trim() || null,
       starts_at: new Date(startsAt).toISOString(),
@@ -466,6 +470,7 @@ function EventForm({ teamId, event, onDone, onCancel }) {
       const meaningful =
         event.event_type !== row.event_type ||
         (event.opponent || null) !== row.opponent ||
+        (event.is_home ?? null) !== row.is_home ||
         (event.title || null) !== row.title ||
         (event.location || null) !== row.location ||
         new Date(event.starts_at).toISOString() !== row.starts_at;
@@ -481,7 +486,7 @@ function EventForm({ teamId, event, onDone, onCancel }) {
     <Card className="mb-6 border-blue-500/25">
       <h3 className="font-bold text-lg mb-4">{event ? "EDIT EVENT" : "ADD EVENT"}</h3>
       <form onSubmit={save} className="space-y-4">
-        <div className="grid sm:grid-cols-3 gap-4">
+        <div className="grid sm:grid-cols-4 gap-4">
           <div>
             <Label>Type</Label>
             <Select value={type} onChange={(e) => setType(e.target.value)}>
@@ -491,12 +496,24 @@ function EventForm({ teamId, event, onDone, onCancel }) {
             </Select>
           </div>
           {type === "game" ? (
-            <div className="sm:col-span-2">
-              <Label>Opponent</Label>
-              <Input value={opponent} onChange={(e) => setOpponent(e.target.value)} maxLength={80} placeholder="Eastside Eagles" />
-            </div>
+            <>
+              {/* Coaches used to type "at Tigers" into Opponent, and parents read
+                  "vs at Tigers". Away games now read "at Tigers" on their own. */}
+              <div>
+                <Label>Home or away</Label>
+                <Select value={homeAway} onChange={(e) => setHomeAway(e.target.value)}>
+                  <option value="">Not set</option>
+                  <option value="home">Home</option>
+                  <option value="away">Away</option>
+                </Select>
+              </div>
+              <div className="sm:col-span-2">
+                <Label>Opponent</Label>
+                <Input value={opponent} onChange={(e) => setOpponent(e.target.value)} maxLength={80} placeholder="Eastside Eagles" />
+              </div>
+            </>
           ) : (
-            <div className="sm:col-span-2">
+            <div className="sm:col-span-3">
               <Label>Title</Label>
               <Input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} placeholder={type === "practice" ? "Practice" : "Team pizza night"} />
             </div>

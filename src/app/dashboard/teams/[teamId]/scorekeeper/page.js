@@ -13,6 +13,7 @@ import { confirmDialog } from "@/components/confirm";
 import QuickAddPlayer from "@/components/QuickAddPlayer";
 import { QuickGameCard, ShareTeamCard, formatGameWhen } from "../FirstSession";
 import { fetchAll } from "@/lib/supabase/fetchAll";
+import { opponentLabel } from "@/lib/eventLabel";
 
 async function fetchScorekeeper(supabase, teamId) {
   const [{ data: team }, { data: eventRows }, { data: playerRows }] = await Promise.all([
@@ -138,7 +139,7 @@ function GameAddedCard({ teamId, event, isBaseball, onLineup }) {
     <div className="space-y-4 mb-6">
       <Card className="border-green-500/30">
         <p className="text-lg font-bold text-white">
-          ✅ Game 1{event.opponent ? ` vs ${event.opponent}` : ""} is on your schedule
+          ✅ Game 1{event.opponent ? ` ${opponentLabel(event)}` : ""} is on your schedule
         </p>
         <p className="text-[var(--color-accent-green)] font-semibold mt-0.5">{formatGameWhen(event.starts_at)}</p>
         <p className="text-sm text-slate-400 mt-2">
@@ -173,7 +174,7 @@ function GamePickRow({ event, teamId, onPick }) {
         <p className="text-xl font-bold text-white">{d.getDate()}</p>
       </div>
       <div className="flex-1">
-        <p className="font-semibold text-white">{event.opponent ? `vs ${event.opponent}` : "Game"}</p>
+        <p className="font-semibold text-white">{opponentLabel(event) || "Game"}</p>
         <p className="text-sm text-slate-400">{d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}{event.location ? ` · ${event.location}` : ""}</p>
       </div>
       {state === undefined ? null : state === null ? (
