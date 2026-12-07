@@ -20,11 +20,13 @@ import { accountDeletionState, BLOCK_MESSAGES, SUPPORT_EMAIL } from "@/lib/accou
 // the team, and keeps the team's name on them) and use counts that no longer
 // point at anyone.
 //
-// Order: the sign-in is deleted FIRST, and the database removes the profile,
-// the teams and everything under them in that same step, all or nothing. If
-// it fails, nothing has been lost and the coach can try again. Whatever the
-// database does not remove by itself is cleaned up after that, when there is
-// no way back anyway; a clean-up that fails is logged, not shown.
+// Order: two links the database cannot clear in time are cleared first
+// (team-board posts on other teams, payment rows). Then the sign-in is
+// deleted, and the database removes the profile, the teams and everything
+// under them in that same step, all or nothing. If it fails, nothing has been
+// lost and the coach can try again. Whatever the database does not remove by
+// itself is cleaned up after that, when there is no way back anyway; a
+// clean-up that fails is logged, not shown.
 export const maxDuration = 60;
 
 const FAILED = `Something went wrong and your account was not deleted. Try again, or email ${SUPPORT_EMAIL}.`;
@@ -72,15 +74,32 @@ export async function POST(request) {
     return NextResponse.json({ error: FAILED }, { status: 500 });
   }
 
-  // 2. The sign-in, and with it the profile, the teams and everything under
+  // 2. Payment rows are kept, without their link to the coach. The database
+  //    would clear that link itself, but too late: deleting a team stamps the
+  //    team's name on its payment rows first, and a payment row touched that
+  //    way while it still points at the vanishing account makes the database
+  //    refuse the whole delete. So the link is cleared here, and put back if
+  //    the delete fails.
+  const { data: unlinked, error: payErr } = await admin.from("payments").update({ coach_id: null }).eq("coach_id", user.id).select("id");
+  if (payErr) {
+    console.error("[account/delete] could not unlink payment rows");
+    return NextResponse.json({ error: FAILED }, { status: 500 });
+  }
+  const paymentIds = (unlinked || []).map((p) => p.id);
+
+  // 3. The sign-in, and with it the profile, the teams and everything under
   //    them, support messages and assistant-coach places.
   const { error: userErr } = await admin.auth.admin.deleteUser(user.id);
   if (userErr) {
     console.error(`[account/delete] sign-in delete failed: ${String(userErr.message || userErr).slice(0, 200)}`);
+    if (paymentIds.length > 0) {
+      const { error: relinkErr } = await admin.from("payments").update({ coach_id: user.id }).in("id", paymentIds);
+      if (relinkErr) console.error(`[account/delete] ${paymentIds.length} payment rows could not be linked back`);
+    }
     return NextResponse.json({ error: FAILED }, { status: 500 });
   }
 
-  // 3. What the database leaves behind. The account is gone, so from here on
+  // 4. What the database leaves behind. The account is gone, so from here on
   //    the answer is "deleted" whatever happens; failures are counted.
   let problems = 0;
   const after = await Promise.allSettled([
@@ -98,7 +117,7 @@ export async function POST(request) {
     if (r.status === "rejected" || r.value?.error) problems += 1;
   }
 
-  // 4. Files of the deleted teams.
+  // 5. Files of the deleted teams.
   let removed = 0;
   let leftover = 0;
   for (const teamId of teamIds) {
@@ -107,7 +126,7 @@ export async function POST(request) {
     leftover += r.leftover;
   }
 
-  // 5. Clear this browser's session cookies. The session is already dead.
+  // 6. Clear this browser's session cookies. The session is already dead.
   try {
     await supabase.auth.signOut({ scope: "local" });
   } catch {
