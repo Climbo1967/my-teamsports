@@ -6,7 +6,7 @@ import { STAT_KEYS, DERIVED_STATS, formatDerived } from "@/lib/constants";
 import { videoEmbedUrl } from "@/lib/video";
 import PlayField from "@/components/PlayField";
 import LocalDateTime from "@/components/LocalDateTime";
-import { opponentLabel, homeAwayTag } from "@/lib/eventLabel";
+import { opponentLabel, homeAwayTag, throughLabel, eventEndMs, eventTypeName } from "@/lib/eventLabel";
 import BoardSection from "./BoardSection";
 
 const NAV = [
@@ -167,8 +167,9 @@ function AnnouncementsSection({ announcements, slug }) {
 function ScheduleSection({ events, players, rsvps, slug }) {
   // Upcoming/past split as of when the page opened (not re-read every render).
   const [now] = useState(() => Date.now());
-  const upcoming = events.filter((e) => new Date(e.starts_at) >= now);
-  const past = events.filter((e) => new Date(e.starts_at) < now).reverse();
+  // A multi-day tournament stays in the upcoming list through its last day.
+  const upcoming = events.filter((e) => eventEndMs(e) >= now);
+  const past = events.filter((e) => eventEndMs(e) < now).reverse();
 
   return (
     <section id="schedule" className="scroll-mt-20">
@@ -217,11 +218,13 @@ function EventCard({ event, past, players, rsvps, slug }) {
           <p className="font-semibold text-white">
             {event.event_type === "game" && event.opponent
               ? opponentLabel(event)
-              : event.title || (event.event_type === "practice" ? "Practice" : event.event_type === "game" ? "Game" : "Team Event")}
+              : event.title || eventTypeName(event.event_type)}
             {event.result && <span className="ml-2 text-[var(--color-accent-green)] font-bold">{event.result}</span>}
           </p>
           <p className="text-sm text-slate-400">
             <LocalDateTime iso={event.starts_at} dateOptions={{ weekday: "short" }} timeOptions={{ hour: "numeric", minute: "2-digit" }} />
+            {/* The last day is a plain date, so it reads the same in every time zone. */}
+            {throughLabel(event) ? `, ${throughLabel(event)}` : ""}
             {event.location ? ` · ${event.location}` : ""}
           </p>
           {event.notes && <p className="text-xs text-slate-500 mt-1">{event.notes}</p>}
@@ -229,7 +232,9 @@ function EventCard({ event, past, players, rsvps, slug }) {
         <span className={`text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full ${
           event.event_type === "game"
             ? "bg-blue-500/10 text-[var(--color-accent-blue)] border border-blue-500/25"
-            : "bg-green-500/10 text-green-400 border border-green-500/25"
+            : event.event_type === "tournament"
+              ? "bg-purple-500/10 text-purple-300 border border-purple-500/25"
+              : "bg-green-500/10 text-green-400 border border-green-500/25"
         }`}>
           {event.event_type}{homeAwayTag(event) ? ` \u00b7 ${homeAwayTag(event)}` : ""}
         </span>

@@ -4,7 +4,7 @@ import { computeRecord, formatRecord } from "@/lib/constants";
 import CopyInviteButton from "./CopyInviteButton";
 import PasscodeManager from "@/components/PasscodeManager";
 import LocalDateTime from "@/components/LocalDateTime";
-import { opponentLabel } from "@/lib/eventLabel";
+import { opponentLabel, throughLabel, eventEndMs, eventTypeName } from "@/lib/eventLabel";
 
 export default async function TeamOverviewPage({ params }) {
   const { teamId } = await params;
@@ -18,14 +18,21 @@ export default async function TeamOverviewPage({ params }) {
     supabase.from("photos").select("id", { count: "exact", head: true }).eq("team_id", teamId),
   ]);
 
-  const [{ data: nextEvents }, { data: resultRows }] = await Promise.all([
+  // Next up: events that have not started, plus a multi-day tournament that is
+  // still running (its last day is today or later). The day filter is a day
+  // generous; eventEndMs() below makes the exact cut.
+  const nowDate = new Date();
+  const nowMs = nowDate.getTime();
+  const nowIso = nowDate.toISOString();
+  const yesterday = new Date(nowMs - 86_400_000).toISOString().slice(0, 10);
+  const [{ data: nextRows }, { data: resultRows }] = await Promise.all([
     supabase
       .from("events")
-      .select("id, event_type, opponent, is_home, title, location, starts_at")
+      .select("id, event_type, opponent, is_home, title, location, starts_at, ends_on")
       .eq("team_id", teamId)
-      .gte("starts_at", new Date().toISOString())
+      .or(`starts_at.gte."${nowIso}",ends_on.gte."${yesterday}"`)
       .order("starts_at")
-      .limit(3),
+      .limit(8),
     supabase
       .from("events")
       .select("result")
@@ -33,6 +40,7 @@ export default async function TeamOverviewPage({ params }) {
       .not("result", "is", null),
   ]);
 
+  const nextEvents = (nextRows || []).filter((e) => eventEndMs(e) >= nowMs).slice(0, 3);
   const record = computeRecord(resultRows || []);
 
   const stats = [
@@ -88,12 +96,13 @@ export default async function TeamOverviewPage({ params }) {
             {nextEvents.map((e) => (
               <li key={e.id} className="text-sm">
                 <p className="font-semibold text-white">
-                  {e.event_type === "game" && e.opponent ? opponentLabel(e) : e.title || (e.event_type === "practice" ? "Practice" : e.event_type === "game" ? "Game" : "Event")}
+                  {e.event_type === "game" && e.opponent ? opponentLabel(e) : e.title || eventTypeName(e.event_type, "Event")}
                 </p>
                 {/* Formatted in the browser: this is a server component, and the
                     server clock is UTC, so formatting here showed times 5 hours off. */}
                 <p className="text-slate-500">
                   <LocalDateTime iso={e.starts_at} />
+                  {throughLabel(e) ? `, ${throughLabel(e)}` : ""}
                 </p>
               </li>
             ))}

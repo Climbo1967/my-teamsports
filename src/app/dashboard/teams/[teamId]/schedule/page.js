@@ -6,7 +6,7 @@ import { STAT_KEYS } from "@/lib/constants";
 import { Input, Select, Label, Button, Card, EmptyState, ErrorText, Spinner, TextArea } from "@/components/ui";
 import { queueScheduleAlert } from "@/lib/pushClient";
 import { confirmDialog } from "@/components/confirm";
-import { opponentLabel, homeAwayTag } from "@/lib/eventLabel";
+import { opponentLabel, homeAwayTag, throughLabel, eventEndMs, eventTypeName } from "@/lib/eventLabel";
 
 // Push slice 3: build the human-readable alert line for a schedule change.
 // Formatted on the client so times render in the coach's local timezone.
@@ -20,10 +20,13 @@ function scheduleAlertPayload(kind, row) {
   const isGame = row.event_type === "game";
   const label = isGame
     ? `Game${row.opponent ? " " + opponentLabel(row) : ""}`
-    : (row.title || (row.event_type === "practice" ? "Practice" : "Event"));
-  const when = new Date(row.starts_at).toLocaleString("en-US", {
+    : (row.title || eventTypeName(row.event_type, "Event"));
+  const starts = new Date(row.starts_at).toLocaleString("en-US", {
     weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit",
   });
+  // A tournament that runs more than a day: "Sat, Jan 16, 8:00 AM, through Sun, Jan 17".
+  const through = throughLabel(row);
+  const when = through ? `${starts}, ${through}` : starts;
   return { kind, label, when, location: row.location || null };
 }
 
@@ -89,8 +92,9 @@ export default function SchedulePage({ params }) {
 
   if (!events) return <Spinner />;
 
-  const upcoming = events.filter((e) => new Date(e.starts_at) >= now);
-  const past = events.filter((e) => new Date(e.starts_at) < now).reverse();
+  // A multi-day tournament stays under Upcoming through its last day.
+  const upcoming = events.filter((e) => eventEndMs(e) >= now);
+  const past = events.filter((e) => eventEndMs(e) < now).reverse();
 
   return (
     <div>
@@ -180,12 +184,13 @@ function EventRow({ event, past, players, rsvps, onEdit, onDelete, onStats }) {
         </div>
         <div className="flex-1 min-w-[180px]">
           <p className="font-semibold text-white">
-            {event.event_type === "game" && event.opponent ? opponentLabel(event) : event.title || (event.event_type === "practice" ? "Practice" : event.event_type === "game" ? "Game" : "Team Event")}
+            {event.event_type === "game" && event.opponent ? opponentLabel(event) : event.title || eventTypeName(event.event_type)}
             {event.result && <span className="ml-2 text-[var(--color-accent-green)] font-bold">{event.result}</span>}
             {event.league_game_id && event.title && <span className="ml-2 text-xs font-semibold uppercase tracking-wider text-yellow-400">{event.title}</span>}
           </p>
           <p className="text-sm text-slate-400">
             {d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}
+            {throughLabel(event) ? `, ${throughLabel(event)}` : ""}
             {event.location ? ` · ${event.location}` : ""}
           </p>
           {event.notes && <p className="text-xs text-slate-500 mt-1 whitespace-pre-wrap">{event.notes}</p>}
@@ -200,7 +205,9 @@ function EventRow({ event, past, players, rsvps, onEdit, onDelete, onStats }) {
           <span className={`text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full ${
             event.event_type === "game"
               ? "bg-blue-500/10 text-[var(--color-accent-blue)] border border-blue-500/25"
-              : "bg-green-500/10 text-green-400 border border-green-500/25"
+              : event.event_type === "tournament"
+                ? "bg-purple-500/10 text-purple-300 border border-purple-500/25"
+                : "bg-green-500/10 text-green-400 border border-green-500/25"
           }`}>
             {event.event_type}{homeAwayTag(event) ? ` \u00b7 ${homeAwayTag(event)}` : ""}
           </span>
@@ -409,6 +416,8 @@ function EventForm({ teamId, event, onDone, onCancel }) {
   const [title, setTitle] = useState(event?.title || "");
   const [location, setLocation] = useState(event?.location || "");
   const [startsAt, setStartsAt] = useState(toLocalInputValue(event?.starts_at));
+  // Tournaments only: the last day, as a plain date. Empty = a one-day tournament.
+  const [lastDay, setLastDay] = useState(event?.ends_on || "");
   const _pr = parseResult(event?.result);
   const [outcome, setOutcome] = useState(_pr.outcome);
   const [usScore, setUsScore] = useState(_pr.us);
@@ -424,8 +433,14 @@ function EventForm({ teamId, event, onDone, onCancel }) {
 
   async function save(e) {
     e.preventDefault();
-    setBusy(true);
     setError(null);
+    // The day the event starts, as the coach sees it ("2027-01-16").
+    const startDay = startsAt.slice(0, 10);
+    if (type === "tournament" && lastDay && lastDay < startDay) {
+      setError("The last day can't be before the day it starts.");
+      return;
+    }
+    setBusy(true);
     const row = {
       team_id: teamId,
       event_type: type,
@@ -434,13 +449,15 @@ function EventForm({ teamId, event, onDone, onCancel }) {
       title: title.trim() || null,
       location: location.trim() || null,
       starts_at: new Date(startsAt).toISOString(),
+      // Only a tournament that runs past its first day has a last day.
+      ends_on: type === "tournament" && lastDay && lastDay > startDay ? lastDay : null,
       result: composeResult(outcome, usScore, themScore),
       notes: notes.trim() || null,
     };
     // Repeat weekly: expand one entry into a row per week through the end date.
     // Capped at 26 weeks; results/notes only ever apply to the first occurrence.
     let rows = [row];
-    if (!event && repeat && repeatUntil) {
+    if (!event && repeat && repeatUntil && type !== "tournament") {
       const until = new Date(repeatUntil + "T23:59:59");
       rows = [];
       const cursor = new Date(startsAt);
@@ -473,6 +490,7 @@ function EventForm({ teamId, event, onDone, onCancel }) {
         (event.is_home ?? null) !== row.is_home ||
         (event.title || null) !== row.title ||
         (event.location || null) !== row.location ||
+        (event.ends_on || null) !== row.ends_on ||
         new Date(event.starts_at).toISOString() !== row.starts_at;
       if (meaningful && (isFuture || wasFuture)) {
         queueScheduleAlert(teamId, scheduleAlertPayload("changed", row));
@@ -492,6 +510,7 @@ function EventForm({ teamId, event, onDone, onCancel }) {
             <Select value={type} onChange={(e) => setType(e.target.value)}>
               <option value="game">Game</option>
               <option value="practice">Practice</option>
+              <option value="tournament">Tournament</option>
               <option value="other">Other</option>
             </Select>
           </div>
@@ -514,24 +533,31 @@ function EventForm({ teamId, event, onDone, onCancel }) {
             </>
           ) : (
             <div className="sm:col-span-3">
-              <Label>Title</Label>
-              <Input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} placeholder={type === "practice" ? "Practice" : "Team pizza night"} />
+              <Label>{type === "tournament" ? "Tournament name" : "Title"}</Label>
+              <Input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} placeholder={type === "practice" ? "Practice" : type === "tournament" ? "Spring Classic" : "Team pizza night"} />
             </div>
           )}
         </div>
 
         <div className="grid sm:grid-cols-2 gap-4">
           <div>
-            <Label>Date &amp; Time *</Label>
+            <Label>{type === "tournament" ? "Starts *" : <>Date &amp; Time *</>}</Label>
             <Input type="datetime-local" value={startsAt} onChange={(e) => setStartsAt(e.target.value)} required />
           </div>
           <div>
             <Label>Location</Label>
             <Input value={location} onChange={(e) => setLocation(e.target.value)} maxLength={120} placeholder="City Park Field 3" />
           </div>
+          {type === "tournament" && (
+            <div>
+              <Label>Last day</Label>
+              <Input type="date" value={lastDay} min={startsAt ? startsAt.slice(0, 10) : undefined} onChange={(e) => setLastDay(e.target.value)} aria-label="Last day" />
+              <p className="text-xs text-slate-500 mt-1.5">Leave empty for a one-day tournament.</p>
+            </div>
+          )}
         </div>
 
-        {!event && (
+        {!event && type !== "tournament" && (
           <div className="flex flex-wrap items-end gap-4">
             <label className="flex items-center gap-2 text-sm text-slate-300 cursor-pointer select-none pb-2.5">
               <input
