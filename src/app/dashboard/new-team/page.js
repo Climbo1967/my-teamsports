@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
@@ -8,6 +8,7 @@ import { ColorPicker } from "@/components/ui";
 import { DEFAULT_TEAM_COLOR, SPORTS, defaultSeason } from "@/lib/constants";
 import { uploadTeamImage } from "@/lib/upload";
 import { pingCounter } from "@/components/ViewPing";
+import { sportFromLandingPath } from "@/lib/landingSport";
 
 // Unambiguous characters only (no 0/O, 1/I/L)
 const PASSCODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -70,6 +71,8 @@ export default function NewTeamPage() {
   const router = useRouter();
   const [name, setName] = useState("");
   const [sport, setSport] = useState("baseball");
+  // True once the coach has picked a sport themselves; nothing overrides it.
+  const sportPicked = useRef(false);
   const [ageGroup, setAgeGroup] = useState("");
   const [season, setSeason] = useState(() => defaultSeason());
   const [color, setColor] = useState(DEFAULT_TEAM_COLOR);
@@ -81,6 +84,28 @@ export default function NewTeamPage() {
   const [loading, setLoading] = useState(false);
   const [created, setCreated] = useState(null);
   const [dupeName, setDupeName] = useState(null);
+
+  // Start on the sport of the page this coach first landed on (recorded at
+  // sign-up), instead of always Baseball: a coach who searched for a softball
+  // team site and never touched the picker ended up with a baseball team.
+  // Only a first guess. It never replaces a sport the coach has tapped, and
+  // any failure leaves the form exactly as it was.
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      try {
+        const supabase = createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) return;
+        const { data } = await supabase.from("profiles").select("signup_landing_path").eq("id", user.id).maybeSingle();
+        const guess = sportFromLandingPath(data?.signup_landing_path);
+        if (live && guess && !sportPicked.current) setSport(guess);
+      } catch {
+        /* keep the default */
+      }
+    })();
+    return () => { live = false; };
+  }, []);
 
   async function handleSubmit(e, { allowDuplicate = false } = {}) {
     e?.preventDefault?.();
@@ -280,7 +305,8 @@ export default function NewTeamPage() {
               <button
                 key={s.value}
                 type="button"
-                onClick={() => setSport(s.value)}
+                onClick={() => { sportPicked.current = true; setSport(s.value); }}
+                aria-pressed={sport === s.value}
                 className={`flex flex-col items-center gap-1 rounded-xl border px-2 py-3 transition-all ${
                   sport === s.value
                     ? "border-[var(--color-accent-blue)] bg-blue-500/10"
