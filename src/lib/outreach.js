@@ -75,6 +75,14 @@ export function normalizeProposal(raw) {
   return { ok: true, value: { ref, reason, subject, body, built: built || null, confidence: confidence || null } };
 }
 
+// Checks the owner's edit of a waiting draft (subject and message only), by
+// the same rules a new proposal has to pass.
+// Returns { ok: true, subject, body } or { ok: false, detail }.
+export function normalizeEdit(raw) {
+  const checked = normalizeProposal({ ref: "edit", reason: "edit", subject: raw?.subject, body: raw?.body });
+  return checked.ok ? { ok: true, subject: checked.value.subject, body: checked.value.body } : { ok: false, detail: checked.detail };
+}
+
 // Finds the coach a ref points at: an email, a coach id, or a team id (the
 // trial board lists teams, so a team id means that team's coach).
 export function resolveCoach(ref, snapshot) {

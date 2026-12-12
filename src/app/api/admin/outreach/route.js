@@ -5,10 +5,17 @@ import { sendEmail } from "@/lib/email";
 import { rateLimited, RATE_MSG } from "@/lib/ratelimit";
 import { coachFillIns, fillTemplate } from "@/lib/coachEmailPlan";
 import { loadCoachSnapshot, renderCoachEmail } from "@/lib/coachEmail";
-import { outreachBody } from "@/lib/outreach";
+import { normalizeEdit, outreachBody } from "@/lib/outreach";
 
-// The owner's decision on one draft in the outreach queue: send it or skip it.
-// POST { id, action: "send" | "skip" }. Admin-only via is_admin().
+// The owner's decision on one draft in the outreach queue: send it, skip it,
+// or edit its wording first.
+// POST { id, action: "send" | "skip" } or { id, action: "edit", subject, body }.
+// Admin-only via is_admin().
+//
+// Edit (owner directive, 2026-12-12: "I should be able to edit drafts")
+// replaces the subject and message of a draft that is still waiting, under the
+// same rules a new draft has to pass. It changes nothing else and sends
+// nothing; a draft that was already sent or skipped cannot be edited.
 //
 // Send goes through the same path as the admin email tool: from the app's
 // verified address with the owner's first name, Reply-To the owner, the
@@ -34,8 +41,13 @@ export async function POST(request) {
   }
   const id = String(payload?.id || "").trim();
   const action = payload?.action;
-  if (!UUID.test(id) || (action !== "send" && action !== "skip")) {
+  if (!UUID.test(id) || (action !== "send" && action !== "skip" && action !== "edit")) {
     return NextResponse.json({ error: "Bad request." }, { status: 400 });
+  }
+  let edited = null;
+  if (action === "edit") {
+    edited = normalizeEdit(payload);
+    if (!edited.ok) return NextResponse.json({ error: edited.detail.replace(/^subject is/, "The subject is").replace(/^body is/, "The message is").replace(/^body must/, "The message must") }, { status: 400 });
   }
 
   const supabase = await createClient();
@@ -55,6 +67,17 @@ export async function POST(request) {
     .select("id, coach_id, email, subject, body, proposed_by")
     .maybeSingle();
   const gone = () => NextResponse.json({ error: "That draft was already sent or skipped." }, { status: 409 });
+
+  if (action === "edit") {
+    const { data: row, error } = await admin
+      .from("outreach_proposals")
+      .update({ subject: edited.subject, body: edited.body })
+      .eq("id", id).eq("status", "pending")
+      .select("id")
+      .maybeSingle();
+    if (error) return NextResponse.json({ error: "Could not save your changes. Try again." }, { status: 500 });
+    return row ? NextResponse.json({ ok: true, status: "pending", edited: true }) : gone();
+  }
 
   if (action === "skip") {
     const { data: row, error } = await close("skipped");
