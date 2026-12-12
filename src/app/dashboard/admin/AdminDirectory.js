@@ -308,12 +308,12 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
   ];
 
   return (
-    // Right padding (wide windows only) keeps the page clear of the section
-    // column pinned to the right edge: none once the side margin is wide
+    // Left padding (wide windows only) keeps the page clear of the section
+    // column pinned to the left edge: none once the side margin is wide
     // enough to hold it, up to the column's full width when there is no margin.
     // Bottom padding (small screens) keeps the last rows clear of the
     // Sections button.
-    <div className="pb-20 lg:pb-0 lg:pr-[clamp(0px,calc(168px_-_(100vw_-_1100px)_/_2),168px)]">
+    <div className="pb-20 lg:pb-0 lg:pl-[clamp(0px,calc(168px_-_(100vw_-_1100px)_/_2),168px)]">
       <AdminSectionNav sections={sections} onGo={goTo} />
       <h1 id="admin-top" className="text-3xl md:text-4xl font-bold mb-1 scroll-mt-24">ADMIN</h1>
       <p className="text-slate-400 mb-8">Who&apos;s using My-Team Sports, and tools to reach them. <span className="text-slate-600">· live &mdash; refreshes every 30s</span></p>

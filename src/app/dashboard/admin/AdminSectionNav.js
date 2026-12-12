@@ -5,8 +5,10 @@ import { useEffect, useRef, useState } from "react";
 // Quick navigation for the admin page (owner directive, 2026-12-12): one item
 // per section of the long page, each jumping to its section.
 //
-// - Wide windows (1024px and up): a column pinned to the right edge. The page
-//   content makes room for it (see the padding on AdminDirectory's wrapper).
+// - Wide windows (1024px and up): a column pinned to the left edge, where the
+//   owner's other apps have theirs (moved from the right the day it shipped,
+//   at his request). The page content makes room for it (see the padding on
+//   AdminDirectory's wrapper).
 // - Narrower (phones, small tablets): a "Sections" button in the bottom-right
 //   corner that opens the same list.
 //
@@ -107,11 +109,11 @@ export default function AdminSectionNav({ sections, onGo }) {
 
   return (
     <>
-      {/* Wide windows: the column on the right. */}
+      {/* Wide windows: the column on the left. */}
       <nav
         aria-label="Admin sections"
         data-admin-nav="column"
-        className="hidden lg:block fixed right-3 top-24 z-30 w-40 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-white/[0.08] bg-[var(--color-navy-mid)] p-2 shadow-xl shadow-black/30"
+        className="hidden lg:block fixed left-3 top-24 z-30 w-40 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-white/[0.08] bg-[var(--color-navy-mid)] p-2 shadow-xl shadow-black/30"
       >
         <p className="px-2.5 pt-1 pb-2 text-[11px] font-semibold uppercase tracking-widest text-slate-500">Sections</p>
         <Items sections={sections} active={active} onPick={pick} />
