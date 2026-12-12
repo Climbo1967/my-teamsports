@@ -7,7 +7,7 @@ import { Card, Select, Label } from "@/components/ui";
 import { FILL_INS, fillTemplate, tokensUsed } from "@/lib/coachEmailPlan";
 import AdminSectionNav from "./AdminSectionNav";
 
-const KIND_LABELS = { welcome: "Welcome", trial_ending: "Trial ending", trial_ended: "Trial ended", nudge_site_live: "Team site live", nudge_parents_see: "What parents see", admin: "From you" };
+const KIND_LABELS = { welcome: "Welcome", trial_ending: "Trial ending", trial_ended: "Trial ended", nudge_site_live: "Team site live", nudge_parents_see: "What parents see", admin: "From you", outreach: "Outreach" };
 
 // Open/closed state for the two long lists (Coaches, Teams). Both start
 // collapsed. The choice is remembered in this browser; if storage is blocked
@@ -102,7 +102,7 @@ function PaidCell({ info, known }) {
 // the Email Coaches card (activation funnel, AI Coach use, support requests).
 // payments: money collected through Stripe ({ paid_teams, total_cents,
 // last_paid, teams: { id: {...} } }), or null when it could not be read.
-export default function AdminDirectory({ data, counters = {}, emailMeta = null, emailLog = [], openSupport = 0, teamViews = null, payments = null, children = null }) {
+export default function AdminDirectory({ data, counters = {}, emailMeta = null, emailLog = [], openSupport = 0, outreachWaiting = 0, teamViews = null, payments = null, children = null }) {
   const { totals, teams, coaches } = data;
   const [roleFilter, setRoleFilter] = useState("all");
   const [sportFilter, setSportFilter] = useState("all");
@@ -300,7 +300,8 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
     { id: "summary", label: "Summary", icon: "📊", to: "admin-top" },
     { id: "funnel", label: "Funnel", icon: "🚀", to: "admin-funnel" },
     { id: "ai", label: "AI Coach Use", icon: "🤖", to: "admin-ai-use" },
-    { id: "support", label: "Support", icon: "🛟", to: "support-requests", badge: openSupport > 0 ? openSupport : null },
+    { id: "support", label: "Support", icon: "🛟", to: "support-requests", badge: openSupport > 0 ? openSupport : null, badgeLabel: "open" },
+    { id: "outreach", label: "Outreach", icon: "🤝", to: "admin-outreach", badge: outreachWaiting > 0 ? outreachWaiting : null, badgeLabel: "waiting" },
     { id: "email", label: "Email Coaches", icon: "📣", to: "admin-email" },
     { id: "sent", label: "Emails Sent", icon: "📨", to: "admin-email-log" },
     { id: "coaches", label: "Coaches", icon: "🧢", ...COACHES },

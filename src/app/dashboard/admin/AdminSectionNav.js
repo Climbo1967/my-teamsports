@@ -12,9 +12,11 @@ import { useEffect, useRef, useState } from "react";
 // - Narrower (phones, small tablets): a "Sections" button in the bottom-right
 //   corner that opens the same list.
 //
-// sections: [{ id, label, icon, to, open?, badge? }]. `to` is the id of the
-//   element to scroll to; `open` is the saved flag of a collapsed list to open
-//   first; `badge` is a small orange count (open support tickets).
+// sections: [{ id, label, icon, to, open?, badge?, badgeLabel? }]. `to` is the
+//   id of the element to scroll to; `open` is the saved flag of a collapsed
+//   list to open first; `badge` is a small orange count (open support tickets,
+//   outreach drafts waiting) and `badgeLabel` the word a screen reader hears
+//   after it.
 // onGo(section): does the jump (AdminDirectory's goTo, shared with the tiles).
 
 // A section is "current" once its top has passed this line (px from the top
@@ -52,7 +54,7 @@ function Items({ sections, active, onPick }) {
               {s.badge ? (
                 <span className="shrink-0 rounded-full bg-orange-500 text-white text-[11px] font-bold px-1.5 py-0.5 leading-none">
                   {s.badge}
-                  <span className="sr-only"> open</span>
+                  <span className="sr-only"> {s.badgeLabel || "waiting"}</span>
                 </span>
               ) : null}
             </button>
@@ -151,7 +153,7 @@ export default function AdminSectionNav({ sections, onGo }) {
           {badgeTotal > 0 && !open ? (
             <span className="rounded-full bg-orange-500 text-white text-[11px] font-bold px-1.5 py-0.5 leading-none">
               {badgeTotal}
-              <span className="sr-only"> open support tickets</span>
+              <span className="sr-only"> waiting for you</span>
             </span>
           ) : null}
         </button>

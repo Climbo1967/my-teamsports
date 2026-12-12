@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { coachFillIns, groupEmailLog } from "@/lib/coachEmailPlan";
+import { coachFillIns, fillTemplate, groupEmailLog } from "@/lib/coachEmailPlan";
 import { loadCoachSnapshot } from "@/lib/coachEmail";
 import { loadAiUseRows } from "@/lib/aiUse";
 import { summarizeAiUse } from "@/lib/aiUseSummary";
@@ -9,6 +9,8 @@ import AdminDirectory from "./AdminDirectory";
 import AdminActivation from "./AdminActivation";
 import AdminSupport from "./AdminSupport";
 import AdminAiUse from "./AdminAiUse";
+import AdminOutreach from "./AdminOutreach";
+import { coachIsPaying, outreachBody } from "@/lib/outreach";
 
 export const metadata = { title: "Admin | My-Team Sports" };
 
@@ -53,6 +55,15 @@ export default async function AdminPage() {
   // turns sending off rather than sending without an unsubscribe link.
   let emailMeta = null;
   let emailLog = [];
+  // Outreach drafts waiting for a Send or Skip (admin-only by RLS), newest
+  // first. Null until the outreach_proposals migration is applied, or when the
+  // coach list cannot be read; the section then says it is not set up.
+  let outreach = null;
+  const { data: outreachRows, error: outreachError } = await supabase
+    .from("outreach_proposals")
+    .select("id, coach_id, email, reason, subject, body, built, confidence, proposed_by, status, created_at, decided_at, decision_note")
+    .order("created_at", { ascending: false })
+    .limit(60);
   // AI Coach use log, summarised for real coaches only. Null when either the
   // log table or the coach snapshot isn't available.
   let aiUse = null;
@@ -79,6 +90,39 @@ export default async function AdminPage() {
     // per trial). 300 rows is enough to fill the 100 lines shown.
     emailLog = groupEmailLog(log || [], 100);
 
+    // Each draft with its coach's details and the email exactly as it would go.
+    if (!outreachError && outreachRows) {
+      const today = now.toISOString().slice(0, 10);
+      const coachById = new Map(snap.snapshot.coaches.map((c) => [c.id, c]));
+      const day = (d) => new Date(`${String(d).slice(0, 10)}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+      outreach = outreachRows.map((p) => {
+        const coach = coachById.get(p.coach_id) || null;
+        const teams = coach ? teamsByCoach.get(coach.id) || [] : [];
+        const fill = coachFillIns(coach || {}, teams, now);
+        const flags = [];
+        if (p.status === "pending") {
+          if (!coach) flags.push("This coach no longer has an account");
+          else {
+            if (coach.opt_out) flags.push("Unsubscribed since this was drafted; it will not send");
+            if (coachIsPaying(teams, today)) flags.push("Has paid since this was drafted");
+          }
+        }
+        return {
+          id: p.id, status: p.status, created_at: p.created_at, decided_at: p.decided_at, decision_note: p.decision_note,
+          reason: p.reason, built: p.built, confidence: p.confidence, proposed_by: p.proposed_by,
+          email: coach?.email || p.email, coach_name: coach?.full_name || null,
+          teams: teams.map((t) => {
+            const paid = t.paid_through && String(t.paid_through).slice(0, 10) >= today;
+            const trial = t.trial_ends_at ? `trial ${String(t.trial_ends_at).slice(0, 10) >= today ? "ends" : "ended"} ${day(t.trial_ends_at)}` : "no trial date";
+            return `${t.name} (${t.players || 0} players, ${paid ? `paid through ${day(t.paid_through)}` : trial})`;
+          }),
+          subject: fillTemplate(p.subject, fill.values),
+          preview: outreachBody(fillTemplate(p.body, fill.values), fill.greeting),
+          flags,
+        };
+      });
+    }
+
     const use = await loadAiUseRows(admin);
     if (use.ok) {
       aiUse = summarizeAiUse(use.rows, snap.snapshot.teams, snap.snapshot.coaches, now);
@@ -90,7 +134,7 @@ export default async function AdminPage() {
     <>
       {/* The three panels render inside the directory, under the summary
           tiles and above the Email Coaches card. */}
-      <AdminDirectory data={data} counters={counters || {}} emailMeta={emailMeta} emailLog={emailLog} openSupport={openSupport} teamViews={teamViews || null} payments={payments || null}>
+      <AdminDirectory data={data} counters={counters || {}} emailMeta={emailMeta} emailLog={emailLog} openSupport={openSupport} outreachWaiting={(outreach || []).filter((o) => o.status === "pending").length} teamViews={teamViews || null} payments={payments || null}>
         {/* Targets of the section list beside the page. */}
         <div id="admin-funnel" className="scroll-mt-24">
           <AdminActivation data={data} />
@@ -101,6 +145,10 @@ export default async function AdminPage() {
         {/* Target of the "Open support tickets" tile. */}
         <div id="support-requests" className="scroll-mt-24">
           <AdminSupport initial={support || []} replies={supportReplies || []} />
+        </div>
+        {/* Drafts from the owner's assistant, waiting for Send or Skip. */}
+        <div id="admin-outreach" className="scroll-mt-24">
+          <AdminOutreach items={outreach} />
         </div>
       </AdminDirectory>
     </>
