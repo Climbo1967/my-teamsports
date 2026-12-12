@@ -91,8 +91,13 @@ export default async function AdminPage() {
       {/* The three panels render inside the directory, under the summary
           tiles and above the Email Coaches card. */}
       <AdminDirectory data={data} counters={counters || {}} emailMeta={emailMeta} emailLog={emailLog} openSupport={openSupport} teamViews={teamViews || null} payments={payments || null}>
-        <AdminActivation data={data} />
-        <AdminAiUse summary={aiUse} truncated={aiUseTruncated} />
+        {/* Targets of the section list beside the page. */}
+        <div id="admin-funnel" className="scroll-mt-24">
+          <AdminActivation data={data} />
+        </div>
+        <div id="admin-ai-use" className="scroll-mt-24">
+          <AdminAiUse summary={aiUse} truncated={aiUseTruncated} />
+        </div>
         {/* Target of the "Open support tickets" tile. */}
         <div id="support-requests" className="scroll-mt-24">
           <AdminSupport initial={support || []} replies={supportReplies || []} />

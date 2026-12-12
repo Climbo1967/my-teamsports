@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { SPORTS, SPORT_EMOJI, sportLabel } from "@/lib/constants";
 import { Card, Select, Label } from "@/components/ui";
 import { FILL_INS, fillTemplate, tokensUsed } from "@/lib/coachEmailPlan";
+import AdminSectionNav from "./AdminSectionNav";
 
 const KIND_LABELS = { welcome: "Welcome", trial_ending: "Trial ending", trial_ended: "Trial ended", nudge_site_live: "Team site live", nudge_parents_see: "What parents see", admin: "From you" };
 
@@ -293,9 +294,28 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
     }, 60);
   }
 
+  // The section list beside the page (AdminSectionNav), in page order. Each
+  // one jumps the same way the tiles do.
+  const sections = [
+    { id: "summary", label: "Summary", icon: "📊", to: "admin-top" },
+    { id: "funnel", label: "Funnel", icon: "🚀", to: "admin-funnel" },
+    { id: "ai", label: "AI Coach Use", icon: "🤖", to: "admin-ai-use" },
+    { id: "support", label: "Support", icon: "🛟", to: "support-requests", badge: openSupport > 0 ? openSupport : null },
+    { id: "email", label: "Email Coaches", icon: "📣", to: "admin-email" },
+    { id: "sent", label: "Emails Sent", icon: "📨", to: "admin-email-log" },
+    { id: "coaches", label: "Coaches", icon: "🧢", ...COACHES },
+    { id: "teams", label: "Teams", icon: "🏟️", ...TEAMS },
+  ];
+
   return (
-    <div>
-      <h1 className="text-3xl md:text-4xl font-bold mb-1">ADMIN</h1>
+    // Right padding (wide windows only) keeps the page clear of the section
+    // column pinned to the right edge: none once the side margin is wide
+    // enough to hold it, up to the column's full width when there is no margin.
+    // Bottom padding (small screens) keeps the last rows clear of the
+    // Sections button.
+    <div className="pb-20 lg:pb-0 lg:pr-[clamp(0px,calc(168px_-_(100vw_-_1100px)_/_2),168px)]">
+      <AdminSectionNav sections={sections} onGo={goTo} />
+      <h1 id="admin-top" className="text-3xl md:text-4xl font-bold mb-1 scroll-mt-24">ADMIN</h1>
       <p className="text-slate-400 mb-8">Who&apos;s using My-Team Sports, and tools to reach them. <span className="text-slate-600">· live &mdash; refreshes every 30s</span></p>
 
       {/* SUMMARY */}
@@ -321,7 +341,7 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
 
       {/* COACH DIRECTORY + EMAIL TOOLS */}
       <Card className="mb-10">
-        <h2 className="text-xl font-bold mb-4">📣 EMAIL COACHES</h2>
+        <h2 id="admin-email" className="text-xl font-bold mb-4 scroll-mt-28">📣 EMAIL COACHES</h2>
         <div className="grid sm:grid-cols-3 gap-4 mb-4">
           <div>
             <Label>Role</Label>
@@ -457,7 +477,7 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
       </Card>
 
       {/* SENT LOG */}
-      <h2 className="text-xl font-bold mb-1">EMAILS SENT TO COACHES ({emailLog.length})</h2>
+      <h2 id="admin-email-log" className="text-xl font-bold mb-1 scroll-mt-24">EMAILS SENT TO COACHES ({emailLog.length})</h2>
       <p className="text-sm text-slate-500 mb-4">Everything the app has sent: the automatic welcome and trial emails, and what you send from here. Newest first.</p>
       <div className="overflow-x-auto rounded-2xl border border-white/[0.06] mb-10 max-h-96 overflow-y-auto">
         {emailLog.length === 0 ? (
