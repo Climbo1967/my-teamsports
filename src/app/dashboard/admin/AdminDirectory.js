@@ -55,12 +55,53 @@ function ListToggle({ id, title, note, open, onToggle, controls }) {
   );
 }
 
+// Dollars from cents: "$15", or "$15.50" when there are cents.
+function money(cents) {
+  const n = Number(cents || 0) / 100;
+  return `$${n.toLocaleString("en-US", { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
+}
+
+// A pass date is a plain day ("2027-12-31"); read it as that day, not as
+// midnight UTC, which would show the day before in US time zones.
+function passDay(day) {
+  const [y, m, d] = String(day).split("-").map(Number);
+  return new Date(y, (m || 1) - 1, d || 1);
+}
+
+function passLine(label, day) {
+  if (!day) return null;
+  const date = passDay(day);
+  const today = new Date();
+  const ended = date < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  return `${label} ${ended ? "ended" : "to"} ${date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`;
+}
+
+// The Paid column of the Teams list: what the team paid through Stripe, and
+// under it how long its Season Pass and AI coach run. "Free" is a pass with no
+// payment behind it (granted by hand, or a demo team).
+function PaidCell({ info, known }) {
+  if (!known) return <span className="text-slate-600">—</span>;
+  if (!info) return <span className="text-slate-600">—</span>;
+  const lines = [passLine("Pass", info.paid_through), passLine("AI", info.ai_paid_through)].filter(Boolean);
+  return (
+    <>
+      <span className={info.paid_cents > 0 ? "text-green-400 font-semibold" : "text-slate-300"}>
+        {info.paid_cents > 0 ? money(info.paid_cents) : "Free"}
+      </span>
+      {info.demo ? <span className="text-xs text-slate-500"> demo</span> : null}
+      {lines.map((l) => <span key={l} className="block text-xs text-slate-500">{l}</span>)}
+    </>
+  );
+}
+
 // emailMeta: { [email]: { greeting, values, missing, optOut } } for every coach
 // with an account, or null when the email log isn't set up (sending is then off).
 // emailLog: the most recent emails the app sent to coaches.
 // children: panels the page wants directly under the summary tiles and above
 // the Email Coaches card (activation funnel, AI Coach use, support requests).
-export default function AdminDirectory({ data, counters = {}, emailMeta = null, emailLog = [], openSupport = 0, teamViews = null, children = null }) {
+// payments: money collected through Stripe ({ paid_teams, total_cents,
+// last_paid, teams: { id: {...} } }), or null when it could not be read.
+export default function AdminDirectory({ data, counters = {}, emailMeta = null, emailLog = [], openSupport = 0, teamViews = null, payments = null, children = null }) {
   const { totals, teams, coaches } = data;
   const [roleFilter, setRoleFilter] = useState("all");
   const [sportFilter, setSportFilter] = useState("all");
@@ -217,10 +258,19 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
   const summary = [
     { label: "Coaches", value: totals.coaches, icon: "🧢", ...COACHES },
     { label: "Teams", value: totals.teams, icon: "🏟️", ...TEAMS },
+    // Teams that have paid through Stripe, and the dollars collected. Demo
+    // teams and passes granted by hand are not counted. Not the same thing as
+    // "Parent emails" below, which is parents on a team's announcement list.
+    { label: "Paid teams", value: payments ? fmt(payments.paid_teams) : "—", icon: "💳", ...TEAMS,
+      note: payments
+        ? `${money(payments.total_cents)} collected${payments.last_paid ? ` · last ${new Date(payments.last_paid).toLocaleDateString("en-US", { month: "short", day: "numeric" })}` : ""}`
+        : null },
     { label: "Players", value: totals.players, icon: "📋", ...TEAMS },
     { label: "Events", value: totals.events, icon: "📅", ...TEAMS },
     { label: "Photos", value: totals.photos, icon: "📸", ...TEAMS },
-    { label: "Subscribers", value: totals.subscribers, icon: "🔔", ...TEAMS },
+    // Parents who gave an email address for a team's announcements. Called
+    // "Subscribers" until 2026-12-12, which read as paying customers.
+    { label: "Parent emails", value: totals.subscribers, icon: "🔔", ...TEAMS },
     { label: "Homepage views", value: fmt(totals.homepage_views), icon: "🏠", ...FUNNEL },
     // The big number is every parent view ever. The line under it comes from
     // the per-team view log (started 2026-12-03) and leaves out the demo teams.
@@ -549,10 +599,11 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
             <tr>
               <th className="py-3 px-4 text-slate-400 font-medium">Team</th>
               <th className="py-3 px-4 text-slate-400 font-medium">Sport</th>
+              <th className="py-3 px-4 text-slate-400 font-medium">Paid</th>
               <th className="py-3 px-4 text-slate-400 font-medium">Players</th>
               <th className="py-3 px-4 text-slate-400 font-medium">Events</th>
               <th className="py-3 px-4 text-slate-400 font-medium">Photos</th>
-              <th className="py-3 px-4 text-slate-400 font-medium">Subscribers</th>
+              <th className="py-3 px-4 text-slate-400 font-medium whitespace-nowrap">Parent emails</th>
               <th className="py-3 px-4 text-slate-400 font-medium whitespace-nowrap">Parent views (7d)</th>
               <th className="py-3 px-4 text-slate-400 font-medium whitespace-nowrap">Last viewed</th>
               <th className="py-3 px-4 text-slate-400 font-medium">Coaches</th>
@@ -562,15 +613,17 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
           <tbody>
             {teams.map((t) => (
               <tr key={t.id} className="border-t border-white/[0.05] hover:bg-white/[0.02]">
-                <td className="py-3 px-4">
+                <td className="py-3 px-4 min-w-[10rem]">
                   <a href={`/team/${t.slug}`} target="_blank" className="text-white font-medium hover:text-[var(--color-accent-blue)]">
                     {t.name}
                   </a>
                   {t.season && <p className="text-xs text-slate-500">{t.season}</p>}
                 </td>
                 <td className="py-3 px-4 text-slate-300 capitalize">{(SPORT_EMOJI[t.sport] || "🏆") + " " + sportLabel(t.sport)}</td>
+                {/* What this team paid through Stripe, and its pass dates. */}
+                <td className="py-3 px-4 whitespace-nowrap"><PaidCell info={payments?.teams?.[t.id]} known={!!payments} /></td>
                 <td className="py-3 px-4 text-slate-300">{t.players}</td>
-                {/* Per-team counts behind the Events / Photos / Subscribers tiles. */}
+                {/* Per-team counts behind the Events / Photos / Parent emails tiles. */}
                 <td className="py-3 px-4 text-slate-300">{t.events ?? 0}</td>
                 <td className="py-3 px-4 text-slate-300">{t.photos ?? 0}</td>
                 <td className="py-3 px-4 text-slate-300">{t.subscribers ?? 0}</td>
