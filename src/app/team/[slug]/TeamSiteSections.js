@@ -28,6 +28,8 @@ export default function TeamSiteSections({ site, slug, emoji }) {
   const [activePlayer, setActivePlayer] = useState(null);
   const [lightbox, setLightbox] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  // How many board threads there are; BoardSection reports it after each poll.
+  const [boardThreads, setBoardThreads] = useState(0);
 
   const playerById = useMemo(() => {
     const map = {};
@@ -38,8 +40,9 @@ export default function TeamSiteSections({ site, slug, emoji }) {
   const playerPhotos = (playerId) => photos.filter((ph) => ph.player_id === playerId);
 
   const playbookNav = plays.length ? [{ id: "playbook", label: "Playbook", icon: "✏️" }] : [];
-  // Board rides the ships-dark flag: no nav item, no section unless enabled.
-  const boardNav = team.board_enabled ? [{ id: "board", label: "Board", icon: "🗣️" }] : [];
+  // No Board pill and no Board section unless the board is on for the team
+  // AND the coach has started a thread: an empty board shows parents nothing.
+  const boardNav = team.board_enabled && boardThreads > 0 ? [{ id: "board", label: "Board", icon: "🗣️" }] : [];
   // Stats, Game Film and Coach's Notes render nothing when empty, so their
   // pills only appear once there is something to scroll to.
   const present = { stats: stats.length > 0, videos: videos.length > 0, notes: (notes || []).length > 0 };
@@ -94,7 +97,7 @@ export default function TeamSiteSections({ site, slug, emoji }) {
 
       <main className="max-w-[1100px] mx-auto px-6 py-12 space-y-16">
         <AnnouncementsSection announcements={announcements} slug={slug} />
-        {team.board_enabled && <BoardSection slug={slug} />}
+        {team.board_enabled && <BoardSection slug={slug} onCount={setBoardThreads} />}
         <ScheduleSection events={events} players={players} rsvps={rsvps} slug={slug} />
         <RosterSection players={players} emoji={emoji} onSelect={setActivePlayer} />
         <StatsSection players={players} stats={stats} sport={team.sport} />

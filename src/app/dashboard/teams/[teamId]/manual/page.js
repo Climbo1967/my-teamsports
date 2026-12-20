@@ -174,7 +174,7 @@ export default function ManualPage() {
               <Step>Write an announcement (optional title plus a message). It appears at the top of your public team page.</Step>
               <Step>Pin important posts to keep them at the top.</Step>
               <Step><strong>Posting and notifying are separate.</strong> After you post, tap <strong>&quot;📣 Notify team (email + app alerts)&quot;</strong> to send that post to subscribed families&apos; inboxes and push it to any device that opted in. The button then shows &quot;Notified&quot; with the date, so you can see at a glance what&apos;s already gone out and never double-send.</Step>
-              <Step><strong>Team Board</strong> (next tab over) adds two-way discussion: you start a thread &mdash; or one is created automatically when you post an announcement &mdash; and parents can reply with just their name, no account. Only coaches create threads, only coach posts send push alerts, and you can lock any thread or remove any reply.</Step>
+              <Step><strong>Team Board</strong> (next tab over) adds two-way discussion: you start a thread &mdash; or one is created automatically when you post an announcement &mdash; and parents can reply with just their name, no account. Only coaches create threads, only coach posts send push alerts, and you can lock any thread or remove any reply. The board shows on your team site once it has a thread; until then that page goes straight from news to the schedule.</Step>
               <Step>The <strong>Subscribers</strong> card shows everyone who&apos;s opted in to email, and you can remove any subscriber. Emails go out from My-Team Sports and replies come back to you.</Step>
             </ul>
           </Section>

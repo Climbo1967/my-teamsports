@@ -143,7 +143,7 @@ export default function BoardPage({ params }) {
       </Card>
 
       {threads.length === 0 ? (
-        <EmptyState icon="🗣️" text="No threads yet. Start one above — announcements can also open threads automatically." />
+        <EmptyState icon="🗣️" text="No threads yet. Start one above — announcements can also open threads automatically. Your team site shows the board once it has a thread." />
       ) : (
         <div className="space-y-6">
           {threads.map((t) => (

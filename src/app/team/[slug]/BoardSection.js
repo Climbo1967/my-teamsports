@@ -2,10 +2,17 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 
-// Parent-facing team board. Rendered only when the team's board_enabled flag
+// Parent-facing team board. Mounted only when the team's board_enabled flag
 // is on (the server checks before mounting this). Parents are reply-only and
 // post with a typed display name — text only, no images, no DMs.
-export default function BoardSection({ slug }) {
+//
+// With no threads there is nothing a parent can do here, so the section draws
+// nothing at all until the coach starts one (owner, 2026-12-20: the board is
+// on for every team, and an empty box sat second on the page, above the
+// schedule). It keeps polling while hidden, so a thread the coach starts
+// appears without a reload. `onCount` tells the page how many threads there
+// are, so the "Board" pill in the section menu comes and goes with it.
+export default function BoardSection({ slug, onCount }) {
   const [board, setBoard] = useState(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -34,6 +41,23 @@ export default function BoardSection({ slug }) {
   }, [slug]);
 
   const threads = board?.threads || [];
+  const count = threads.length;
+  const shown = loaded && count > 0;
+
+  useEffect(() => {
+    if (onCount) onCount(count);
+  }, [count, onCount]);
+
+  // The section is not on the page when a "#board" link is followed (a board
+  // alert opens /team/<slug>#board), so the browser has nothing to jump to.
+  // Jump once it appears.
+  useEffect(() => {
+    if (shown && window.location.hash === "#board") {
+      document.getElementById("board")?.scrollIntoView();
+    }
+  }, [shown]);
+
+  if (!shown) return null;
 
   return (
     <section id="board" className="scroll-mt-20">
@@ -41,15 +65,9 @@ export default function BoardSection({ slug }) {
       <p className="text-slate-400 text-sm mb-6">
         Reply to the coach&apos;s threads below. Keep it positive — the whole team can read this.
       </p>
-      {!loaded ? null : threads.length === 0 ? (
-        <div className="bg-white/[0.02] border border-dashed border-white/[0.08] rounded-2xl p-10 text-center">
-          <p className="text-slate-500">No threads yet — the coach will start the first conversation.</p>
-        </div>
-      ) : (
-        <div className="space-y-6 max-w-3xl">
-          {threads.map((t) => <Thread key={t.id} thread={t} slug={slug} />)}
-        </div>
-      )}
+      <div className="space-y-6 max-w-3xl">
+        {threads.map((t) => <Thread key={t.id} thread={t} slug={slug} />)}
+      </div>
     </section>
   );
 }
