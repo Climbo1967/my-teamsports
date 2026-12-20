@@ -5,6 +5,7 @@
 // Used by: the daily job (/api/cron/coach-emails), the welcome on email confirm,
 // the admin panel's Email Coaches card, and that card's server route.
 import { fmtUsd, passOffer, priceFor } from "./pricing.js";
+import { activityCounts, activitySentence, hasActivity } from "./parentActivity.js";
 
 export const SITE_URL = "https://my-teamsports.com";
 
@@ -251,7 +252,10 @@ function priceLines(now) {
   return { year, through, season: fmtUsd(priceFor("season", year)), ai: fmtUsd(priceFor("ai", year)) };
 }
 
-// events: [{ type: "season" | "ai", team_ids, team_names, ends_at }]
+// events: [{ type: "season" | "ai", team_ids, team_names, ends_at, activity? }]
+// A season event may carry `activity` ({ views, rsvps, replies } over the last
+// 7 days). When parents have been on that team's site, the email says so
+// before it asks for money; with no activity it reads as it always did.
 export function trialEndingEmail(coach, events, now = new Date()) {
   const name = coachGreetingName(coach?.full_name);
   const season = events.filter((e) => e.type === "season").sort((a, b) => new Date(a.ends_at) - new Date(b.ends_at));
@@ -277,6 +281,10 @@ export function trialEndingEmail(coach, events, now = new Date()) {
         : ` The AI Assistant Coach free trial ends ${formatDay(ai.ends_at)}.`;
     }
     paras.push(lead);
+    const proof = season
+      .filter((e) => hasActivity(e.activity))
+      .map((e) => activitySentence(e.team_names[0], e.activity));
+    if (proof.length > 0) paras.push(proof.join(" "));
     paras.push(
       `To keep going, the Season Pass is ${p.season} and covers you through ${p.through}. It is one payment, not a subscription. The AI Assistant Coach is an optional ${p.ai} add-on. ${where}:\n${link}`
     );
@@ -343,7 +351,7 @@ export function coachTrialEvents(ownedTeams, now = new Date()) {
     if (t.league_id) continue; // league teams are covered by their league/school plan
     const seasonPaid = !!(t.paid_through && t.paid_through >= today);
     if (!seasonPaid && t.trial_ends_at) {
-      events.push({ type: "season", key: `season:${t.id}:${dayKey(t.trial_ends_at)}`, team_ids: [t.id], team_names: [t.name], ends_at: t.trial_ends_at });
+      events.push({ type: "season", key: `season:${t.id}:${dayKey(t.trial_ends_at)}`, team_ids: [t.id], team_names: [t.name], ends_at: t.trial_ends_at, activity: activityCounts(t) });
     }
     const aiPaid = !!(t.ai_paid_through && t.ai_paid_through >= today);
     if (!aiPaid && !t.ai_enabled && t.ai_trial_ends_at) {

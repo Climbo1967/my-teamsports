@@ -5,18 +5,24 @@ import CopyInviteButton from "./CopyInviteButton";
 import PasscodeManager from "@/components/PasscodeManager";
 import LocalDateTime from "@/components/LocalDateTime";
 import { opponentLabel, throughLabel, eventEndMs, eventTypeName } from "@/lib/eventLabel";
+import { activityCounts, activityParts } from "@/lib/parentActivity";
 
 export default async function TeamOverviewPage({ params }) {
   const { teamId } = await params;
   const supabase = await createClient();
 
-  const [{ data: team }, players, events, announcements, photos] = await Promise.all([
+  const [{ data: team }, players, events, announcements, photos, { data: activityRaw }] = await Promise.all([
     supabase.from("teams").select("*").eq("id", teamId).single(),
     supabase.from("players").select("id", { count: "exact", head: true }).eq("team_id", teamId),
     supabase.from("events").select("id", { count: "exact", head: true }).eq("team_id", teamId),
     supabase.from("announcements").select("id", { count: "exact", head: true }).eq("team_id", teamId),
     supabase.from("photos").select("id", { count: "exact", head: true }).eq("team_id", teamId),
+    // What parents did on this team's site in the last 7 days (coaches of the
+    // team only). Null until the team_parent_activity migration is applied;
+    // the "This week" line is then left off.
+    supabase.rpc("team_parent_activity", { p_team_id: teamId }),
   ]);
+  const activityParts7d = activityRaw ? activityParts(activityCounts(activityRaw)) : null;
 
   // Next up: events that have not started, plus a multi-day tournament that is
   // still running (its last day is today or later). The day filter is a day
@@ -71,6 +77,18 @@ export default async function TeamOverviewPage({ params }) {
           </div>
         </div>
         <CopyInviteButton team={{ slug: team.slug, passcode: team.passcode }} />
+        {/* Proof the link is being used, or a nudge to send it. Only the
+            admin page showed parent views before; the coach never saw them. */}
+        {activityParts7d && (
+          <p id="parent-activity" className="mt-5 pt-4 border-t border-white/[0.08] text-sm flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="text-xs uppercase tracking-widest text-slate-500 whitespace-nowrap">This week</span>
+            {activityParts7d.length > 0 ? (
+              <span className="font-semibold text-white">{activityParts7d.join(" · ")}</span>
+            ) : (
+              <span className="text-slate-400">No parent visits yet. Text the link above to get them in.</span>
+            )}
+          </p>
+        )}
       </div>
 
       {/* NEXT UP */}
