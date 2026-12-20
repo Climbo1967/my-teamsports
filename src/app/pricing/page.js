@@ -9,19 +9,15 @@ export const revalidate = 3600;
 
 export function generateMetadata() {
   const c = pricingCopy();
-  const title = c.halfOff ? `Pricing — Half Off for the ${c.year} Season` : `Pricing — ${c.season} per Team for the ${c.year} Season`;
-  const description = c.halfOff
-    ? `My-Team Sports is half off for the ${c.year} launch season — ${c.season} for your whole team, and parents never pay a cent. One simple plan with rosters, schedules, stats, photos, and game film included.`
-    : `My-Team Sports is ${c.season} per team for the ${c.year} season, and parents never pay a cent. One simple plan with rosters, schedules, stats, photos, and game film included.`;
+  const title = `Pricing — ${c.season} per Team for the ${c.year} Season`;
+  const description = `My-Team Sports is ${c.season} per team for the ${c.year} season, and parents never pay a cent. One simple plan with rosters, schedules, stats, photos, and game film included.`;
   return {
     title,
     description,
     alternates: { canonical: "/pricing" },
     openGraph: {
       title: `${title} | My-Team Sports`,
-      description: c.halfOff
-        ? `Half-off launch pricing for the ${c.year} season — ${c.season} per team. Parents never pay. Rosters, schedules, stats, photos, and game film — all included.`
-        : `${c.season} per team for the ${c.year} season. Parents never pay. Rosters, schedules, stats, photos, and game film — all included.`,
+      description: `${c.season} per team for the ${c.year} season. Parents never pay. Rosters, schedules, stats, photos, and game film — all included.`,
       url: "https://my-teamsports.com/pricing",
       images: OG_IMAGES,
     },
@@ -50,16 +46,9 @@ export default function PricingPage() {
   const faq = [
     {
       q: "How much does it cost?",
-      a: c.halfOff
-        ? `Your first 30 days are free — no credit card to start. After that, the Coach Plan is ${c.season} for the entire ${c.year} season (half-off launch pricing), and parents never pay a cent. It is one payment, not a subscription, and a pass bought from October 1 also covers all of ${c.nextYear}.`
-        : `Your first 30 days are free — no credit card to start. After that, the Coach Plan is ${c.season} for the entire ${c.year} season, and parents never pay a cent. It is one payment, not a subscription, and a pass bought from October 1 also covers all of ${c.nextYear}.`,
+      a: `Your first 30 days are free — no credit card to start. After that, the Coach Plan is ${c.season} for the entire ${c.year} season, and parents never pay a cent. It is one payment, not a subscription, and a pass bought from October 1 also covers all of ${c.nextYear}.`,
     },
-    c.halfOff
-      ? {
-          q: `What happens after the ${c.year} season?`,
-          a: `Parents are always free. Starting with the ${c.nextYear} season, the Coach Plan is ${c.regularSeason} per team — you'll get plenty of notice, and your existing team data stays yours. If you bought your pass on or after October 1, ${c.year}, you are already covered through December 31, ${c.nextYear}.`,
-        }
-      : {
+    {
           q: "What happens when the season ends?",
           a: `Parents are always free. The Coach Plan is ${c.season} per team for each calendar year — one payment, not a subscription — and your team data stays yours between seasons. A pass bought on or after October 1 is good through December 31 of the following year.`,
         },
@@ -73,12 +62,10 @@ export default function PricingPage() {
     <div className="min-h-screen">
       <SiteNav />
       <PageHero
-        badge={c.halfOff ? `Launch pricing — half off for ${c.year}` : `${c.season} per team for ${c.year}`}
+        badge={`${c.season} per team for ${c.year}`}
         title="SIMPLE PRICING."
         accent="NO SURPRISES."
-        subtitle={c.halfOff
-          ? `One plan. Everything included. Half-off launch pricing for coaches in ${c.year} — and parents never pay a dime, ever.`
-          : `One plan. Everything included. One payment covers your team for the ${c.year} season — and parents never pay a dime, ever.`}
+        subtitle={`One plan. Everything included. One payment covers your team for the ${c.year} season — and parents never pay a dime, ever.`}
       />
 
       {/* PRICING CARD */}
@@ -89,11 +76,7 @@ export default function PricingPage() {
             <span className="font-[family-name:var(--font-oswald)] text-7xl font-bold text-white">{c.season}</span>
             <span className="text-slate-400 mb-3 text-lg">/ {c.seasonLabel}</span>
           </div>
-          {c.halfOff ? (
-            <p className="text-sm text-slate-300 mb-1">Half-off launch price. Then <span className="text-white font-semibold">{c.regularSeason} per team</span> for the {c.nextYear} season.</p>
-          ) : (
-            <p className="text-sm text-slate-300 mb-1">One payment for the whole calendar year. <span className="text-white font-semibold">Not a subscription.</span></p>
-          )}
+          <p className="text-sm text-slate-300 mb-1">One payment for the whole calendar year. <span className="text-white font-semibold">Not a subscription.</span></p>
           <p className="text-sm text-green-400 mb-1">Buy from October 1 and your pass covers the rest of {c.year} and all of {c.nextYear}.</p>
           <p className="text-slate-400 mb-8">Stand up your whole team in about 5 minutes.</p>
           <ul className="text-left space-y-3 mb-9">

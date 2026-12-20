@@ -60,7 +60,7 @@ const faqs = (price) => [
   },
   {
     q: "Can a school use it without the league?",
-    a: "Yes. Any team can sign up on its own at regular pricing. Joining a league later just adds the league schedule and standings on top.",
+    a: "Yes. Any team can sign up on its own at the normal team price. Joining a league later just adds the league schedule and standings on top.",
   },
   {
     q: "What about registration, waivers and payments?",

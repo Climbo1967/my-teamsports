@@ -27,9 +27,7 @@ const faqs = (c) => [
   },
   {
     q: "How much does it cost?",
-    a: c.halfOff
-      ? `Coaches start with a 30-day free trial — no credit card to begin. After that, the Coach Plan is ${c.season} for the ${c.year} season (half-off launch pricing), then ${c.regularSeason} for the ${c.nextYear} season. It is one payment, not a subscription, and a pass bought from October 1 covers the rest of ${c.year} and all of ${c.nextYear}. Parents never pay anything, ever.`
-      : `Coaches start with a 30-day free trial — no credit card to begin. After that, the Coach Plan is ${c.season} for the ${c.year} season. It is one payment, not a subscription, and a pass bought from October 1 covers the rest of ${c.year} and all of ${c.nextYear}. Parents never pay anything, ever.`,
+    a: `Coaches start with a 30-day free trial — no credit card to begin. After that, the Coach Plan is ${c.season} for the ${c.year} season. It is one payment, not a subscription, and a pass bought from October 1 covers the rest of ${c.year} and all of ${c.nextYear}. Parents never pay anything, ever.`,
   },
   {
     q: "Is the AI Assistant Coach free?",

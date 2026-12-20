@@ -367,7 +367,7 @@ export default function Home() {
             YOUR TEAM&apos;S HOME<br />IS WAITING.
           </h2>
           <p className="text-slate-400 mb-8 text-lg leading-relaxed">
-            It&apos;s live. It&apos;s ready. It takes 5 minutes, and {price.halfOff ? `it's half off for the ${price.seasonLabel}` : `it's ${price.season} for the whole ${price.seasonLabel}`}.
+            It&apos;s live. It&apos;s ready. It takes 5 minutes, and {`it's ${price.season} for the whole ${price.seasonLabel}`}.
           </p>
           <Link
             href="/signup"

@@ -1,8 +1,13 @@
 // Season-pass pricing. One-time payments, calendar-year passes.
-// 2026 is the half-off launch year; regular prices apply after.
+//
+// One plain price (owner decision, 2026-12-20): $15 per team for the Season
+// Pass and $20 for the AI Assistant Coach, the same every year. 2026 was sold
+// as a "half off" launch year with $30 / $40 due from 2027; that increase is
+// cancelled, and no page, email or checkout mentions a discount or a higher
+// price any more. To change a price later, change it here; the pages, the
+// emails and the checkout all read it from this file.
 
-export const REGULAR_PRICES = { season: 3000, ai: 4000 }; // cents
-export const INTRO_2026 = { season: 1500, ai: 2000 };
+export const PRICES = { season: 1500, ai: 2000 }; // cents
 
 export const PRODUCT_NAMES = {
   season: "Season Pass",
@@ -13,13 +18,10 @@ export function currentSeasonYear(now = new Date()) {
   return now.getFullYear();
 }
 
+// `year` is the year the pass is bought in. Every year costs the same today;
+// the argument stays so a future year can be priced differently in one place.
 export function priceFor(product, year) {
-  const table = year === 2026 ? INTRO_2026 : REGULAR_PRICES;
-  return table[product];
-}
-
-export function regularPriceFor(product) {
-  return REGULAR_PRICES[product];
+  return PRICES[product];
 }
 
 export function fmtUsd(cents) {

@@ -12,8 +12,8 @@ import { useAudience } from "@/components/Audience";
  *
  * Two wordings. `trialOnly` is a team that has never had a Season Pass: its
  * free trial ended, so nothing "expired" and there is nothing to "renew".
- * That card states the offer itself (price, what it covers, and the price
- * change on January 1 when there is one) instead of leaving it a click away.
+ * That card states the offer itself (price and what it covers) instead of
+ * leaving it a click away.
  * A team that did pay and lapsed keeps the expired / renew wording.
  */
 export default function BillingGate({ teamId, expired, trialOnly = false, children }) {
@@ -30,7 +30,6 @@ export default function BillingGate({ teamId, expired, trialOnly = false, childr
   // server render and the browser agree).
   const offer = passOffer();
   const price = priceFor("season", offer.priceYear);
-  const nextPrice = priceFor("season", offer.priceYear + 1);
   const covers = offer.lateYear
     ? `covers the rest of ${offer.priceYear} and all of ${offer.passYear}`
     : `covers you through Dec 31, ${offer.passYear}`;
@@ -56,7 +55,6 @@ export default function BillingGate({ teamId, expired, trialOnly = false, childr
               <p className="text-sm text-slate-200 leading-relaxed mb-5">
                 <span className="font-semibold text-white">{fmtUsd(price)}</span> {covers}. One
                 payment, not a subscription.
-                {nextPrice > price && <> The price is {fmtUsd(nextPrice)} from January 1.</>}
               </p>
               <Link
                 href={`${base}/billing`}

@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Button, Card, ErrorText, Spinner } from "@/components/ui";
 import {
-  PRODUCT_NAMES, fmtUsd, passOffer, priceFor, regularPriceFor, teamAccess,
+  PRODUCT_NAMES, fmtUsd, passOffer, priceFor, teamAccess,
 } from "@/lib/pricing";
 import { useAudience } from "@/components/Audience";
 
@@ -102,7 +102,6 @@ export default function BillingPage({ params }) {
   const year = offer.priceYear;
   const seasonPrice = priceFor("season", year);
   const aiPrice = priceFor("ai", year);
-  const halfOff = year === 2026;
   const coversLine = offer.lateYear
     ? `Buy now and it covers the rest of ${offer.priceYear} and all of ${offer.passYear} (through Dec 31, ${offer.passYear}).`
     : `Covers through Dec 31, ${offer.passYear}.`;
@@ -189,11 +188,6 @@ export default function BillingPage({ params }) {
           <h4 className="font-bold mb-1">SEASON PASS</h4>
           <p className="text-3xl font-bold mb-1">
             {fmtUsd(seasonPrice)}
-            {halfOff && (
-              <span className="text-base font-normal text-slate-500 ml-2">
-                <s>{fmtUsd(regularPriceFor("season"))}</s> · ½ off {year}
-              </span>
-            )}
           </p>
           <p className="text-sm text-slate-400 mb-4">
             Everything: roster, schedule + RSVP, live scoring, stats, playbook, photos, game film,
@@ -213,11 +207,6 @@ export default function BillingPage({ params }) {
           <h4 className="font-bold mb-1">AI ASSISTANT COACH</h4>
           <p className="text-3xl font-bold mb-1">
             {fmtUsd(aiPrice)}
-            {halfOff && (
-              <span className="text-base font-normal text-slate-500 ml-2">
-                <s>{fmtUsd(regularPriceFor("ai"))}</s> · ½ off {year}
-              </span>
-            )}
           </p>
           <p className="text-sm text-slate-400 mb-4">
             Coach&apos;s briefing, lineup advisor, and printable practice planner — built from your
