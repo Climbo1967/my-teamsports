@@ -44,6 +44,11 @@ export default async function AdminPage() {
   // team_views migration is applied; the page then shows no view numbers.
   const { data: teamViews } = await supabase.rpc("admin_team_views");
 
+  // Team Board use: threads started and messages posted, in total and per team
+  // (admin-only RPC). Null until the admin_team_board migration is applied;
+  // the page then shows a dash on the tile and in the two columns.
+  const { data: teamBoard } = await supabase.rpc("admin_team_board");
+
   // Money collected through Stripe, in total and per team (admin-only RPC).
   // Null until the admin_payments migration is applied; the page then shows a
   // dash on the Paid teams tile and in the Paid column.
@@ -134,7 +139,7 @@ export default async function AdminPage() {
     <>
       {/* The three panels render inside the directory, under the summary
           tiles and above the Email Coaches card. */}
-      <AdminDirectory data={data} counters={counters || {}} emailMeta={emailMeta} emailLog={emailLog} openSupport={openSupport} outreachWaiting={(outreach || []).filter((o) => o.status === "pending").length} teamViews={teamViews || null} payments={payments || null}>
+      <AdminDirectory data={data} counters={counters || {}} emailMeta={emailMeta} emailLog={emailLog} openSupport={openSupport} outreachWaiting={(outreach || []).filter((o) => o.status === "pending").length} teamViews={teamViews || null} teamBoard={teamBoard || null} payments={payments || null}>
         {/* Targets of the section list beside the page. */}
         <div id="admin-funnel" className="scroll-mt-24">
           <AdminActivation data={data} />

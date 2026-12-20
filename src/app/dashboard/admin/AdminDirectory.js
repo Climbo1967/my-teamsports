@@ -102,7 +102,10 @@ function PaidCell({ info, known }) {
 // the Email Coaches card (activation funnel, AI Coach use, support requests).
 // payments: money collected through Stripe ({ paid_teams, total_cents,
 // last_paid, teams: { id: {...} } }), or null when it could not be read.
-export default function AdminDirectory({ data, counters = {}, emailMeta = null, emailLog = [], openSupport = 0, outreachWaiting = 0, teamViews = null, payments = null, children = null }) {
+// teamBoard: Team Board use ({ total, today, d7, teams: { id: { d7, last,
+// demo, own } } }), or null when it could not be read. The three numbers leave
+// out the demo teams and the owner's own teams; `teams` flags those instead.
+export default function AdminDirectory({ data, counters = {}, emailMeta = null, emailLog = [], openSupport = 0, outreachWaiting = 0, teamViews = null, teamBoard = null, payments = null, children = null }) {
   const { totals, teams, coaches } = data;
   const [roleFilter, setRoleFilter] = useState("all");
   const [sportFilter, setSportFilter] = useState("all");
@@ -277,6 +280,10 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
     // the per-team view log (started 2026-12-03) and leaves out the demo teams.
     { label: "Team-site views", value: fmt(totals.team_views), icon: "👁️", ...TEAMS,
       note: teamViews ? `${fmt(teamViews.today)} today · ${fmt(teamViews.d7)} in 7 days` : null },
+    // Every thread started and every message posted on a Team Board, by a
+    // coach or a parent. Demo teams and the owner's own teams are not counted.
+    { label: "Team Board posts", value: teamBoard ? fmt(teamBoard.total) : "—", icon: "🗣️", ...TEAMS,
+      note: teamBoard ? `${fmt(teamBoard.today)} today · ${fmt(teamBoard.d7)} in 7 days` : null },
     // The two share actions — the only real "value" signals in onboarding.
     // Counted since 2026-09-29; coach previews of their own site are excluded
     // from "Team-site views" above, so that one stays parents-only.
@@ -627,6 +634,8 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
               <th className="py-3 px-4 text-slate-400 font-medium whitespace-nowrap">Parent emails</th>
               <th className="py-3 px-4 text-slate-400 font-medium whitespace-nowrap">Parent views (7d)</th>
               <th className="py-3 px-4 text-slate-400 font-medium whitespace-nowrap">Last viewed</th>
+              <th className="py-3 px-4 text-slate-400 font-medium whitespace-nowrap">Board posts (7d)</th>
+              <th className="py-3 px-4 text-slate-400 font-medium whitespace-nowrap">Last post</th>
               <th className="py-3 px-4 text-slate-400 font-medium">Coaches</th>
               <th className="py-3 px-4 text-slate-400 font-medium">Created</th>
             </tr>
@@ -656,6 +665,19 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
                 <td className="py-3 px-4 text-slate-400 whitespace-nowrap">
                   {teamViews?.teams?.[t.id]?.last
                     ? new Date(teamViews.teams[t.id].last).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
+                    : "—"}
+                </td>
+                {/* Team Board posts behind the Team Board posts tile; demo
+                    teams and the owner's own teams are flagged, not counted. */}
+                <td className="py-3 px-4 text-slate-300 whitespace-nowrap">
+                  {teamBoard ? (teamBoard.teams?.[t.id]?.d7 ?? 0) : "—"}
+                  {teamBoard?.teams?.[t.id]?.demo
+                    ? <span className="text-xs text-slate-500"> demo</span>
+                    : teamBoard?.teams?.[t.id]?.own ? <span className="text-xs text-slate-500"> yours</span> : null}
+                </td>
+                <td className="py-3 px-4 text-slate-400 whitespace-nowrap">
+                  {teamBoard?.teams?.[t.id]?.last
+                    ? new Date(teamBoard.teams[t.id].last).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
                     : "—"}
                 </td>
                 <td className="py-3 px-4 text-xs text-slate-400">{t.coach_emails.join(", ")}</td>
