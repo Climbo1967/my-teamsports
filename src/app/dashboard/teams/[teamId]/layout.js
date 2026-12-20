@@ -9,6 +9,7 @@ import BillingGate from "./BillingGate";
 import CountedLink from "@/components/CountedLink";
 import { teamAccess } from "@/lib/pricing";
 import { isAdultAgeGroup } from "@/lib/audience";
+import { trialLine } from "@/lib/trialLine";
 import { AudienceProvider } from "@/components/Audience";
 
 export default async function TeamManageLayout({ children, params }) {
@@ -35,6 +36,9 @@ export default async function TeamManageLayout({ children, params }) {
   const logoSrc = await signMediaUrl(createAdminClient(), team.logo_url, undefined, { teamId: team.id });
 
   const access = teamAccess(team, new Date(), league);
+  // Free-trial strip under the team name (lib/trialLine.js); null for paid,
+  // league-covered and locked teams.
+  const trial = trialLine(team, new Date(), league);
 
   // "parents" or "players" on every page under this team (lib/audience.js).
   return (
@@ -96,6 +100,27 @@ export default async function TeamManageLayout({ children, params }) {
           View public site ↗
         </CountedLink>
       </div>
+
+      {trial && (
+        <p
+          id="trial-line"
+          className={`mb-5 rounded-lg border px-4 py-2.5 text-sm flex flex-wrap items-baseline gap-x-3 gap-y-1 ${
+            trial.tone === "soon"
+              ? "border-yellow-400/30 bg-yellow-400/[0.07] text-yellow-100"
+              : "border-white/[0.06] bg-white/[0.02] text-slate-400"
+          }`}
+        >
+          <span>{trial.text}</span>
+          <Link
+            href={`/dashboard/teams/${team.id}/billing`}
+            className={`font-semibold whitespace-nowrap hover:underline ${
+              trial.tone === "soon" ? "text-yellow-300" : "text-[var(--color-accent-blue)]"
+            }`}
+          >
+            {trial.cta} →
+          </Link>
+        </p>
+      )}
 
       <TeamTabs teamId={team.id} showBoard={team.board_enabled} />
 
