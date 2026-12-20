@@ -7,6 +7,7 @@ import { Button, Card, ErrorText, Spinner } from "@/components/ui";
 import {
   PRODUCT_NAMES, fmtUsd, passOffer, priceFor, regularPriceFor, teamAccess,
 } from "@/lib/pricing";
+import { useAudience } from "@/components/Audience";
 
 const dateFmt = (d) =>
   new Date(`${d}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
@@ -14,6 +15,7 @@ const dateFmt = (d) =>
 export default function BillingPage({ params }) {
   const { teamId } = use(params);
   const supabase = createClient();
+  const who = useAudience();
   const search = useSearchParams();
   const router = useRouter();
   const justPaid = search.get("status") === "success";
@@ -155,12 +157,12 @@ export default function BillingPage({ params }) {
             // Never had a Season Pass: the free trial ended, nothing "expired".
             <p className="text-slate-300">
               <span className="text-red-400 font-semibold">Free trial ended</span>
-              {" "}— your team site is still live for parents, but coach tools are locked until you get the Season Pass.
+              {" "}— your team site is still live for {who.many}, but coach tools are locked until you get the Season Pass.
             </p>
           ) : (
             <p className="text-slate-300">
               <span className="text-red-400 font-semibold">Expired</span>
-              {" "}— your team site is still live for parents, but coach tools are locked until renewal.
+              {" "}— your team site is still live for {who.many}, but coach tools are locked until renewal.
             </p>
           )}
           <p className="text-slate-300">
@@ -195,7 +197,7 @@ export default function BillingPage({ params }) {
           </p>
           <p className="text-sm text-slate-400 mb-4">
             Everything: roster, schedule + RSVP, live scoring, stats, playbook, photos, game film,
-            alerts. {coversLine} One payment, not a subscription. Parents always free.
+            alerts. {coversLine} One payment, not a subscription. {who.Many} always free.
           </p>
           {seasonCovered ? (
             <p className="text-sm text-[var(--color-accent-green)] font-semibold">✓ You&apos;re covered through {dateFmt(team.paid_through)}. Nothing to buy.</p>

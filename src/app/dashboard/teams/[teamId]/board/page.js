@@ -4,6 +4,7 @@ import { use, useCallback, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Input, Label, Button, Card, EmptyState, ErrorText, Spinner, TextArea } from "@/components/ui";
 import { confirmDialog } from "@/components/confirm";
+import { useAudience } from "@/components/Audience";
 
 // Coach-side board: thread creation, lock, and post soft-delete. Parents are
 // reply-only and come in through the passcode RPCs — coaches work directly
@@ -12,6 +13,7 @@ import { confirmDialog } from "@/components/confirm";
 export default function BoardPage({ params }) {
   const { teamId } = use(params);
   const supabase = createClient();
+  const who = useAudience();
   const [team, setTeam] = useState(null);
   const [threads, setThreads] = useState(null);
   const [posts, setPosts] = useState([]);
@@ -115,7 +117,7 @@ export default function BoardPage({ params }) {
       {!team.board_enabled && (
         <Card className="mb-8 border-yellow-500/25">
           <p className="text-sm text-slate-300">
-            The board isn&apos;t enabled for this team yet, so parents can&apos;t see it.
+            The board isn&apos;t enabled for this team yet, so{" "}{who.many}{" "}can&apos;t see it.
             Anything you set up here goes live the moment it&apos;s switched on.
           </p>
         </Card>
@@ -124,7 +126,7 @@ export default function BoardPage({ params }) {
       <Card className="mb-8 border-blue-500/25">
         <h3 className="font-bold text-lg mb-4">START A THREAD</h3>
         <p className="text-sm text-slate-400 mb-4">
-          Only coaches can start threads. Parents can reply with their name — no accounts needed.
+          Only coaches can start threads. {who.Many} can reply with their name — no accounts needed.
         </p>
         <form onSubmit={createThread} className="space-y-4">
           <div>
@@ -133,7 +135,7 @@ export default function BoardPage({ params }) {
           </div>
           <div>
             <Label>First message (optional)</Label>
-            <TextArea value={firstMessage} onChange={(e) => setFirstMessage(e.target.value)} rows={2} maxLength={1000} placeholder="Kick things off — parents reply below it." />
+            <TextArea value={firstMessage} onChange={(e) => setFirstMessage(e.target.value)} rows={2} maxLength={1000} placeholder={`Kick things off — ${who.many} reply below it.`} />
           </div>
           <ErrorText>{error}</ErrorText>
           <Button type="submit" variant="green" disabled={busy || !title.trim()}>

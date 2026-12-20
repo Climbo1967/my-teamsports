@@ -35,10 +35,12 @@ export function hasActivity(counts) {
 const num = (n) => n.toLocaleString("en-US");
 
 // ["12 parent views", "3 RSVPs", "2 board replies"]; a zero is left out.
-export function activityParts(counts) {
+// `who` is the team's audience words (lib/audience.js): on an adult team the
+// first part reads "12 player views". Left out, it says "parent".
+export function activityParts(counts, who) {
   const views = int(counts?.views), rsvps = int(counts?.rsvps), replies = int(counts?.replies);
   const parts = [];
-  if (views > 0) parts.push(`${num(views)} parent ${views === 1 ? "view" : "views"}`);
+  if (views > 0) parts.push(`${num(views)} ${who?.one || "parent"} ${views === 1 ? "view" : "views"}`);
   if (rsvps > 0) parts.push(`${num(rsvps)} ${rsvps === 1 ? "RSVP" : "RSVPs"}`);
   if (replies > 0) parts.push(`${num(replies)} board ${replies === 1 ? "reply" : "replies"}`);
   return parts;
@@ -51,8 +53,9 @@ function joinClauses(list) {
 
 // One sentence for an email, or "" when nothing happened.
 // "In the last 7 days, parents opened the Hawks page 12 times, sent 3 RSVPs
-// and posted 2 board replies."
-export function activitySentence(teamName, counts) {
+// and posted 2 board replies." On an adult team (`who` from lib/audience.js)
+// it says "players".
+export function activitySentence(teamName, counts, who) {
   if (!hasActivity(counts)) return "";
   const views = int(counts.views), rsvps = int(counts.rsvps), replies = int(counts.replies);
   const name = String(teamName || "").trim();
@@ -63,5 +66,5 @@ export function activitySentence(teamName, counts) {
   if (replies > 0) clauses.push(`posted ${num(replies)} board ${replies === 1 ? "reply" : "replies"}`);
   // With no view to carry the team's name, say whose page it was at the end.
   const where = views > 0 ? "" : ` on ${page}`;
-  return `In the last 7 days, parents ${joinClauses(clauses)}${where}.`;
+  return `In the last 7 days, ${who?.many || "parents"} ${joinClauses(clauses)}${where}.`;
 }

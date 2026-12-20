@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { fmtUsd, passOffer, priceFor } from "@/lib/pricing";
+import { useAudience } from "@/components/Audience";
 
 /**
  * Pay gate for locked teams. Lock model: coach dashboard only —
@@ -17,6 +18,7 @@ import { fmtUsd, passOffer, priceFor } from "@/lib/pricing";
  */
 export default function BillingGate({ teamId, expired, trialOnly = false, children }) {
   const pathname = usePathname();
+  const who = useAudience();
   // Billing stays open so the coach can pay; Support stays open so a locked
   // coach can reach Ron about it (it used to be blurred with everything else).
   const base = `/dashboard/teams/${teamId}`;
@@ -48,7 +50,7 @@ export default function BillingGate({ teamId, expired, trialOnly = false, childr
             <>
               <h2 className="text-xl font-bold mb-2">YOUR FREE TRIAL HAS ENDED</h2>
               <p className="text-sm text-slate-400 leading-relaxed mb-3">
-                Your team site is still live for parents — nothing was taken down. The Season
+                Your team site is still live for {who.many} — nothing was taken down. The Season
                 Pass unlocks your coaching tools: roster, schedule, scoring, playbook, and alerts.
               </p>
               <p className="text-sm text-slate-200 leading-relaxed mb-5">
@@ -67,7 +69,7 @@ export default function BillingGate({ teamId, expired, trialOnly = false, childr
             <>
               <h2 className="text-xl font-bold mb-2">SEASON PASS EXPIRED</h2>
               <p className="text-sm text-slate-400 leading-relaxed mb-5">
-                Your team site is still live for parents — nothing was taken down. Renew the Season
+                Your team site is still live for {who.many} — nothing was taken down. Renew the Season
                 Pass to unlock coaching tools: roster, schedule, scoring, playbook, and alerts.
               </p>
               <Link

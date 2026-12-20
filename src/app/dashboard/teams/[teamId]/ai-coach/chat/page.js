@@ -7,11 +7,13 @@ import { Button, Card, ErrorText, Spinner, TextArea } from "@/components/ui";
 import { confirmDialog } from "@/components/confirm";
 import { aiActiveFor } from "@/lib/pricing";
 import { browserTimeZone } from "@/lib/aiDates";
+import { useAudience } from "@/components/Audience";
 
-const SUGGESTIONS = [
+// `many` is "parents", or "players" on an adult team (lib/audience.js).
+const suggestionsFor = (many) => [
   "What should we focus on at the next practice?",
   "Who hasn't gotten many touches lately?",
-  "Draft a short message to parents about our next game.",
+  `Draft a short message to ${many} about our next game.`,
   "How should I handle playing time this weekend?",
 ];
 
@@ -23,6 +25,7 @@ function aiActive(team) {
 
 export default function AiChatPage({ params }) {
   const { teamId } = use(params);
+  const who = useAudience();
   const supabase = createClient();
   const [team, setTeam] = useState(undefined);
   const [messages, setMessages] = useState([]);
@@ -94,7 +97,7 @@ export default function AiChatPage({ params }) {
           <div className="text-5xl mb-3">💬</div>
           <h3 className="font-bold text-lg mb-2">Chat with your AI Assistant Coach</h3>
           <p className="text-slate-400 text-sm mb-6 max-w-md mx-auto">
-            Ask anything about your team &mdash; lineups, practice ideas, what to tell parents &mdash; and get answers grounded in your real roster, schedule, and stats. Available as a paid add-on on your team&apos;s Billing page.
+            Ask anything about your team &mdash; lineups, practice ideas, what to tell{" "}{who.many}{" "}&mdash; and get answers grounded in your real roster, schedule, and stats. Available as a paid add-on on your team&apos;s Billing page.
           </p>
           <Link href={`/dashboard/teams/${teamId}/billing`} className="inline-block bg-[var(--color-accent-green)] text-white font-semibold text-sm px-5 py-2.5 rounded-lg hover:bg-green-500 transition-all no-underline">
             Unlock on your Billing page
@@ -127,7 +130,7 @@ export default function AiChatPage({ params }) {
         <Card className="mb-4">
           <p className="text-slate-400 text-sm mb-3">Try one of these to start:</p>
           <div className="flex flex-wrap gap-2">
-            {SUGGESTIONS.map((s) => (
+            {suggestionsFor(who.many).map((s) => (
               <button key={s} onClick={() => send(s)}
                 className="text-xs text-slate-300 bg-white/[0.04] border border-white/10 rounded-full px-3 py-1.5 hover:bg-white/[0.08] transition-colors">
                 {s}

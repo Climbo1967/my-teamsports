@@ -6,6 +6,7 @@ import PasscodeManager from "@/components/PasscodeManager";
 import LocalDateTime from "@/components/LocalDateTime";
 import { opponentLabel, throughLabel, eventEndMs, eventTypeName } from "@/lib/eventLabel";
 import { activityCounts, activityParts } from "@/lib/parentActivity";
+import { audienceFor } from "@/lib/audience";
 
 export default async function TeamOverviewPage({ params }) {
   const { teamId } = await params;
@@ -22,7 +23,9 @@ export default async function TeamOverviewPage({ params }) {
     // the "This week" line is then left off.
     supabase.rpc("team_parent_activity", { p_team_id: teamId }),
   ]);
-  const activityParts7d = activityRaw ? activityParts(activityCounts(activityRaw)) : null;
+  // "parents", or "players" on an adult team (lib/audience.js).
+  const who = audienceFor(team?.age_group);
+  const activityParts7d = activityRaw ? activityParts(activityCounts(activityRaw), who) : null;
 
   // Next up: events that have not started, plus a multi-day tournament that is
   // still running (its last day is today or later). The day filter is a day
@@ -62,7 +65,7 @@ export default async function TeamOverviewPage({ params }) {
       <div className="lg:col-span-2 bg-gradient-to-br from-green-500/[0.08] to-blue-500/[0.06] border border-green-500/20 rounded-2xl p-7">
         <h2 className="text-xl font-bold mb-1">SHARE YOUR TEAM SITE</h2>
         <p className="text-sm text-slate-400 mb-5">
-          Text this to parents — they open the link in any browser and enter the passcode. No app, no accounts.
+          Text this to {who.many} — they open the link in any browser and enter the passcode. No app, no accounts.
         </p>
         <div className="grid sm:grid-cols-2 gap-4 mb-5">
           <div className="bg-black/20 rounded-xl px-5 py-4">
@@ -85,7 +88,7 @@ export default async function TeamOverviewPage({ params }) {
             {activityParts7d.length > 0 ? (
               <span className="font-semibold text-white">{activityParts7d.join(" · ")}</span>
             ) : (
-              <span className="text-slate-400">No parent visits yet. Text the link above to get them in.</span>
+              <span className="text-slate-400">No {who.one} visits yet. Text the link above to get them in.</span>
             )}
           </p>
         )}

@@ -12,6 +12,7 @@ import TeamSiteSections from "./TeamSiteSections";
 import LiveScoreBanner from "./LiveScoreBanner";
 import PushOptIn from "./PushOptIn";
 import ViewPing from "@/components/ViewPing";
+import { audienceFor } from "@/lib/audience";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -69,11 +70,11 @@ export default async function TeamPage({ params, searchParams }) {
   if (user) {
     const { data: own } = await supabase
       .from("teams")
-      .select("id, passcode")
+      .select("id, passcode, age_group")
       .eq("slug", normalizedSlug)
       .maybeSingle();
     if (own?.passcode) {
-      coachPreview = { teamId: own.id, passcode: own.passcode };
+      coachPreview = { teamId: own.id, passcode: own.passcode, many: audienceFor(own.age_group).many };
       const cookieMatches = passcode && passcode.toUpperCase().trim() === String(own.passcode).toUpperCase().trim();
       if (!site || !cookieMatches) {
         // No cookie, or a stale one from before a passcode change. Go set it,
@@ -118,7 +119,7 @@ export default async function TeamPage({ params, searchParams }) {
     <div className="min-h-screen bg-[var(--color-navy)]">
       {/* Coach previews don't count as parent views. */}
       {coachPreview ? (
-        <CoachPreviewBar teamId={coachPreview.teamId} passcode={coachPreview.passcode} />
+        <CoachPreviewBar teamId={coachPreview.teamId} passcode={coachPreview.passcode} many={coachPreview.many} />
       ) : (
         <ViewPing pageKey="team" teamSlug={normalizedSlug} />
       )}

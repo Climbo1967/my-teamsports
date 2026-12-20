@@ -6,6 +6,7 @@
 // the admin panel's Email Coaches card, and that card's server route.
 import { fmtUsd, passOffer, priceFor } from "./pricing.js";
 import { activityCounts, activitySentence, hasActivity } from "./parentActivity.js";
+import { audienceFor, audienceWords, isAdultAgeGroup } from "./audience.js";
 
 export const SITE_URL = "https://my-teamsports.com";
 
@@ -173,31 +174,34 @@ export function welcomeEmail(coach) {
 
 const possessive = (name) => (/s$/i.test(name) ? `${name}'` : `${name}'s`);
 
-// team needs { name, slug, passcode }.
+// team needs { name, slug, passcode }; `age_group` picks "parents" or, on an
+// adult team, "players" (./audience.js).
 export function nudgeSiteLiveEmail(coach, team) {
   const name = coachGreetingName(coach?.full_name);
+  const who = audienceFor(team.age_group);
   const link = `${SITE_URL}/team/${team.slug}`;
   const body = [
     `Hi ${name},`,
-    `Your team site for ${team.name} is live. This is the page parents open:\n${link}\nPasscode: ${team.passcode}`,
-    `One thing for today: text it to your parents. Something like "Here's our team page for the season: ${link}, passcode ${team.passcode}. Schedule and game updates will be posted there."`,
+    `Your team site for ${team.name} is live. This is the page ${who.many} open:\n${link}\nPasscode: ${team.passcode}`,
+    `One thing for today: text it to ${who.yours}. Something like "Here's our team page for the season: ${link}, passcode ${team.passcode}. Schedule and game updates will be posted there."`,
     "If anything doesn't work the way you expect, reply to this email. It comes straight to me.",
     SIGNATURE,
   ].join("\n\n");
   return { subject: `${possessive(team.name)} site is live`, heading: "Your team site is live", body };
 }
 
-// team needs { id, name }.
+// team needs { id, name }; `age_group` as above.
 export function nudgeParentsSeeEmail(coach, team) {
   const name = coachGreetingName(coach?.full_name);
+  const who = audienceFor(team.age_group);
   const body = [
     `Hi ${name},`,
-    `When a parent opens ${possessive(team.name)} site, they see your schedule and any game that's live. Right now there's no game on yours, so there's nothing to bring them back.`,
+    `When ${who.aOne} opens ${possessive(team.name)} site, they see your schedule and any game that's live. Right now there's no game on yours, so there's nothing to bring them back.`,
     `Add your next game. It takes about a minute:\n${SITE_URL}/dashboard/teams/${team.id}/schedule`,
     "Reply to this email if you get stuck.",
     SIGNATURE,
   ].join("\n\n");
-  return { subject: "What your parents see", heading: "What your parents see", body };
+  return { subject: `What ${who.yours} see`, heading: `What ${who.yours} see`, body };
 }
 
 // The nudge due for one coach right now, or null. At most one per coach per run;
@@ -237,6 +241,12 @@ function formatDateKey(value) {
   return CT_PARTS.format(value instanceof Date ? value : new Date(value));
 }
 
+// One word for an email that covers several teams: "players" only when every
+// team in it is an adult team, otherwise "parents".
+function seasonAudience(seasonEvents) {
+  return audienceWords(seasonEvents.length > 0 && seasonEvents.every((e) => e.adult));
+}
+
 function billingLink(events) {
   const ids = [...new Set(events.flatMap((e) => e.team_ids))];
   return ids.length === 1 ? `${SITE_URL}/dashboard/teams/${ids[0]}/billing` : `${SITE_URL}/dashboard`;
@@ -252,7 +262,8 @@ function priceLines(now) {
   return { year, through, season: fmtUsd(priceFor("season", year)), ai: fmtUsd(priceFor("ai", year)) };
 }
 
-// events: [{ type: "season" | "ai", team_ids, team_names, ends_at, activity? }]
+// events: [{ type: "season" | "ai", team_ids, team_names, ends_at, activity?, adult? }]
+// `adult` (./audience.js) makes the wording say "players" instead of "parents".
 // A season event may carry `activity` ({ views, rsvps, replies } over the last
 // 7 days). When parents have been on that team's site, the email says so
 // before it asks for money; with no activity it reads as it always did.
@@ -283,12 +294,12 @@ export function trialEndingEmail(coach, events, now = new Date()) {
     paras.push(lead);
     const proof = season
       .filter((e) => hasActivity(e.activity))
-      .map((e) => activitySentence(e.team_names[0], e.activity));
+      .map((e) => activitySentence(e.team_names[0], e.activity, audienceWords(e.adult)));
     if (proof.length > 0) paras.push(proof.join(" "));
     paras.push(
       `To keep going, the Season Pass is ${p.season} and covers you through ${p.through}. It is one payment, not a subscription. The AI Assistant Coach is an optional ${p.ai} add-on. ${where}:\n${link}`
     );
-    paras.push("If you don't, nothing is deleted. Your team site stays live for parents, and the coach dashboard locks until you add the Season Pass.");
+    paras.push(`If you don't, nothing is deleted. Your team site stays live for ${seasonAudience(season).many}, and the coach dashboard locks until you add the Season Pass.`);
     paras.push("If it isn't working for you, reply and tell me why. I read every one.");
     paras.push(SIGNATURE);
     return { subject: `Your free trial ends ${formatDay(season[0].ends_at)}`, heading: "Your free trial is ending", body: paras.join("\n\n") };
@@ -318,7 +329,7 @@ export function trialEndedEmail(coach, events, now = new Date()) {
   if (season.length > 0) {
     const names = joinNames(season.flatMap((e) => e.team_names));
     paras.push(`Ron here from My-Team Sports. The free trial for ${names} has ended${ai ? ", and the AI Assistant Coach trial with it" : ""}.`);
-    paras.push("Nothing was deleted, and your team site is still live for parents. The coach dashboard is locked until you add the Season Pass.");
+    paras.push(`Nothing was deleted, and your team site is still live for ${seasonAudience(season).many}. The coach dashboard is locked until you add the Season Pass.`);
     paras.push(
       `The Season Pass is ${p.season} and covers you through ${p.through}. It is one payment, not a subscription. The AI Assistant Coach is an optional ${p.ai} add-on. ${multi ? "Open each team's Billing tab from your dashboard" : "You can add either one on your team's Billing page"}:\n${link}`
     );
@@ -351,7 +362,7 @@ export function coachTrialEvents(ownedTeams, now = new Date()) {
     if (t.league_id) continue; // league teams are covered by their league/school plan
     const seasonPaid = !!(t.paid_through && t.paid_through >= today);
     if (!seasonPaid && t.trial_ends_at) {
-      events.push({ type: "season", key: `season:${t.id}:${dayKey(t.trial_ends_at)}`, team_ids: [t.id], team_names: [t.name], ends_at: t.trial_ends_at, activity: activityCounts(t) });
+      events.push({ type: "season", key: `season:${t.id}:${dayKey(t.trial_ends_at)}`, team_ids: [t.id], team_names: [t.name], ends_at: t.trial_ends_at, activity: activityCounts(t), adult: isAdultAgeGroup(t.age_group) });
     }
     const aiPaid = !!(t.ai_paid_through && t.ai_paid_through >= today);
     if (!aiPaid && !t.ai_enabled && t.ai_trial_ends_at) {

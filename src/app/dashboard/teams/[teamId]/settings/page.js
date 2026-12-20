@@ -10,9 +10,11 @@ import { Input, Select, Label, Button, Card, ColorPicker, ErrorText, Spinner } f
 import StaffCard from "../StaffCard";
 import PasscodeManager from "@/components/PasscodeManager";
 import { confirmDialog } from "@/components/confirm";
+import { useAudience } from "@/components/Audience";
 
 export default function SettingsPage({ params }) {
   const { teamId } = use(params);
+  const who = useAudience();
   const router = useRouter();
   const supabase = createClient();
   const fileRef = useRef(null);
@@ -208,7 +210,7 @@ export default function SettingsPage({ params }) {
       <Card>
         <h3 className="font-bold text-lg mb-1">PASSCODE</h3>
         <p className="text-sm text-slate-400 mb-4">
-          Parents use this with your team link. Generate a random code or make your own — 8 letters/numbers.
+          {who.Many} use this with your team link. Generate a random code or make your own — 8 letters/numbers.
         </p>
         {/* Only the passcode changes; reloading everything wiped unsaved Team Details edits. */}
         <PasscodeManager teamId={teamId} passcode={team.passcode} onChanged={(next) => setTeam((t) => ({ ...t, passcode: next }))} />

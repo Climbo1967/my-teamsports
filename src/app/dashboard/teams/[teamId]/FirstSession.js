@@ -13,9 +13,11 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { queueScheduleAlert } from "@/lib/pushClient";
 import CopyInviteButton from "./CopyInviteButton";
+import { useAudience } from "@/components/Audience";
 
 /** Outward action: send the team page to a parent. */
 export function ShareTeamCard({ teamId, note }) {
+  const who = useAudience();
   const [team, setTeam] = useState(null);
 
   useEffect(() => {
@@ -33,7 +35,7 @@ export function ShareTeamCard({ teamId, note }) {
 
   return (
     <div className="rounded-xl border border-green-500/25 bg-green-500/[0.06] p-4 md:p-5">
-      <p className="font-semibold text-white">📲 Send your team page to one parent</p>
+      <p className="font-semibold text-white">📲 Send your team page to one {who.one}</p>
       <p className="text-sm text-slate-400 mt-1">
         {note || "They open it in any browser — no app, no account."}
       </p>

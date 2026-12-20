@@ -1,3 +1,6 @@
+import { createClient } from "@/lib/supabase/server";
+import { audienceFor } from "@/lib/audience";
+
 const SECTIONS = [
   { id: "getting-started", label: "Getting started" },
   { id: "roster", label: "Roster" },
@@ -32,7 +35,15 @@ function Step({ children }) {
 
 export const metadata = { title: "Manual | My-Team Sports" };
 
-export default function ManualPage() {
+// The manual says "parents" throughout; on an adult team the people opening
+// the team site are the players, so it says "players" (lib/audience.js).
+export default async function ManualPage({ params }) {
+  const { teamId } = await params;
+  const supabase = await createClient();
+  const { data: team } = await supabase.from("teams").select("age_group").eq("id", teamId).maybeSingle();
+  const w = audienceFor(team?.age_group);
+  const sections = SECTIONS.map((s) => (s.id === "parents" ? { ...s, label: `For ${w.many}` } : s));
+
   return (
     <div className="max-w-5xl">
       <div className="mb-8">
@@ -48,7 +59,7 @@ export default function ManualPage() {
           <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">Contents</p>
             <nav className="flex flex-col gap-1">
-              {SECTIONS.map((s) => (
+              {sections.map((s) => (
                 <a key={s.id} href={`#${s.id}`} className="text-sm text-slate-400 hover:text-white py-1 transition-colors">
                   {s.label}
                 </a>
@@ -61,14 +72,14 @@ export default function ManualPage() {
         <article className="space-y-10 min-w-0">
           <Section id="getting-started" title="Getting started">
             <p>
-              My-Team Sports gives your team a clean public website that parents reach with a link and a private passcode &mdash; no app to download, no accounts, no cost to families. You manage everything from this dashboard; parents only ever see the public team page.
+              My-Team Sports gives your team a clean public website that{" "}{w.many}{" "}reach with a link and a private passcode &mdash; no app to download, no accounts, no cost to{" "}{w.families}. You manage everything from this dashboard;{" "}{w.many}{" "}only ever see the public team page.
             </p>
             <p className="font-semibold text-white">The basics:</p>
             <ul className="list-disc pl-5 space-y-1.5">
               <Step><strong>Your dashboard</strong> lists every team you run. Click a team to manage it; use the tabs across the top to move between features.</Step>
               <Step><strong>Create a team</strong> from the dashboard with the green &quot;Create a team&quot; button &mdash; it takes about a minute (name, sport, season, and a team color). Right after it&apos;s created you can upload your logo on the &quot;your team is live&quot; screen, or add it later in Settings.</Step>
-              <Step><strong>Share your team</strong> by giving parents two things: the team link (my-teamsports.com/team/your-team) and the passcode. Both are shown on your dashboard card and in Settings.</Step>
-              <Step><strong>View public site</strong> (top-right of any team) opens exactly what parents see.</Step>
+              <Step><strong>Share your team</strong> by giving {w.many} two things: the team link (my-teamsports.com/team/your-team) and the passcode. Both are shown on your dashboard card and in Settings.</Step>
+              <Step><strong>View public site</strong> (top-right of any team) opens exactly what {w.many} see.</Step>
             </ul>
             <p className="text-slate-400">
               The tabs across the top of a team are: Overview, Roster, Schedule, Scorekeeper, Scouting, AI Coach, Playbook, Message Board, Coach&apos;s Notes, Photos, Game Film, Support, Manual, and Settings. Each one is covered below.
@@ -76,7 +87,7 @@ export default function ManualPage() {
           </Section>
 
           <Section id="roster" title="Roster">
-            <p>Build your team&apos;s player list. Parents see the roster (and per-player stats) on the public site.</p>
+            <p>Build your team&apos;s player list.{" "}{w.Many}{" "}see the roster (and per-player stats) on the public site.</p>
             <ul className="list-disc pl-5 space-y-1.5">
               <Step>Add each player with a name and jersey number; position is optional and matched to your sport.</Step>
               <Step>Edit or remove a player anytime &mdash; changes appear on the public site immediately.</Step>
@@ -99,16 +110,16 @@ export default function ManualPage() {
           </Section>
 
           <Section id="rsvps" title="RSVPs">
-            <p>Parents can RSVP to games without an account.</p>
+            <p>{w.Many} can RSVP to games without an account.</p>
             <ul className="list-disc pl-5 space-y-1.5">
-              <Step>On the public site, a parent picks their player and marks Going / Maybe / Not going for each event.</Step>
+              <Step>On the public site, {w.adult ? "a player picks their name" : "a parent picks their player"} and marks Going / Maybe / Not going for each event.</Step>
               <Step>You see the responses on the Schedule tab, so you know your numbers before game day.</Step>
             </ul>
           </Section>
 
           <Section id="scorekeeper" title="The Scorekeeper (live scoring)">
             <p>
-              Score games live from your phone. What you see depends on the sport. While a game is in progress, a &quot;LIVE NOW&quot; banner appears on your public team page so parents who can&apos;t make it can follow along, and opted-in parents get a push alert when the game starts and when it ends.
+              Score games live from your phone. What you see depends on the sport. While a game is in progress, a &quot;LIVE NOW&quot; banner appears on your public team page so{" "}{w.many}{" "}who can&apos;t make it can follow along, and opted-in{" "}{w.many}{" "}get a push alert when the game starts and when it ends.
             </p>
             <p className="font-semibold text-white">Baseball &amp; softball (at-bat scoring):</p>
             <ul className="list-disc pl-5 space-y-1.5">
@@ -147,7 +158,7 @@ export default function ManualPage() {
             <ul className="list-disc pl-5 space-y-1.5">
               <Step><strong>Coach&apos;s Briefing</strong> (any sport) &mdash; one tap gives you a snapshot of the season, what&apos;s working, what to work on, players to watch, and a focus for your next practice.</Step>
               <Step><strong>Lineup Advisor</strong> (baseball &amp; softball) &mdash; builds a batting order from your real at-bats, with each player&apos;s AVG / OBP / SLG / OPS and the reasoning behind the order.</Step>
-              <Step><strong>Coach Chat</strong> (any sport) &mdash; a conversation, not a one-shot: ask follow-ups (&quot;who needs more touches?&quot;, &quot;draft a message to parents&quot;) and it answers from this team&apos;s real data. Private to you, and you can clear it anytime.</Step>
+              <Step><strong>Coach Chat</strong> (any sport) &mdash; a conversation, not a one-shot: ask follow-ups (&quot;who needs more touches?&quot;, &quot;draft a message to{" "}{w.many}&quot;) and it answers from this team&apos;s real data. Private to you, and you can clear it anytime.</Step>
               <Step><strong>Practice Planner</strong> (any sport) &mdash; pick a length (45 / 60 / 75 / 90 minutes) and a focus, and it lays out a timed practice from warm-up to cool-down that you can print or save as a PDF.</Step>
             </ul>
             <p className="text-slate-400">
@@ -169,38 +180,38 @@ export default function ManualPage() {
           </Section>
 
           <Section id="message-board" title="Message Board & announcements">
-            <p>Post updates the whole team sees, and reach families by email and push in one tap.</p>
+            <p>Post updates the whole team sees, and reach {w.families} by email and push in one tap.</p>
             <ul className="list-disc pl-5 space-y-1.5">
               <Step>Write an announcement (optional title plus a message). It appears at the top of your public team page.</Step>
               <Step>Pin important posts to keep them at the top.</Step>
-              <Step><strong>Posting and notifying are separate.</strong> After you post, tap <strong>&quot;📣 Notify team (email + app alerts)&quot;</strong> to send that post to subscribed families&apos; inboxes and push it to any device that opted in. The button then shows &quot;Notified&quot; with the date, so you can see at a glance what&apos;s already gone out and never double-send.</Step>
-              <Step><strong>Team Board</strong> (next tab over) adds two-way discussion: you start a thread &mdash; or one is created automatically when you post an announcement &mdash; and parents can reply with just their name, no account. Only coaches create threads, only coach posts send push alerts, and you can lock any thread or remove any reply. The board shows on your team site once it has a thread; until then that page goes straight from news to the schedule.</Step>
+              <Step><strong>Posting and notifying are separate.</strong> After you post, tap <strong>&quot;📣 Notify team (email + app alerts)&quot;</strong> to send that post to subscribed{" "}{w.families}&apos; inboxes and push it to any device that opted in. The button then shows &quot;Notified&quot; with the date, so you can see at a glance what&apos;s already gone out and never double-send.</Step>
+              <Step><strong>Team Board</strong> (next tab over) adds two-way discussion: you start a thread &mdash; or one is created automatically when you post an announcement &mdash; and{" "}{w.many}{" "}can reply with just their name, no account. Only coaches create threads, only coach posts send push alerts, and you can lock any thread or remove any reply. The board shows on your team site once it has a thread; until then that page goes straight from news to the schedule.</Step>
               <Step>The <strong>Subscribers</strong> card shows everyone who&apos;s opted in to email, and you can remove any subscriber. Emails go out from My-Team Sports and replies come back to you.</Step>
             </ul>
           </Section>
 
           <Section id="alerts" title="Game-day alerts (push)">
             <p>
-              Parents can get free push notifications on their phone &mdash; still no app store and no account.
+              {w.Many}{" "}can get free push notifications on their phone &mdash; still no app store and no account.
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
-              <Step>On the public team page, a parent taps <strong>&quot;🔔 Get game alerts&quot;</strong> under the team header to turn on notifications for that team, on that device.</Step>
+              <Step>On the public team page,{" "}{w.aOne}{" "}taps <strong>&quot;🔔 Get game alerts&quot;</strong> under the team header to turn on notifications for that team, on that device.</Step>
               <Step>Once opted in, they get an alert when you send an announcement (via &quot;Notify team&quot;), when a game starts and ends, and when you add, move, or cancel an upcoming event &mdash; for every sport.</Step>
               <Step><strong>Schedule alerts are automatic.</strong> Adding, changing, or canceling an upcoming event on your Schedule tab notifies opted-in devices about 25 seconds after you stop editing &mdash; several quick edits get bundled into one alert. Recording a result on a past game never sends an alert.</Step>
-              <Step><strong>Parents choose what they get.</strong> Under &quot;Alerts on&quot; on the team page there are checkboxes for Announcements, Game scores, and Schedule changes &mdash; per device, all on by default.</Step>
-              <Step><strong>iPhone / iPad note:</strong> Apple only allows push from an installed web app. Parents on iOS need to tap Share → &quot;Add to Home Screen,&quot; open the site from that new icon, and then tap &quot;Get game alerts.&quot; Android, and Chrome / Edge / Firefox on a computer, work straight from the browser. (The button shows this hint automatically on iPhones.)</Step>
+              <Step><strong>{w.Many}{" "}choose what they get.</strong> Under &quot;Alerts on&quot; on the team page there are checkboxes for Announcements, Game scores, and Schedule changes &mdash; per device, all on by default.</Step>
+              <Step><strong>iPhone / iPad note:</strong> Apple only allows push from an installed web app.{" "}{w.Many}{" "}on iOS need to tap Share → &quot;Add to Home Screen,&quot; open the site from that new icon, and then tap &quot;Get game alerts.&quot; Android, and Chrome / Edge / Firefox on a computer, work straight from the browser. (The button shows this hint automatically on iPhones.)</Step>
             </ul>
           </Section>
 
           <Section id="notes" title="Coach's Notes">
-            <p>Share practice plans, reminders, and game prep with your team. <strong>Coach&apos;s Notes are published on your public team page</strong>, so parents and players see them alongside announcements &mdash; the note editor shows a &quot;Visible to parents&quot; reminder, so keep anything private (like opponent scouting) out of here.</p>
+            <p>Share practice plans, reminders, and game prep with your team. <strong>Coach&apos;s Notes are published on your public team page</strong>, so{" "}{w.andPlayers}{" "}see them alongside announcements &mdash; the note editor shows a &quot;Visible to{" "}{w.many}&quot; reminder, so keep anything private (like opponent scouting) out of here.</p>
           </Section>
 
           <Section id="photos" title="Photos">
             <p>Build a team gallery.</p>
             <ul className="list-disc pl-5 space-y-1.5">
               <Step>Upload photos from the Photos tab; they appear in the public gallery with a lightbox view.</Step>
-              <Step>Parents can submit photos from the public site using the team passcode, so you are not the only one feeding the gallery. A parent can remove a photo they uploaded (from the lightbox, using the passcode); photos you upload as coach stay coach-managed.</Step>
+              <Step>{w.Many} can submit photos from the public site using the team passcode, so you are not the only one feeding the gallery. A {w.one} can remove a photo they uploaded (from the lightbox, using the passcode); photos you upload as coach stay coach-managed.</Step>
             </ul>
           </Section>
 
@@ -222,7 +233,7 @@ export default function ManualPage() {
             <p>Manage the team itself from Settings.</p>
             <ul className="list-disc pl-5 space-y-1.5">
               <Step><strong>Logo &amp; team color</strong> &mdash; upload a team logo and set the accent color used across your public site.</Step>
-              <Step><strong>Passcode</strong> &mdash; view it, or regenerate it if it has been shared too widely (parents will need the new one).</Step>
+              <Step><strong>Passcode</strong> &mdash; view it, or regenerate it if it has been shared too widely ({w.many}{" "}will need the new one).</Step>
               <Step><strong>Sport</strong> &mdash; you can change it, but if the team already has stats you&apos;ll be asked to confirm, since stats are tied to the old sport.</Step>
               <Step><strong>Staff</strong> &mdash; invite assistant coaches by email (they get access when they sign up with that address). Owners can also promote an assistant to head coach or step a head coach down to assistant &mdash; you just can&apos;t change your own role.</Step>
               <Step><strong>Delete team</strong> &mdash; permanently removes the team and its data. This cannot be undone.</Step>
@@ -230,18 +241,18 @@ export default function ManualPage() {
             </ul>
           </Section>
 
-          <Section id="parents" title="For parents">
+          <Section id="parents" title={`For ${w.many}`}>
             <p className="text-slate-300">
-              Share this part with your families &mdash; it is everything a parent needs, and they never need an account or an app.
+              Share this part with your{" "}{w.families}{" "}&mdash; it is everything{" "}{w.aOne}{" "}needs, and they never need an account or an app.
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
               <Step><strong>Getting in:</strong> open the team link your coach shares and enter the team passcode once. Your device remembers it for about six months.</Step>
               <Step><strong>Following games live:</strong> when the coach is scoring a game, a &quot;LIVE NOW&quot; banner shows the current score right on the team page.</Step>
               <Step><strong>Game-day alerts:</strong> tap &quot;🔔 Get game alerts&quot; under the team name to get a push notification for announcements, live game starts and finals, and schedule changes. Use the checkboxes under &quot;Alerts on&quot; to pick which of those this device gets. On an iPhone, add the site to your Home Screen first, then turn alerts on from that icon.</Step>
-              <Step><strong>RSVPs:</strong> pick your player and mark Going / Maybe / Not going for each game so the coach knows the numbers.</Step>
+              <Step><strong>RSVPs:</strong> pick your {w.adult ? "name" : "player"} and mark Going / Maybe / Not going for each game so the coach knows the numbers.</Step>
               <Step><strong>Photos:</strong> add your own game-day photos to the team gallery using the passcode &mdash; and you can remove one you added.</Step>
               <Step><strong>Email updates:</strong> subscribe with your email to get the coach&apos;s announcements in your inbox. Addresses stay private, and every email has an unsubscribe link if you ever want to stop.</Step>
-              <Step><strong>Cost:</strong> nothing. Parents never pay and never download anything.</Step>
+              <Step><strong>Cost:</strong> nothing. {w.Many} never pay and never download anything.</Step>
             </ul>
           </Section>
 

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { useAudience } from "@/components/Audience";
 
 const PASSCODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const PASSCODE_LENGTH = 8;
@@ -21,6 +22,7 @@ function generatePasscode() {
 export default function PasscodeManager({ teamId, passcode, onChanged }) {
   const router = useRouter();
   const supabase = createClient();
+  const who = useAudience();
   const [editing, setEditing] = useState(false);
   const [custom, setCustom] = useState("");
   const [saving, setSaving] = useState(false);
@@ -28,7 +30,7 @@ export default function PasscodeManager({ teamId, passcode, onChanged }) {
 
   async function save(next) {
     setError("");
-    if (!confirm("Change the passcode? The old one stops working immediately — you'll need to re-share with parents.")) return;
+    if (!confirm(`Change the passcode? The old one stops working immediately — you'll need to re-share with ${who.many}.`)) return;
     setSaving(true);
     const { error: err } = await supabase.from("teams").update({ passcode: next }).eq("id", teamId);
     setSaving(false);

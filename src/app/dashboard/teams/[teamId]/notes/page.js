@@ -4,10 +4,12 @@ import { use, useCallback, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Input, Label, Button, Card, EmptyState, ErrorText, Spinner, TextArea } from "@/components/ui";
 import { confirmDialog } from "@/components/confirm";
+import { useAudience } from "@/components/Audience";
 
 export default function NotesPage({ params }) {
   const { teamId } = use(params);
   const supabase = createClient();
+  const who = useAudience();
   const [notes, setNotes] = useState(null);
   const [editing, setEditing] = useState(null);
   const [error, setError] = useState(null);
@@ -44,7 +46,7 @@ export default function NotesPage({ params }) {
   return (
     <div className="max-w-3xl">
       <div className="flex items-center justify-between mb-6">
-        <p className="text-slate-400 text-sm">Practice plans, game prep, and strategy — posted right on your public team page for parents and players to see.</p>
+        <p className="text-slate-400 text-sm">Practice plans, game prep, and strategy — posted right on your public team page for {who.andPlayers} to see.</p>
         <Button variant="green" onClick={() => setEditing("new")}>+ New Note</Button>
       </div>
 
@@ -86,6 +88,7 @@ export default function NotesPage({ params }) {
 }
 
 function NoteForm({ teamId, note, onDone, onCancel }) {
+  const who = useAudience();
   const supabase = createClient();
   const [title, setTitle] = useState(note?.title || "");
   const [body, setBody] = useState(note?.body || "");
@@ -110,7 +113,7 @@ function NoteForm({ teamId, note, onDone, onCancel }) {
     <Card className="mb-6 border-blue-500/25">
       <h3 className="font-bold text-lg mb-4">{note ? "EDIT NOTE" : "NEW NOTE"}</h3>
       <p className="text-xs text-amber-300/90 mb-4">
-        <strong>Visible to parents.</strong> Coach&apos;s Notes are published on your public team page &mdash; keep private info (like opponent scouting) out of here.
+        <strong>Visible to{" "}{who.many}.</strong> Coach&apos;s Notes are published on your public team page &mdash; keep private info (like opponent scouting) out of here.
       </p>
       <form onSubmit={save} className="space-y-4">
         <div>

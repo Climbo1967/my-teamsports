@@ -6,6 +6,7 @@ import { STAT_KEYS } from "@/lib/constants";
 import { Input, Select, Label, Button, Card, EmptyState, ErrorText, Spinner, TextArea } from "@/components/ui";
 import { queueScheduleAlert } from "@/lib/pushClient";
 import { confirmDialog } from "@/components/confirm";
+import { useAudience } from "@/components/Audience";
 import { opponentLabel, homeAwayTag, throughLabel, eventEndMs, eventTypeName } from "@/lib/eventLabel";
 
 // Push slice 3: build the human-readable alert line for a schedule change.
@@ -32,6 +33,7 @@ function scheduleAlertPayload(kind, row) {
 
 export default function SchedulePage({ params }) {
   const { teamId } = use(params);
+  const who = useAudience();
   const supabase = createClient();
   const [events, setEvents] = useState(null);
   const [players, setPlayers] = useState([]);
@@ -77,8 +79,8 @@ export default function SchedulePage({ params }) {
     // live scoring, RSVPs), so say so when there is anything to lose.
     const scored = event.event_type === "game" && (event.result || !isUpcoming(event.starts_at));
     const message = scored
-      ? "This also deletes any stats, live scoring and RSVPs recorded for this game. Parents will no longer see it on the team site."
-      : "Parents will no longer see it on the team site.";
+      ? `This also deletes any stats, live scoring and RSVPs recorded for this game. ${who.Many} will no longer see it on the team site.`
+      : `${who.Many} will no longer see it on the team site.`;
     if (!(await confirmDialog({ title: "Delete event?", message, confirmLabel: "Delete", danger: true }))) return;
     setError(null);
     const { error: err } = await supabase.from("events").delete().eq("id", event.id);
@@ -129,7 +131,7 @@ export default function SchedulePage({ params }) {
       )}
 
       {events.length === 0 && !editing ? (
-        <EmptyState icon="📅" text="No games or practices yet. Add your first event — parents will see it instantly." />
+        <EmptyState icon="📅" text={`No games or practices yet. Add your first event — ${who.many} will see it instantly.`} />
       ) : (
         <div className="space-y-8 mt-6">
           {upcoming.length > 0 && (

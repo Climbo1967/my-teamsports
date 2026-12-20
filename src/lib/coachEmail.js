@@ -7,21 +7,24 @@ import { coachEmailFooter, unsubscribeHeaders, unsubscribeLinks } from "@/lib/co
 // Everything the daily job and the admin panel need, in one call. Returns
 // { ok, snapshot } or { ok: false, error } (e.g. the migration isn't applied).
 //
-// teamLinks: true (admin panel and its send route only) also puts each team's
-// public `slug` and parent `passcode` on the snapshot's team rows, for the
-// {team_link} and {passcode} fill-ins. The daily job never asks for them. If
-// that extra read fails the snapshot still comes back; the fill-ins then use
-// their generic wording and the panel says which coaches are affected.
+// teamLinks: true (the daily job, the admin panel and its send routes) also
+// puts each team's public `slug`, parent `passcode` and `age_group` on the
+// snapshot's team rows: slug and passcode for the "site is live" email and the
+// {team_link} / {passcode} fill-ins, age group so an email says "players"
+// instead of "parents" on an adult team (lib/audience.js). If that extra read
+// fails the snapshot still comes back; the fill-ins then use their generic
+// wording, the emails say "parents", and the panel says which coaches are
+// affected.
 export async function loadCoachSnapshot(admin, { teamLinks = false } = {}) {
   if (!admin) return { ok: false, error: "Server key is not configured." };
   const { data, error } = await admin.rpc("coach_email_snapshot");
   if (error || !data) return { ok: false, error: error?.message || "Snapshot unavailable." };
   if (teamLinks && Array.isArray(data.teams) && data.teams.length > 0) {
-    const { data: rows } = await admin.from("teams").select("id, slug, passcode");
+    const { data: rows } = await admin.from("teams").select("id, slug, passcode, age_group");
     const byId = new Map((rows || []).map((r) => [r.id, r]));
     data.teams = data.teams.map((t) => {
       const r = byId.get(t.id);
-      return r ? { ...t, slug: r.slug || null, passcode: r.passcode || null } : t;
+      return r ? { ...t, slug: r.slug || null, passcode: r.passcode || null, age_group: r.age_group || null } : t;
     });
   }
   return { ok: true, snapshot: data };

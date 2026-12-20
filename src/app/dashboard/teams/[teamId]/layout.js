@@ -8,6 +8,8 @@ import TeamTabs from "./TeamTabs";
 import BillingGate from "./BillingGate";
 import CountedLink from "@/components/CountedLink";
 import { teamAccess } from "@/lib/pricing";
+import { isAdultAgeGroup } from "@/lib/audience";
+import { AudienceProvider } from "@/components/Audience";
 
 export default async function TeamManageLayout({ children, params }) {
   const { teamId } = await params;
@@ -34,7 +36,9 @@ export default async function TeamManageLayout({ children, params }) {
 
   const access = teamAccess(team, new Date(), league);
 
+  // "parents" or "players" on every page under this team (lib/audience.js).
   return (
+    <AudienceProvider adult={isAdultAgeGroup(team.age_group)}>
     <div>
       <div className="flex flex-wrap items-center gap-4 mb-6">
         {logoSrc ? (
@@ -107,5 +111,6 @@ export default async function TeamManageLayout({ children, params }) {
         </BillingGate>
       </div>
     </div>
+    </AudienceProvider>
   );
 }

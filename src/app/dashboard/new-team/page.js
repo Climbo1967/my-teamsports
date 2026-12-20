@@ -9,6 +9,7 @@ import { DEFAULT_TEAM_COLOR, SPORTS, defaultSeason } from "@/lib/constants";
 import { uploadTeamImage } from "@/lib/upload";
 import { pingCounter } from "@/components/ViewPing";
 import { sportFromLandingPath } from "@/lib/landingSport";
+import { audienceFor } from "@/lib/audience";
 
 // Unambiguous characters only (no 0/O, 1/I/L)
 const PASSCODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -231,7 +232,7 @@ export default function NewTeamPage() {
           </div>
         ) : null}
         <p className="text-slate-400 mb-8">
-          Text this link and passcode to your parents. They open it in any browser — no app, no accounts.
+          {`Text this link and passcode to ${audienceFor(ageGroup).yours}. They open it in any browser — no app, no accounts.`}
         </p>
         <div className="bg-white/[0.04] border border-green-500/25 rounded-2xl p-8 mb-8 space-y-5">
           <div>

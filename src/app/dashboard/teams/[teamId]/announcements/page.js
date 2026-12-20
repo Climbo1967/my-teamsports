@@ -4,9 +4,11 @@ import { use, useCallback, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Input, Label, Button, Card, EmptyState, ErrorText, Spinner, TextArea } from "@/components/ui";
 import { confirmDialog } from "@/components/confirm";
+import { useAudience } from "@/components/Audience";
 
 export default function AnnouncementsPage({ params }) {
   const { teamId } = use(params);
+  const who = useAudience();
   const supabase = createClient();
   const [posts, setPosts] = useState(null);
   const [subscribers, setSubscribers] = useState([]);
@@ -125,7 +127,7 @@ export default function AnnouncementsPage({ params }) {
       {subscribers.length > 0 && (
         <Card className="mb-8">
           <h3 className="font-bold text-lg mb-1">SUBSCRIBERS ({subscribers.length})</h3>
-          <p className="text-sm text-slate-400 mb-4">Parents who opted in to email announcements. Remove anyone who asks to stop.</p>
+          <p className="text-sm text-slate-400 mb-4">{who.Many} who opted in to email announcements. Remove anyone who asks to stop.</p>
           <div className="space-y-2">
             {subscribers.map((s) => (
               <div key={s.id} className="flex items-center justify-between gap-3 bg-white/[0.03] rounded-lg px-3 py-2">

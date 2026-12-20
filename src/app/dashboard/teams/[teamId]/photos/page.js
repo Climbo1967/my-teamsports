@@ -6,9 +6,11 @@ import { uploadTeamImage } from "@/lib/upload";
 import { mediaPath, signMediaUrls } from "@/lib/media";
 import { Select, Label, Button, Card, EmptyState, ErrorText, Spinner } from "@/components/ui";
 import { confirmDialog } from "@/components/confirm";
+import { useAudience } from "@/components/Audience";
 
 export default function PhotosPage({ params }) {
   const { teamId } = use(params);
+  const who = useAudience();
   const supabase = createClient();
   const fileRef = useRef(null);
   const cameraRef = useRef(null);
@@ -87,7 +89,7 @@ export default function PhotosPage({ params }) {
       <Card className="mb-8 border-blue-500/25">
         <h3 className="font-bold text-lg mb-1">UPLOAD PHOTOS</h3>
         <p className="text-sm text-slate-400 mb-4">
-          Add as many as you like — they appear in the team gallery instantly. Parents can also upload from the team site.
+          Add as many as you like — they appear in the team gallery instantly. {who.Many} can also upload from the team site.
         </p>
         <div className="flex flex-wrap items-end gap-4">
           <div className="min-w-[220px]">
@@ -122,7 +124,7 @@ export default function PhotosPage({ params }) {
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3 opacity-0 group-hover:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs text-slate-300 truncate">
-                    {photo.player_id ? playerName(photo.player_id) : photo.uploaded_by === "parent" ? "From a parent" : ""}
+                    {photo.player_id ? playerName(photo.player_id) : photo.uploaded_by === "parent" ? `From ${who.aOne}` : ""}
                   </span>
                   <button onClick={() => remove(photo)} className="text-xs text-red-400 hover:text-red-300 shrink-0">Delete</button>
                 </div>
