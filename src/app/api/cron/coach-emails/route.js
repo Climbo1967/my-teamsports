@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { planLifecycle } from "@/lib/coachEmailPlan";
 import { deliverCoachEmail, loadCoachSnapshot } from "@/lib/coachEmail";
+import { demoPlan, refreshDemoTeams } from "@/lib/demoTeams";
 
 // Daily job (Vercel Cron, see vercel.json): sends the automatic coach emails —
 // the welcome safety net, "your trial is ending", "your trial has ended" and
@@ -10,6 +11,10 @@ import { deliverCoachEmail, loadCoachSnapshot } from "@/lib/coachEmail";
 // Vercel calls this with `Authorization: Bearer <CRON_SECRET>`. Until that
 // environment variable is set this route refuses every call, so nothing can be
 // sent by accident. `?dry=1` returns the plan without sending anything.
+//
+// The same daily run keeps the three homepage demo teams' schedules current
+// (lib/demoTeams). That step comes first and reports its own problems in the
+// `demo` field: whatever happens there, the coach emails still go out.
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
@@ -29,14 +34,24 @@ export async function GET(request) {
   }
 
   const admin = createAdminClient();
+  const dry = new URL(request.url).searchParams.get("dry") === "1";
+
+  let demo;
+  if (dry) {
+    demo = { dry: true, rows: demoPlan().reduce((n, t) => n + t.events.length + 1 + t.players.length, 0) };
+  } else {
+    demo = await refreshDemoTeams(admin);
+    if (!demo.ok) console.error("demo team refresh:", demo.errors.join(" | "));
+  }
+
   const snap = await loadCoachSnapshot(admin, { teamLinks: true });
-  if (!snap.ok) return NextResponse.json({ ok: false, error: snap.error }, { status: 503 });
+  if (!snap.ok) return NextResponse.json({ ok: false, error: snap.error, demo }, { status: 503 });
 
   const plan = planLifecycle(snap.snapshot, { now: new Date() });
   const summary = plan.map((item) => ({ kind: item.kind, to: item.coach.email, subject: item.subject, keys: item.keys }));
 
-  if (new URL(request.url).searchParams.get("dry") === "1") {
-    return NextResponse.json({ ok: true, dry: true, planned: plan.length, emails: summary });
+  if (dry) {
+    return NextResponse.json({ ok: true, dry: true, planned: plan.length, emails: summary, demo });
   }
 
   const counts = { sent: 0, skipped: 0, failed: 0 };
@@ -64,5 +79,5 @@ export async function GET(request) {
     if (i < batch.length - 1) await sleep(SPACING_MS);
   }
 
-  return NextResponse.json({ ok: true, planned: plan.length, deferred: plan.length - done, elapsedMs: Date.now() - startedAt, ...counts, errors });
+  return NextResponse.json({ ok: true, planned: plan.length, deferred: plan.length - done, elapsedMs: Date.now() - startedAt, ...counts, errors, demo });
 }
