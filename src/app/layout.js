@@ -111,12 +111,14 @@ const jsonLd = {
 };
 
 // The offer in the JSON-LD follows lib/pricing (year and price roll over on
-// Jan 1); the rest of the graph is static.
+// Jan 1); the rest of the graph is static. From October 1 a pass bought now
+// runs through next December 31, so the offer is dated to that day instead of
+// looking like it expires in a few weeks.
 function siteJsonLd() {
   const c = pricingCopy();
   const graph = jsonLd["@graph"].map((node) =>
     node["@type"] === "SoftwareApplication"
-      ? { ...node, offers: { "@type": "Offer", price: String(priceFor("season", c.year) / 100), priceCurrency: "USD", priceValidUntil: `${c.year}-12-31` } }
+      ? { ...node, offers: { "@type": "Offer", price: String(priceFor("season", c.year) / 100), priceCurrency: "USD", priceValidUntil: `${c.coverYear}-12-31` } }
       : node
   );
   return { ...jsonLd, "@graph": graph };

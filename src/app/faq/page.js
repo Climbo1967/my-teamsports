@@ -27,11 +27,15 @@ const faqs = (c) => [
   },
   {
     q: "How much does it cost?",
-    a: `Coaches start with a 30-day free trial — no credit card to begin. After that, the Coach Plan is ${c.season} for the ${c.year} season. It is one payment, not a subscription, and a pass bought from October 1 covers the rest of ${c.year} and all of ${c.nextYear}. Parents never pay anything, ever.`,
+    a: c.lateYear
+      ? `Coaches start with a 30-day free trial — no credit card to begin. After that, ${c.planSentence}. It is one payment, not a subscription. Parents never pay anything, ever.`
+      : `Coaches start with a 30-day free trial — no credit card to begin. After that, the Coach Plan is ${c.season} for the ${c.year} season. It is one payment, not a subscription, and a pass bought from October 1 covers the rest of ${c.year} and all of ${c.nextYear}. Parents never pay anything, ever.`,
   },
   {
     q: "Is the AI Assistant Coach free?",
-    a: `The AI Assistant Coach is included in your 30-day free trial. After that it's an optional ${c.ai} add-on for the ${c.year} season (bought from October 1, it covers all of ${c.nextYear} too) — the rest of your Coach Plan works exactly the same either way, and parents never pay for anything.`,
+    a: c.lateYear
+      ? `The AI Assistant Coach is included in your 30-day free trial. After that it's an optional ${c.ai} add-on; bought now, it covers the rest of ${c.year} and all of ${c.nextYear}. The rest of your Coach Plan works exactly the same either way, and parents never pay for anything.`
+      : `The AI Assistant Coach is included in your 30-day free trial. After that it's an optional ${c.ai} add-on for the ${c.year} season (bought from October 1, it covers all of ${c.nextYear} too) — the rest of your Coach Plan works exactly the same either way, and parents never pay for anything.`,
   },
   {
     q: "Do parents have to create an account?",

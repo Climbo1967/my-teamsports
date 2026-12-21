@@ -154,7 +154,7 @@ function ArticleCTA({ tag }) {
   const noun = SPORT_TAGS.has(tag) ? `a ${tag.toLowerCase()} team` : "a youth sports team";
   // Price line from lib/pricing so the 65 posts stop saying "2026" on Jan 1.
   const price = pricingCopy();
-  const priceLine = `it's ${price.season} per team for the ${price.seasonLabel}`;
+  const priceLine = `it's ${price.season} per team ${price.coverLabel}`;
   return (
     <aside className="mt-12 rounded-2xl border border-green-500/20 bg-gradient-to-br from-green-500/[0.08] to-blue-500/[0.06] p-6 md:p-8">
       <h2 className="text-xl md:text-2xl font-bold text-white mb-2">Coaching {noun} this season?</h2>

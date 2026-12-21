@@ -312,7 +312,7 @@ export default function Home() {
               <Link href="/signup" className="inline-block bg-purple-600 text-white font-[family-name:var(--font-oswald)] text-base font-semibold tracking-wide px-8 py-3 rounded-xl hover:bg-purple-500 transition-all duration-200 hover:-translate-y-0.5 shadow-lg shadow-purple-600/25">
                 MEET YOUR AI COACH →
               </Link>
-              <span className="text-sm text-slate-400">Included in your 30-day free trial, then a {price.ai} add-on for the {price.seasonLabel}</span>
+              <span className="text-sm text-slate-400">Included in your 30-day free trial, then a {price.ai} add-on {price.coverLabel}</span>
             </div>
           </div>
         </div>
@@ -369,7 +369,7 @@ export default function Home() {
             YOUR TEAM&apos;S HOME<br />IS WAITING.
           </h2>
           <p className="text-slate-400 mb-8 text-lg leading-relaxed">
-            It&apos;s live. It&apos;s ready. It takes 5 minutes, and {`it's ${price.season} for the whole ${price.seasonLabel}`}.
+            It&apos;s live. It&apos;s ready. It takes 5 minutes, and {`it's ${price.season} ${price.wholeLabel}`}.
           </p>
           <Link
             href="/signup"

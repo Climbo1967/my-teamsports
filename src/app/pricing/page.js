@@ -9,15 +9,17 @@ export const revalidate = 3600;
 
 export function generateMetadata() {
   const c = pricingCopy();
-  const title = `Pricing — ${c.season} per Team for the ${c.year} Season`;
-  const description = `My-Team Sports is ${c.season} per team for the ${c.year} season, and parents never pay a cent. One simple plan with rosters, schedules, stats, photos, and game film included.`;
+  const title = c.lateYear
+    ? `Pricing — ${c.season} per Team Through the ${c.coverYear} Season`
+    : `Pricing — ${c.season} per Team for the ${c.year} Season`;
+  const description = `My-Team Sports is ${c.season} per team ${c.coverLabel}, and parents never pay a cent. One simple plan with rosters, schedules, stats, photos, and game film included.`;
   return {
     title,
     description,
     alternates: { canonical: "/pricing" },
     openGraph: {
       title: `${title} | My-Team Sports`,
-      description: `${c.season} per team for the ${c.year} season. Parents never pay. Rosters, schedules, stats, photos, and game film — all included.`,
+      description: `${c.season} per team ${c.coverLabel}. Parents never pay. Rosters, schedules, stats, photos, and game film — all included.`,
       url: "https://my-teamsports.com/pricing",
       images: OG_IMAGES,
     },
@@ -46,7 +48,9 @@ export default function PricingPage() {
   const faq = [
     {
       q: "How much does it cost?",
-      a: `Your first 30 days are free — no credit card to start. After that, the Coach Plan is ${c.season} for the entire ${c.year} season, and parents never pay a cent. It is one payment, not a subscription, and a pass bought from October 1 also covers all of ${c.nextYear}.`,
+      a: c.lateYear
+        ? `Your first 30 days are free — no credit card to start. After that, ${c.planSentence}. It is one payment, not a subscription, and parents never pay a cent.`
+        : `Your first 30 days are free — no credit card to start. After that, the Coach Plan is ${c.season} for the entire ${c.year} season, and parents never pay a cent. It is one payment, not a subscription, and a pass bought from October 1 also covers all of ${c.nextYear}.`,
     },
     {
           q: "What happens when the season ends?",
@@ -54,7 +58,9 @@ export default function PricingPage() {
         },
     {
       q: "Are there any hidden fees or upsells?",
-      a: `No. Everything listed above is included. We don't paywall game film, charge per player, or lock features behind paywalls. The only optional extra is the AI Assistant Coach — included in your 30-day free trial, then ${c.ai} for the ${c.year} season (bought from October 1, it covers all of ${c.nextYear} too).`,
+      a: c.lateYear
+        ? `No. Everything listed above is included. We don't paywall game film, charge per player, or lock features behind paywalls. The only optional extra is the AI Assistant Coach — included in your 30-day free trial, then ${c.ai}; bought now, it covers the rest of ${c.year} and all of ${c.nextYear}.`
+        : `No. Everything listed above is included. We don't paywall game film, charge per player, or lock features behind paywalls. The only optional extra is the AI Assistant Coach — included in your 30-day free trial, then ${c.ai} for the ${c.year} season (bought from October 1, it covers all of ${c.nextYear} too).`,
     },
     { q: "Do I need to install anything?", a: "Nothing. It runs in any web browser for both coaches and parents — no app store, no downloads." },
   ];
@@ -62,10 +68,10 @@ export default function PricingPage() {
     <div className="min-h-screen">
       <SiteNav />
       <PageHero
-        badge={`${c.season} per team for ${c.year}`}
+        badge={c.lateYear ? `${c.season} per team through ${c.coverYear}` : `${c.season} per team for ${c.year}`}
         title="SIMPLE PRICING."
         accent="NO SURPRISES."
-        subtitle={`One plan. Everything included. One payment covers your team for the ${c.year} season — and parents never pay a dime, ever.`}
+        subtitle={`One plan. Everything included. One payment covers your team ${c.coverLabel} — and parents never pay a dime, ever.`}
       />
 
       {/* PRICING CARD */}
@@ -74,10 +80,14 @@ export default function PricingPage() {
           <p className="text-xs uppercase tracking-widest text-green-400 font-bold mb-4">Coach Plan</p>
           <div className="flex items-end justify-center gap-2 mb-2">
             <span className="font-[family-name:var(--font-oswald)] text-7xl font-bold text-white">{c.season}</span>
-            <span className="text-slate-400 mb-3 text-lg">/ {c.seasonLabel}</span>
+            <span className="text-slate-400 mb-3 text-lg">/ {c.cardLabel}</span>
           </div>
-          <p className="text-sm text-slate-300 mb-1">One payment for the whole calendar year. <span className="text-white font-semibold">Not a subscription.</span></p>
-          <p className="text-sm text-green-400 mb-1">Buy from October 1 and your pass covers the rest of {c.year} and all of {c.nextYear}.</p>
+          <p className="text-sm text-slate-300 mb-1">{c.lateYear ? `One payment, good through December 31, ${c.coverYear}.` : "One payment for the whole calendar year."} <span className="text-white font-semibold">Not a subscription.</span></p>
+          <p className="text-sm text-green-400 mb-1">
+            {c.lateYear
+              ? `Buy now and your pass covers the rest of ${c.year} and all of ${c.nextYear}.`
+              : `Buy from October 1 and your pass covers the rest of ${c.year} and all of ${c.nextYear}.`}
+          </p>
           <p className="text-slate-400 mb-8">Stand up your whole team in about 5 minutes.</p>
           <ul className="text-left space-y-3 mb-9">
             {included(c).map((item) => (
