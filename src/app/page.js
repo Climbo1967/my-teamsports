@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ViewPing from "@/components/ViewPing";
+import InstalledAppStart from "@/components/InstalledAppStart";
 import PlayField from "@/components/PlayField";
 import MobileMenu from "@/components/MobileMenu";
 import { getAllSports } from "@/lib/sports";
@@ -67,6 +68,7 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <ViewPing pageKey="homepage" />
+      <InstalledAppStart />
       {/* NAV */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-[var(--color-navy)]/95 backdrop-blur-xl border-b border-white/5 px-6 h-[70px] flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3">

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import LogoutButton from "./LogoutButton";
 import DashMenu from "./DashMenu";
+import CoachDeviceMark from "./CoachDeviceMark";
 
 export const metadata = {
   title: "Coach Dashboard | My-Team Sports",
@@ -34,6 +35,7 @@ export default async function DashboardLayout({ children }) {
 
   return (
     <div className="min-h-screen bg-[var(--color-navy)]">
+      <CoachDeviceMark />
       <nav className="relative bg-[var(--color-navy-mid)] border-b border-white/5 px-6 h-[70px] flex items-center justify-between">
         <Link href="/dashboard" className="flex items-center gap-3 shrink-0">
           <div className="w-10 h-10 bg-gradient-to-br from-[var(--color-accent-blue)] to-blue-700 rounded-xl flex items-center justify-center">⚾</div>

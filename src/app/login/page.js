@@ -186,6 +186,10 @@ function LoginForm() {
             New here?{" "}
             <Link href="/signup" className="text-[var(--color-accent-blue)] hover:underline">Create a coach account</Link>
           </p>
+          <p className="text-sm text-slate-500 text-center mt-2">
+            Parent or player?{" "}
+            <a href="/start?as=parent" className="text-[var(--color-accent-blue)] hover:underline">Open your team&apos;s site</a>
+          </p>
         </div>
       </div>
     </div>

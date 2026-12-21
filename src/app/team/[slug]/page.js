@@ -18,7 +18,15 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   // `absolute` so the root template doesn't append the site name twice; no
   // canonical (the root's "/" would otherwise be inherited onto every team).
-  return { title: { absolute: "Team Site | My-Team Sports" }, robots: { index: false, follow: false }, alternates: { canonical: null } };
+  // The team's own install manifest, so "Add to Home Screen" from here makes
+  // an app that opens on this team (manifest.webmanifest/route.js).
+  const clean = cleanTeamSlug(slug);
+  return {
+    title: { absolute: "Team Site | My-Team Sports" },
+    robots: { index: false, follow: false },
+    alternates: { canonical: null },
+    ...(isTeamSlug(clean) ? { manifest: `/team/${clean}/manifest.webmanifest` } : {}),
+  };
 }
 
 export default async function TeamPage({ params, searchParams }) {
