@@ -623,65 +623,75 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
       <div id="admin-teams-list" hidden={!teamsOpen} className={teamsOpen ? "overflow-x-auto rounded-2xl border border-white/[0.06]" : ""}>
         {teamsOpen && (
         <table className="w-full text-sm">
+          {/* Ten columns that fit the page at desktop width. It used to be
+              thirteen and ran off the right edge of its box: the sport now
+              sits under the team name, and "last viewed" / "last post" sit
+              under their counts. The box still scrolls sideways on a phone. */}
           <thead className="bg-white/[0.04] text-left">
             <tr>
-              <th className="py-3 px-4 text-slate-400 font-medium">Team</th>
-              <th className="py-3 px-4 text-slate-400 font-medium">Sport</th>
-              <th className="py-3 px-4 text-slate-400 font-medium">Paid</th>
-              <th className="py-3 px-4 text-slate-400 font-medium">Players</th>
-              <th className="py-3 px-4 text-slate-400 font-medium">Events</th>
-              <th className="py-3 px-4 text-slate-400 font-medium">Photos</th>
-              <th className="py-3 px-4 text-slate-400 font-medium whitespace-nowrap">Parent emails</th>
-              <th className="py-3 px-4 text-slate-400 font-medium whitespace-nowrap">Parent views (7d)</th>
-              <th className="py-3 px-4 text-slate-400 font-medium whitespace-nowrap">Last viewed</th>
-              <th className="py-3 px-4 text-slate-400 font-medium whitespace-nowrap">Board posts (7d)</th>
-              <th className="py-3 px-4 text-slate-400 font-medium whitespace-nowrap">Last post</th>
-              <th className="py-3 px-4 text-slate-400 font-medium">Coaches</th>
-              <th className="py-3 px-4 text-slate-400 font-medium">Created</th>
+              <th className="py-3 pl-3 pr-2 text-slate-400 font-medium">Team</th>
+              <th className="py-3 px-2 text-slate-400 font-medium">Paid</th>
+              <th className="py-3 px-2 text-slate-400 font-medium">Players</th>
+              <th className="py-3 px-2 text-slate-400 font-medium">Events</th>
+              <th className="py-3 px-2 text-slate-400 font-medium">Photos</th>
+              <th className="py-3 px-2 text-slate-400 font-medium">Parent emails</th>
+              <th className="py-3 px-2 text-slate-400 font-medium">Parent views (7d)</th>
+              <th className="py-3 px-2 text-slate-400 font-medium">Board posts (7d)</th>
+              <th className="py-3 px-2 text-slate-400 font-medium">Coaches</th>
+              <th className="py-3 px-2 text-slate-400 font-medium">Created</th>
             </tr>
           </thead>
           <tbody>
             {teams.map((t) => (
-              <tr key={t.id} className="border-t border-white/[0.05] hover:bg-white/[0.02]">
-                <td className="py-3 px-4 min-w-[10rem]">
+              <tr key={t.id} className="border-t border-white/[0.05] hover:bg-white/[0.02] align-top">
+                <td className="py-3 pl-3 pr-2 min-w-[9rem]">
                   <a href={`/team/${t.slug}`} target="_blank" className="text-white font-medium hover:text-[var(--color-accent-blue)]">
                     {t.name}
                   </a>
-                  {t.season && <p className="text-xs text-slate-500">{t.season}</p>}
+                  <p className="text-xs text-slate-500">
+                    {(SPORT_EMOJI[t.sport] || "🏆") + " " + sportLabel(t.sport)}{t.season ? ` · ${t.season}` : ""}
+                  </p>
                 </td>
-                <td className="py-3 px-4 text-slate-300 capitalize">{(SPORT_EMOJI[t.sport] || "🏆") + " " + sportLabel(t.sport)}</td>
                 {/* What this team paid through Stripe, and its pass dates. */}
-                <td className="py-3 px-4 whitespace-nowrap"><PaidCell info={payments?.teams?.[t.id]} known={!!payments} /></td>
-                <td className="py-3 px-4 text-slate-300">{t.players}</td>
+                <td className="py-3 px-2 whitespace-nowrap"><PaidCell info={payments?.teams?.[t.id]} known={!!payments} /></td>
+                <td className="py-3 px-2 text-slate-300">{t.players}</td>
                 {/* Per-team counts behind the Events / Photos / Parent emails tiles. */}
-                <td className="py-3 px-4 text-slate-300">{t.events ?? 0}</td>
-                <td className="py-3 px-4 text-slate-300">{t.photos ?? 0}</td>
-                <td className="py-3 px-4 text-slate-300">{t.subscribers ?? 0}</td>
-                {/* Parent views from the per-team log; demo teams are flagged. */}
-                <td className="py-3 px-4 text-slate-300">
-                  {teamViews?.teams?.[t.id]?.d7 ?? 0}
-                  {teamViews?.teams?.[t.id]?.demo ? <span className="text-xs text-slate-500"> demo</span> : null}
-                </td>
-                <td className="py-3 px-4 text-slate-400 whitespace-nowrap">
-                  {teamViews?.teams?.[t.id]?.last
-                    ? new Date(teamViews.teams[t.id].last).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
-                    : "—"}
+                <td className="py-3 px-2 text-slate-300">{t.events ?? 0}</td>
+                <td className="py-3 px-2 text-slate-300">{t.photos ?? 0}</td>
+                <td className="py-3 px-2 text-slate-300">{t.subscribers ?? 0}</td>
+                {/* Parent views from the per-team log; demo teams are flagged.
+                    The time of the last view sits under the count. */}
+                <td className="py-3 px-2 text-slate-300">
+                  <span className="whitespace-nowrap">
+                    {teamViews?.teams?.[t.id]?.d7 ?? 0}
+                    {teamViews?.teams?.[t.id]?.demo ? <span className="text-xs text-slate-500"> demo</span> : null}
+                  </span>
+                  <span className="block text-xs text-slate-500 whitespace-nowrap">
+                    {teamViews?.teams?.[t.id]?.last
+                      ? "last " + new Date(teamViews.teams[t.id].last).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
+                      : "no views yet"}
+                  </span>
                 </td>
                 {/* Team Board posts behind the Team Board posts tile; demo
-                    teams and the owner's own teams are flagged, not counted. */}
-                <td className="py-3 px-4 text-slate-300 whitespace-nowrap">
-                  {teamBoard ? (teamBoard.teams?.[t.id]?.d7 ?? 0) : "—"}
-                  {teamBoard?.teams?.[t.id]?.demo
-                    ? <span className="text-xs text-slate-500"> demo</span>
-                    : teamBoard?.teams?.[t.id]?.own ? <span className="text-xs text-slate-500"> yours</span> : null}
+                    teams and the owner's own teams are flagged, not counted.
+                    The time of the last post sits under the count. */}
+                <td className="py-3 px-2 text-slate-300">
+                  <span className="whitespace-nowrap">
+                    {teamBoard ? (teamBoard.teams?.[t.id]?.d7 ?? 0) : "—"}
+                    {teamBoard?.teams?.[t.id]?.demo
+                      ? <span className="text-xs text-slate-500"> demo</span>
+                      : teamBoard?.teams?.[t.id]?.own ? <span className="text-xs text-slate-500"> yours</span> : null}
+                  </span>
+                  <span className="block text-xs text-slate-500 whitespace-nowrap">
+                    {teamBoard?.teams?.[t.id]?.last
+                      ? "last " + new Date(teamBoard.teams[t.id].last).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
+                      : teamBoard ? "no posts yet" : ""}
+                  </span>
                 </td>
-                <td className="py-3 px-4 text-slate-400 whitespace-nowrap">
-                  {teamBoard?.teams?.[t.id]?.last
-                    ? new Date(teamBoard.teams[t.id].last).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })
-                    : "—"}
+                <td className="py-3 px-2 text-xs text-slate-400 min-w-[9rem]">
+                  {t.coach_emails.map((email) => <span key={email} className="block break-all">{email}</span>)}
                 </td>
-                <td className="py-3 px-4 text-xs text-slate-400">{t.coach_emails.join(", ")}</td>
-                <td className="py-3 px-4 text-slate-400 whitespace-nowrap">
+                <td className="py-3 px-2 text-slate-400 whitespace-nowrap">
                   {new Date(t.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
                 </td>
               </tr>

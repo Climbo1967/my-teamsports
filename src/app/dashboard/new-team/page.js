@@ -341,16 +341,19 @@ export default function NewTeamPage() {
 
         <div>
           <label className="block text-sm font-medium text-slate-400 mb-1.5">
-            Age Group / Division <span className="text-slate-600 font-normal">(optional)</span>
+            Age group or grade <span className="text-slate-600 font-normal">(optional)</span>
           </label>
           <input
             type="text"
             value={ageGroup}
             onChange={(e) => setAgeGroup(e.target.value)}
             maxLength={40}
-            placeholder="10U, Division 2, JV..."
+            placeholder="10U, 3rd Grade, JV, Adult"
             className="w-full bg-white/[0.05] border border-white/[0.1] rounded-lg px-4 py-3 text-white placeholder:text-slate-600 focus:outline-none focus:border-[var(--color-accent-blue)] transition-colors"
           />
+          {/* The box read "Age Group / Division" and coaches typed a league, a
+              school or the team name into it (8 of 43 by December 2026). */}
+          <p className="text-xs text-slate-500 mt-1.5">How old your players are. Not your league or school name.</p>
         </div>
 
         <div>

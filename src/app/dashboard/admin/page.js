@@ -12,7 +12,7 @@ import AdminAiUse from "./AdminAiUse";
 import AdminOutreach from "./AdminOutreach";
 import { coachIsPaying, outreachBody } from "@/lib/outreach";
 
-export const metadata = { title: "Admin | My-Team Sports" };
+export const metadata = { title: "Admin" };
 
 export default async function AdminPage() {
   const supabase = await createClient();

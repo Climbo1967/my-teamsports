@@ -189,8 +189,9 @@ export default function SettingsPage({ params }) {
               <Input value={season} onChange={(e) => setSeason(e.target.value)} maxLength={40} placeholder="Fall 2026, Winter 26-27..." />
             </div>
             <div>
-              <Label>Age Group / Division</Label>
-              <Input value={ageGroup} onChange={(e) => setAgeGroup(e.target.value)} maxLength={40} placeholder="10U, 3rd Grade, Division 2..." />
+              <Label>Age group or grade</Label>
+              <Input value={ageGroup} onChange={(e) => setAgeGroup(e.target.value)} maxLength={40} placeholder="10U, 3rd Grade, JV, Adult" />
+              <p className="text-xs text-slate-500 mt-1.5">How old your players are. Not your league or school name.</p>
             </div>
           </div>
           <div>

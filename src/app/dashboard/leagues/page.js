@@ -2,7 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { EmptyState } from "@/components/ui";
 
-export const metadata = { title: "My Leagues | My-Team Sports" };
+export const metadata = { title: "My Leagues" };
 
 const ROLE_LABEL = { commissioner: "Commissioner", scheduler: "Scheduler", scorer: "Scorer" };
 

@@ -33,7 +33,7 @@ function Step({ children }) {
   return <li className="text-slate-300">{children}</li>;
 }
 
-export const metadata = { title: "Manual | My-Team Sports" };
+export const metadata = { title: "Manual" };
 
 // The manual says "parents" throughout; on an adult team the people opening
 // the team site are the players, so it says "players" (lib/audience.js).

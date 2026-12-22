@@ -5,8 +5,12 @@ import LogoutButton from "./LogoutButton";
 import DashMenu from "./DashMenu";
 import CoachDeviceMark from "./CoachDeviceMark";
 
+// The root layout adds " | My-Team Sports" to this layout's title, so writing
+// the suffix here made every coach page's tab read "Coach Dashboard | My-Team
+// Sports | My-Team Sports". `absolute` is the title exactly as shown; the
+// template is for the pages below that name themselves ("Admin", "Manual").
 export const metadata = {
-  title: "Coach Dashboard | My-Team Sports",
+  title: { absolute: "Coach Dashboard | My-Team Sports", template: "%s | My-Team Sports" },
   robots: {
     index: false,
     follow: false,
