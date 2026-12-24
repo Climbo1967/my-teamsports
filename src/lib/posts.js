@@ -10,6 +10,1956 @@
 
 export const posts = [
   {
+    "slug": "softball-tryout-evaluation-form",
+    "title": "Softball Tryout Evaluation Form (Free Printable PDF)",
+    "description": "Free printable softball tryout evaluation form, 2 pages: eight skills on a 1–5 scale with what to watch for, timed runs, a windmill pitching and catching section, a roster/bubble/develop call, and a summary grid for the whole tryout.",
+    "excerpt": "One player per page, eight skills, the same scale for every evaluator, a separate box for pitchers and catchers, and a grid on page 2 that turns the pile of forms into a roster.",
+    "tag": "Softball",
+    "date": "2026-12-24",
+    "readingTime": "5 min read",
+    "keywords": [
+      "softball tryout evaluation form",
+      "softball tryout evaluation sheet",
+      "softball tryout form pdf",
+      "fastpitch tryout evaluation form",
+      "softball player evaluation form",
+      "softball tryout rubric"
+    ],
+    "body": [
+      {
+        "p": "A softball tryout goes wrong in one of two ways: the evaluators watch different things, or they remember the last girl who hit a ball hard and forget everyone else. A form fixes both. This one is built for softball rather than borrowed from baseball: bunting and slapping have their own row, pitchers are rated on the windmill, and speed is written down as a time instead of an impression."
+      },
+      {
+        "download": {
+          "href": "/downloads/softball-tryout-evaluation.pdf",
+          "label": "Softball Tryout Evaluation Form (printable PDF, 2 pages)",
+          "note": "Page 1: one player, eight skills rated 1–5 with a watch-for note, home-to-first and home-to-home times, a pitchers box and a catchers box, total out of 40 and a roster / bubble / develop call. Page 2: summary grid for 26 players. Free, no email required."
+        }
+      },
+      {
+        "h2": "The eight skills and what to watch"
+      },
+      {
+        "table": {
+          "headers": [
+            "Skill",
+            "Watch for",
+            "Don't be fooled by"
+          ],
+          "rows": [
+            [
+              "Fielding grounders",
+              "Feet move first, glove out front, clean transfer",
+              "A clean pick on a ball hit right at her"
+            ],
+            [
+              "Fielding fly balls",
+              "First step back, catches it above the eyes, calls for it",
+              "Camping under an easy one"
+            ],
+            [
+              "Throwing",
+              "Footwork and accuracy",
+              "Arm strength with no idea where it is going"
+            ],
+            [
+              "Hitting",
+              "Balance, a level barrel, hard contact on strikes",
+              "One long fly ball in ten swings"
+            ],
+            [
+              "Bunting / slapping",
+              "Gets it down; slappers keep their feet moving through contact",
+              "Speed alone"
+            ],
+            [
+              "Speed & baserunning",
+              "The stopwatch, and the turn at first",
+              "How fast she looks"
+            ],
+            [
+              "Game sense",
+              "Knows the play before the pitch, backs up, talks",
+              "Being the loudest"
+            ],
+            [
+              "Attitude & effort",
+              "Hustles between stations, takes a correction and uses it",
+              "Being the best player there"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Rate the skill, not the result"
+      },
+      {
+        "p": "A girl who takes a balanced swing and lines out has shown you more than one who bloops a single off the end of the bat. Tell every evaluator the same thing before the first station: score what the player did, on the full 1–5 scale. If everyone is a 3 or a 4 the form cannot sort anybody. Two evaluators scoring alone and comparing afterwards will disagree on a few players, and those few are exactly the ones worth a second look."
+      },
+      {
+        "h2": "Pitchers and catchers get their own box"
+      },
+      {
+        "p": "A pitcher changes a softball team more than any other single player, so she should not be buried in a throwing score. The pitchers box asks for speed, strikes out of ten, which pitches she actually throws, and a mechanics and composure rating. The catchers box asks for pop time to second, blocking, receiving, and the question that matters most at young ages: does she want to be back there? Leave both boxes blank for everyone else."
+      },
+      {
+        "h2": "From forms to a roster"
+      },
+      {
+        "p": "Copy each player's eight numbers and her home-to-first time onto the grid on page 2, total them, and sort. Make the easy calls first, the top group and the clear cuts, and write R, B or D in the last column. The bubble is decided by the notes column and the scrimmage, which shows the things stations cannot: what she does after an error, whether she backs up a base nobody told her to. Keep every form. The call to a parent goes better with eight numbers and a sentence in front of you."
+      },
+      {
+        "p": "Once the roster is picked, it needs a home. In My-Team Sports you paste the names in once and the team has its own site: schedule with RSVPs, lineups, a live score parents can follow from work, and season stats that add themselves up."
+      }
+    ],
+    "related": [
+      {
+        "href": "/blog/baseball-tryout-plan-template",
+        "label": "Tryout Plan",
+        "note": "The two-hour schedule these forms fit into"
+      },
+      {
+        "href": "/blog/softball-depth-chart-template",
+        "label": "Softball Depth Chart",
+        "note": "Where everyone plays once the roster is set"
+      },
+      {
+        "href": "/blog/softball-practice-plan-template",
+        "label": "Softball Practice Plan",
+        "note": "A 90-minute practice for week one"
+      },
+      {
+        "href": "/blog/baseball-tryout-evaluation-form",
+        "label": "Baseball Tryout Evaluation Form",
+        "note": "The baseball version"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What should a softball tryout evaluation form include?",
+        "a": "Fielding grounders, fielding fly balls, throwing, hitting, bunting or slapping, speed, game sense and attitude, each on the same 1–5 scale, plus timed runs and a separate section for pitchers and catchers. A total and a roster, bubble or develop call finish the page."
+      },
+      {
+        "q": "How do you evaluate softball pitchers at a tryout?",
+        "a": "Separately from the fielders. Have each pitcher throw about fifteen pitches to a catcher: count strikes out of ten, note the pitches she really commands, and rate whether her motion repeats. Composure after a wild one tells you as much as speed."
+      },
+      {
+        "q": "How many evaluators do you need?",
+        "a": "Two per station if you can manage it, scoring alone and comparing afterwards. One evaluator per station works if the same person scores every player at that station, so the scale stays the same."
+      },
+      {
+        "q": "Should players be numbered at a softball tryout?",
+        "a": "Yes. Give each player a number at check-in and have evaluators write numbers, not names. It keeps last year's reputation and the coach's daughter out of the scoring until the forms are in."
+      }
+    ]
+  },
+  {
+    "slug": "softball-practice-plan-template",
+    "title": "Softball Practice Plan Template (Free Printable PDF)",
+    "description": "Free printable softball practice plan, 2 pages: a filled-in 90-minute practice with warm-up and throwing, defense by position, three hitting stations with bunts and slaps, team defense, baserunning and a competition, plus a blank version.",
+    "excerpt": "Ninety minutes with nobody standing in a line: throwing, defense by position, three hitting stations, team defense, baserunning, and something they compete in. Pitchers and catchers work alongside.",
+    "tag": "Softball",
+    "date": "2026-12-24",
+    "readingTime": "5 min read",
+    "keywords": [
+      "softball practice plan template",
+      "softball practice plan pdf",
+      "youth softball practice plan",
+      "fastpitch practice plan",
+      "90 minute softball practice plan",
+      "softball practice schedule template"
+    ],
+    "body": [
+      {
+        "p": "The slowest thing in youth softball is a line of eleven girls waiting for one ground ball. A practice plan exists to remove that line. This template splits ninety minutes into seven blocks, puts the team in three groups for hitting, and pulls pitchers and catchers out to do their own work while everyone else swings. Page 1 is filled in so you can run it tonight; page 2 is the same frame, blank."
+      },
+      {
+        "download": {
+          "href": "/downloads/softball-practice-plan.pdf",
+          "label": "Softball Practice Plan Template (printable PDF, 2 pages)",
+          "note": "Page 1: a complete 90-minute plan with times, a three-station hitting rotation, a pitchers and catchers box, groups and equipment. Page 2: the blank version with a line for the week's focus. Free, no email required."
+        }
+      },
+      {
+        "h2": "The 90 minutes, block by block"
+      },
+      {
+        "table": {
+          "headers": [
+            "Time",
+            "Block",
+            "What it looks like"
+          ],
+          "rows": [
+            [
+              "0:00",
+              "Warm-up and throwing (10)",
+              "Jog, band work, wrist flicks, one-knee throws, step back every five clean catches"
+            ],
+            [
+              "0:10",
+              "Defense by position (15)",
+              "Infield takes grounders and feeds; outfield works drop steps and crow-hop throws"
+            ],
+            [
+              "0:25",
+              "Hitting stations (30)",
+              "Three groups, ten minutes each: tee and front toss, live or machine, bunts and slaps"
+            ],
+            [
+              "0:55",
+              "Team defense (15)",
+              "Bunt coverage, first-and-third, cutoffs, with live runners"
+            ],
+            [
+              "1:10",
+              "Baserunning (10)",
+              "Leaving on release, reading the ball in the dirt, tag-ups"
+            ],
+            [
+              "1:20",
+              "Compete (8)",
+              "21 outs, a situational scrimmage or a relay, and keep score"
+            ],
+            [
+              "1:28",
+              "Wrap-up (2)",
+              "One thing done well, one to fix, when and where next"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Why bunts and slaps get their own station"
+      },
+      {
+        "p": "The short game wins more youth softball games than the long ball, and it is the first thing dropped when practice runs late. Giving it a station guarantees every player bunts every week. Right-handed hitters work on sacrifice bunts and bunting for a hit; your left-handed and fastest players get slap reps. Ten minutes a week is enough to make it a weapon by midseason."
+      },
+      {
+        "h2": "Pitchers and catchers work alongside"
+      },
+      {
+        "p": "Pull your pitchers and catchers during the hitting block and let them hit last. Write the pitch count on the plan before practice so it is a decision and not an accident, and give each pitcher one thing to work on: location, a change-up, spin. A bullpen with a purpose is twenty minutes; one without is forty and a sore arm."
+      },
+      {
+        "h2": "Write down who struggled"
+      },
+      {
+        "p": "The last section of the sheet is the most useful one: who struggled with what. Three lines after practice, while it is fresh, and next week's plan writes itself. If the same name shows up in the same row three weeks running, that is a conversation, not a drill."
+      },
+      {
+        "p": "If you would rather not start from a blank page each week, the AI assistant coach in My-Team Sports (the Coach add-on) writes a practice plan from your own games, and the plan lives on the team site next to the roster and schedule."
+      }
+    ],
+    "related": [
+      {
+        "href": "/blog/softball-depth-chart-template",
+        "label": "Softball Depth Chart",
+        "note": "Who plays where, two deep"
+      },
+      {
+        "href": "/blog/softball-lineup-card-template",
+        "label": "Softball Lineup Card",
+        "note": "Batting order and positions by inning"
+      },
+      {
+        "href": "/blog/softball-stat-sheet-template",
+        "label": "Softball Stat Sheet",
+        "note": "Track what practice is fixing"
+      },
+      {
+        "href": "/blog/youth-baseball-practice-plan",
+        "label": "Baseball Practice Plan",
+        "note": "The baseball version"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How long should a youth softball practice be?",
+        "a": "Sixty minutes for 8U, seventy-five to ninety for 10U and 12U, and up to two hours for older travel teams. Past ninety minutes with younger players you are supervising, not coaching."
+      },
+      {
+        "q": "How do you keep players from standing around at softball practice?",
+        "a": "Small groups and stations. Three groups of four at three hitting stations gives every player ten minutes of swings with no line. Split infield and outfield for defense, and make any line longer than three players into two lines."
+      },
+      {
+        "q": "What should every softball practice include?",
+        "a": "Throwing, ground balls and fly balls, hitting, the short game, one team-defense situation, baserunning, and something competitive at the end. If time is short, shorten the blocks rather than dropping one."
+      },
+      {
+        "q": "How much should pitchers throw in practice?",
+        "a": "Decide the number before practice and write it on the plan. It depends on age and on how much she pitched that week; the point is that it is planned and counted."
+      }
+    ]
+  },
+  {
+    "slug": "softball-depth-chart-template",
+    "title": "Softball Depth Chart Template (Free Printable PDF)",
+    "description": "Free printable softball depth chart, 2 pages: a field diagram with every position two and three deep, the pitching staff, DP/FLEX, courtesy runners and bench roles, plus a table version with the batting order.",
+    "excerpt": "Every position on the field with room for a second and third option, the circle, the DP and FLEX, and the bench roles nobody writes down. Page 2 is the same chart as a table.",
+    "tag": "Softball",
+    "date": "2026-12-24",
+    "readingTime": "4 min read",
+    "keywords": [
+      "softball depth chart template",
+      "softball depth chart pdf",
+      "printable softball depth chart",
+      "fastpitch depth chart",
+      "softball position chart",
+      "softball roster depth chart"
+    ],
+    "body": [
+      {
+        "p": "A depth chart answers one question before it gets asked in the third inning: if she can't go, who can? In softball the answer has more parts than in most sports, because the lineup has a DP and a FLEX, the pitcher and catcher get courtesy runners, and one player in the circle decides most games. This chart puts all of it on one field diagram."
+      },
+      {
+        "download": {
+          "href": "/downloads/softball-depth-chart.pdf",
+          "label": "Softball Depth Chart Template (printable PDF, 2 pages)",
+          "note": "Page 1: field diagram with a three-line box at all nine positions, pitching staff, DP/FLEX, bench roles, ten-fielder spots for slowpitch, utility players. Page 2: table version with a 12-spot batting order and a pitching staff table. Free, no email required."
+        }
+      },
+      {
+        "h2": "Fill in the circle and the plate first"
+      },
+      {
+        "p": "Pitcher and catcher are the two positions where a backup with no game innings is not really a backup. Write your second pitcher and second catcher in before anything else, and if either line is empty, that is your first job this month: find the innings to develop one. The staff box asks for each pitcher's best pitch and innings so the next start is a decision made with information."
+      },
+      {
+        "h2": "DP and FLEX, in one paragraph"
+      },
+      {
+        "p": "The designated player bats for one defender, the FLEX, who plays the field and is listed tenth. The DP can also play defense, and the FLEX can bat only in the DP's spot. Used well it gets your best bat and your best glove in the same game. The chart has a line for each and one for your next DP option, because the first one will be unavailable on the day you need her. Check your league's version of the rule; it varies."
+      },
+      {
+        "h2": "The bench roles nobody writes down"
+      },
+      {
+        "ul": [
+          "Pinch hitter: who you want up with the tying run on third",
+          "Pinch runner and courtesy runners for the pitcher and catcher",
+          "Your best bunter or slapper off the bench",
+          "For slowpitch and ten-fielder leagues: the rover and fourth outfielder"
+        ]
+      },
+      {
+        "p": "Players handle sitting better when they have a job. Telling a girl she is the first runner off the bench is different from telling her she is not starting."
+      },
+      {
+        "h2": "Keep it honest"
+      },
+      {
+        "p": "Write a second option in pen only after she has played the position in a game. Update the chart after every tournament; one that is a month old is a guess. The section for players who are one good week from moving up is there so the chart shows where the roster is going, not only where it is."
+      },
+      {
+        "p": "In My-Team Sports the roster lives on your team's site with positions on every player card, and lineups for each game sit next to the schedule, so the depth chart stops being a sheet only you have seen."
+      }
+    ],
+    "related": [
+      {
+        "href": "/blog/softball-lineup-card-template",
+        "label": "Softball Lineup Card",
+        "note": "Turn the chart into a batting order"
+      },
+      {
+        "href": "/blog/softball-tryout-evaluation-form",
+        "label": "Softball Tryout Evaluation Form",
+        "note": "Where the first chart comes from"
+      },
+      {
+        "href": "/blog/softball-game-plan-template",
+        "label": "Softball Game Plan",
+        "note": "Pitching plan, signs and subs for one game"
+      },
+      {
+        "href": "/blog/baseball-depth-chart-template",
+        "label": "Baseball Depth Chart",
+        "note": "The baseball version"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How do you make a softball depth chart?",
+        "a": "List all nine positions and write a starter, a second option and a third for each, starting with pitcher and catcher. Add the DP and FLEX, your courtesy runners and bench roles. Only count a player as an option if she has played the position in a game."
+      },
+      {
+        "q": "How many pitchers does a youth softball team need?",
+        "a": "At least two who can throw strikes in a game, and three for tournament weekends. One pitcher carrying a team is the most common way a season ends early."
+      },
+      {
+        "q": "What is the difference between the DP and the FLEX?",
+        "a": "The DP is in the batting order in place of the FLEX. The FLEX plays defense and is listed in the tenth spot. The DP may also play defense, and the FLEX may bat only in the DP's spot in the order. Leagues differ on the details."
+      }
+    ]
+  },
+  {
+    "slug": "baseball-stat-sheet-template",
+    "title": "Baseball Stat Sheet Template (Free Printable PDF)",
+    "description": "Free printable baseball stat sheet, 2 pages: a game sheet with a batting line for 14 hitters, a pitching line, score by inning and errors, plus a season totals page with the formulas for batting average, on-base percentage and ERA.",
+    "excerpt": "One game on page 1, the season on page 2, and the formulas printed on the sheet so the parent keeping stats does not have to look up what counts as an at-bat.",
+    "tag": "Baseball",
+    "date": "2026-12-24",
+    "readingTime": "5 min read",
+    "keywords": [
+      "baseball stat sheet template",
+      "baseball stat sheet pdf",
+      "printable baseball stat sheet",
+      "baseball stats tracker",
+      "youth baseball stat sheet",
+      "how to keep baseball stats"
+    ],
+    "body": [
+      {
+        "p": "A score sheet records what happened on every pitch. A stat sheet is the short version: one line per hitter, one per pitcher, totaled at the end. It is the right tool when you want batting averages and on-base percentages at the end of the season and do not have someone who can keep a full book. This template is a game page and a season page, with the formulas printed where you need them."
+      },
+      {
+        "download": {
+          "href": "/downloads/baseball-stat-sheet.pdf",
+          "label": "Baseball Stat Sheet Template (printable PDF, 2 pages)",
+          "note": "Page 1: batting lines for 14 players (AB, R, H, 2B, 3B, HR, RBI, BB, SO, HBP, SF, SB) with team totals, a pitching table, score by inning with R-H-E. Page 2: season batting and pitching totals with AVG, OBP and ERA columns and the formulas. Free, no email required."
+        }
+      },
+      {
+        "h2": "What each column means"
+      },
+      {
+        "table": {
+          "headers": [
+            "Column",
+            "Counts",
+            "Does not count"
+          ],
+          "rows": [
+            [
+              "AB (at-bats)",
+              "Hits, outs, reaching on an error or fielder's choice",
+              "Walks, hit by pitch, sacrifices"
+            ],
+            [
+              "H (hits)",
+              "Reaching safely on a batted ball",
+              "Errors and fielder's choices"
+            ],
+            [
+              "RBI",
+              "Runs that score because of the batter",
+              "Runs on an error or a double play"
+            ],
+            [
+              "BB / HBP",
+              "Walks and hit-by-pitches, tracked apart",
+              "—"
+            ],
+            [
+              "SB",
+              "A base taken on the pitcher or catcher",
+              "Advancing on a wild pitch or passed ball"
+            ],
+            [
+              "ER (earned runs)",
+              "Runs that score without help from an error",
+              "Runs after an error should have ended the inning"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "The three numbers worth sharing"
+      },
+      {
+        "p": "Batting average is hits divided by at-bats. On-base percentage is hits plus walks plus hit-by-pitches, divided by at-bats plus walks plus hit-by-pitches plus sacrifice flies. For young hitters on-base percentage is the better number: it rewards the player who takes a walk, which is the skill you are trying to teach. For pitchers, strikeouts divided by walks tells you more than ERA, which depends on the defense behind them."
+      },
+      {
+        "h2": "ERA depends on your game length"
+      },
+      {
+        "p": "Earned run average is earned runs times the number of innings in a regulation game, divided by innings pitched. That multiplier is 6 for most Little League divisions, 7 for high school and 9 for the pros. Pick the one that matches your league and use it all season."
+      },
+      {
+        "h2": "Who should keep it"
+      },
+      {
+        "p": "One parent, in the stands, the same one each game if you can. Tally during the game and total afterwards. Under about ten at-bats an average is a rumor, so hold off on posting numbers until a few weeks in, and lead with the ones that reward effort."
+      },
+      {
+        "p": "If adding up fourteen lines every week gets old, the Scorekeeper in My-Team Sports does it for you: score the game on your phone, parents follow it live, and season totals and averages build themselves on your team's site."
+      }
+    ],
+    "related": [
+      {
+        "href": "/blog/baseball-score-sheet-template",
+        "label": "Baseball Score Sheet",
+        "note": "The full scorebook page"
+      },
+      {
+        "href": "/blog/baseball-scorekeeping-app",
+        "label": "Baseball Scorekeeping App",
+        "note": "Score on your phone, stats add themselves"
+      },
+      {
+        "href": "/blog/baseball-pitch-count-tracker-template",
+        "label": "Pitch Count Tracker",
+        "note": "Counts and rest days"
+      },
+      {
+        "href": "/blog/baseball-lineup-card-template",
+        "label": "Baseball Lineup Card",
+        "note": "Batting order and positions"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How do you calculate batting average?",
+        "a": "Hits divided by at-bats. At-bats do not include walks, hit-by-pitches or sacrifices. Eight hits in 25 at-bats is .320."
+      },
+      {
+        "q": "What is the difference between a stat sheet and a score sheet?",
+        "a": "A score sheet records every plate appearance as it happens, play by play. A stat sheet is a summary: one line of totals per player for the game. A score sheet can produce a stat sheet, not the other way round."
+      },
+      {
+        "q": "How do you calculate ERA in youth baseball?",
+        "a": "Earned runs times the innings in a regulation game for your league (6, 7 or 9), divided by innings pitched. Four earned runs over 12 innings in a six-inning league is a 2.00 ERA."
+      },
+      {
+        "q": "What stats matter most for young players?",
+        "a": "On-base percentage for hitters and strikeout-to-walk ratio for pitchers. Both reward the things a young player controls: swinging at strikes and throwing them."
+      }
+    ]
+  },
+  {
+    "slug": "softball-stat-sheet-template",
+    "title": "Softball Stat Sheet Template (Free Printable PDF)",
+    "description": "Free printable softball stat sheet, 2 pages: a game sheet with batting lines for 14 players including sacrifices and stolen bases, a pitching line, score by inning with tiebreaker columns, plus season totals with the formulas.",
+    "excerpt": "A game page and a season page built for softball: a sacrifice column for the short game, tiebreaker innings on the line score, and ERA on a seven-inning game.",
+    "tag": "Softball",
+    "date": "2026-12-24",
+    "readingTime": "5 min read",
+    "keywords": [
+      "softball stat sheet template",
+      "softball stat sheet pdf",
+      "printable softball stat sheet",
+      "softball stats tracker",
+      "fastpitch stat sheet",
+      "how to keep softball stats"
+    ],
+    "body": [
+      {
+        "p": "Most softball stat sheets are baseball sheets with the title changed. The differences are small but they matter when the numbers get added up: sacrifice bunts happen every game and must not count as at-bats, extra innings are often tiebreaker innings, and ERA is figured on seven innings. This sheet has those built in."
+      },
+      {
+        "download": {
+          "href": "/downloads/softball-stat-sheet.pdf",
+          "label": "Softball Stat Sheet Template (printable PDF, 2 pages)",
+          "note": "Page 1: batting lines for 14 players (AB, R, H, 2B, 3B, HR, RBI, BB, SO, HBP, SAC, SB) with team totals, a pitching table, score by inning with two tiebreaker columns. Page 2: season batting and pitching totals with AVG, OBP and ERA columns and the formulas. Free, no email required."
+        }
+      },
+      {
+        "h2": "Scoring the short game"
+      },
+      {
+        "p": "A sacrifice bunt that moves a runner is not an at-bat; mark it in the SAC column. A bunt or slap for a hit is a hit and an at-bat like any other. A slapper who reaches because the third baseman rushed the throw into the dugout reached on an error: an at-bat, no hit. Getting these three right is most of what separates a softball batting average you can trust from one you cannot."
+      },
+      {
+        "h2": "Tiebreaker innings"
+      },
+      {
+        "p": "Many leagues start extra innings with a runner on second base. The line score has two columns marked TB for those innings. That placed runner is not charged to the pitcher as an earned run if she scores, so circle her on the sheet."
+      },
+      {
+        "h2": "The formulas, for softball"
+      },
+      {
+        "ul": [
+          "Batting average = hits ÷ at-bats",
+          "On-base percentage = (hits + walks + hit by pitch) ÷ (at-bats + walks + hit by pitch + sacrifice flies)",
+          "ERA = earned runs × 7 ÷ innings pitched",
+          "WHIP = (walks + hits) ÷ innings pitched",
+          "Strikeouts ÷ walks: the fastest read on a young pitcher"
+        ]
+      },
+      {
+        "h2": "What to do with the numbers"
+      },
+      {
+        "p": "Use them to make decisions, and share the ones that teach. On-base percentage tells you who should hit at the top of the order. Stolen bases and sacrifices tell you who can run your short game. Walks per inning tells you which pitcher needs strikes more than speed. Post team totals freely; be careful with individual averages for the youngest ages, where ten at-bats is a small sample and a public ranking helps nobody."
+      },
+      {
+        "p": "In My-Team Sports the Scorekeeper handles fastpitch and slowpitch: score from the bench on your phone, families watch live, and the season totals and averages add themselves up on your team's site."
+      }
+    ],
+    "related": [
+      {
+        "href": "/blog/softball-score-sheet-template",
+        "label": "Softball Score Sheet",
+        "note": "The full scorebook page"
+      },
+      {
+        "href": "/blog/softball-scorekeeping-app",
+        "label": "Softball Scorekeeping App",
+        "note": "Score on your phone, parents watch live"
+      },
+      {
+        "href": "/blog/softball-lineup-card-template",
+        "label": "Softball Lineup Card",
+        "note": "Batting order with DP/FLEX"
+      },
+      {
+        "href": "/blog/baseball-stat-sheet-template",
+        "label": "Baseball Stat Sheet",
+        "note": "The baseball version"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How do you keep stats for softball?",
+        "a": "One line per batter per game: at-bats, runs, hits, extra-base hits, RBI, walks, strikeouts, hit by pitch, sacrifices and stolen bases. One line per pitcher: innings, hits, runs, earned runs, walks and strikeouts. Add each game's line to the season page."
+      },
+      {
+        "q": "Does a sacrifice bunt count as an at-bat in softball?",
+        "a": "No. A successful sacrifice bunt is recorded as a sacrifice and does not count as an at-bat, so it does not lower the batter's average."
+      },
+      {
+        "q": "How is ERA calculated in softball?",
+        "a": "Earned runs times seven, divided by innings pitched, because a regulation softball game is seven innings. Three earned runs in 14 innings is a 1.50 ERA."
+      },
+      {
+        "q": "Is a slap hit scored differently from a regular hit?",
+        "a": "No. If the batter reaches safely without an error or fielder's choice, it is a hit, however softly it was struck."
+      }
+    ]
+  },
+  {
+    "slug": "baseball-tryout-plan-template",
+    "title": "Baseball Tryout Plan Template (Free Printable PDF)",
+    "description": "Free printable baseball tryout plan, 2 pages: a two-hour schedule with timed runs, infield, outfield and hitting stations, pitchers and catchers, a live scrimmage, a station rotation, an equipment checklist and a numbered sign-in sheet. Works for softball too.",
+    "excerpt": "Two hours, three stations, one scrimmage, and a sign-in sheet that gives every player a number. The plan that makes the evaluation forms mean something.",
+    "tag": "Baseball",
+    "date": "2026-12-24",
+    "readingTime": "5 min read",
+    "keywords": [
+      "baseball tryout plan",
+      "baseball tryout plan template",
+      "how to run a baseball tryout",
+      "youth baseball tryout drills",
+      "baseball tryout schedule",
+      "softball tryout plan"
+    ],
+    "body": [
+      {
+        "p": "An evaluation form only works if every player gets the same chances in the same order. That is what a tryout plan is for. This one runs two hours: check-in and throwing, timed runs, three stations that every group rotates through, a look at pitchers and catchers, and a live scrimmage at the end. It works the same way for softball."
+      },
+      {
+        "download": {
+          "href": "/downloads/baseball-tryout-plan.pdf",
+          "label": "Baseball Tryout Plan Template (printable PDF, 2 pages)",
+          "note": "Page 1: the two-hour schedule with what to watch in each block, a three-group station rotation, an equipment checklist and evaluator assignments. Page 2: a numbered sign-in sheet for 25 players. Free, no email required."
+        }
+      },
+      {
+        "h2": "The two hours"
+      },
+      {
+        "table": {
+          "headers": [
+            "Time",
+            "Block",
+            "What you learn"
+          ],
+          "rows": [
+            [
+              "0:00",
+              "Check-in, numbers on, warm-up and throwing",
+              "Who can play catch. It tells you more than you expect"
+            ],
+            [
+              "0:10",
+              "Timed runs: home to first, home to home",
+              "Speed as a number, two tries each"
+            ],
+            [
+              "0:20",
+              "Infield station",
+              "Feet, hands, the exchange, the throw"
+            ],
+            [
+              "0:40",
+              "Outfield station",
+              "First step, the catch, hitting a cutoff"
+            ],
+            [
+              "0:55",
+              "Hitting station",
+              "Balance and contact on strikes"
+            ],
+            [
+              "1:20",
+              "Pitchers and catchers",
+              "Strikes and composure; pop time"
+            ],
+            [
+              "1:35",
+              "Live scrimmage",
+              "Decisions, effort, what happens after a mistake"
+            ],
+            [
+              "1:55",
+              "Wrap-up",
+              "Tell them when they will hear, then collect every form"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Numbers, not names"
+      },
+      {
+        "p": "Page 2 is the sign-in sheet. Each player gets a number at the table, in the order they arrive, and wears it. Evaluators write numbers only. It is the cheapest way to keep last year's team, older siblings and the coach's own kid out of the scoring until the forms are in."
+      },
+      {
+        "h2": "Three groups, same order"
+      },
+      {
+        "p": "Split the players into three groups and send them through infield, outfield and hitting in a fixed rotation, with the same evaluators staying at each station. An evaluator who sees every player at one station uses one scale; an evaluator who follows a group around uses three. In the hitting station, two rounds of six swings is enough, and the second round is the one to score."
+      },
+      {
+        "h2": "Do not skip the scrimmage"
+      },
+      {
+        "p": "Stations show tools. The scrimmage shows a ballplayer: who backs up a throw, who knows how many outs there are, who is still playing hard after striking out. Three outs or five batters per half inning keeps it moving. If you only have ninety minutes, shorten the stations before you cut the game."
+      },
+      {
+        "p": "When the roster is set, paste it into My-Team Sports once and the team has its own site: schedule with RSVPs, lineups, live scoring parents can follow, and season stats that add themselves up."
+      }
+    ],
+    "related": [
+      {
+        "href": "/blog/baseball-tryout-evaluation-form",
+        "label": "Baseball Tryout Evaluation Form",
+        "note": "The form each evaluator fills in"
+      },
+      {
+        "href": "/blog/softball-tryout-evaluation-form",
+        "label": "Softball Tryout Evaluation Form",
+        "note": "The softball version"
+      },
+      {
+        "href": "/blog/baseball-depth-chart-template",
+        "label": "Baseball Depth Chart",
+        "note": "What comes after the roster"
+      },
+      {
+        "href": "/blog/youth-baseball-practice-plan",
+        "label": "Baseball Practice Plan",
+        "note": "Your first practice, planned"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How do you run a youth baseball tryout?",
+        "a": "Number every player at check-in, warm up and throw, time them running, then rotate three groups through infield, outfield and hitting stations with the same evaluators at each. Look at pitchers and catchers separately, finish with a short live scrimmage, and collect the forms before anyone discusses names."
+      },
+      {
+        "q": "How long should a baseball tryout last?",
+        "a": "Two hours covers 20 to 30 players. Younger age groups can do it in ninety minutes with shorter stations. A second day is worth it only for the players on the bubble."
+      },
+      {
+        "q": "What drills should a baseball tryout include?",
+        "a": "Timed runs, ground balls with a throw to first, fly balls with a throw to a cutoff, live or machine hitting, a short bullpen for pitchers and catchers, and a scrimmage. Keep the drills simple so you are evaluating the player, not whether they understood the drill."
+      },
+      {
+        "q": "How many evaluators do you need for a baseball tryout?",
+        "a": "At least one per station who stays there all day, two if you have them. Evaluators should not be parents of players in that age group."
+      }
+    ]
+  },
+  {
+    "slug": "volleyball-scouting-report-template",
+    "title": "Volleyball Scouting Report Template (Free Printable PDF)",
+    "description": "Free printable volleyball scouting report, 2 pages: key players, their offense and serve receive, their defense and block, a tendencies checklist, three keys to the match, and six court diagrams to chart their rotations.",
+    "excerpt": "One opponent on one page from one match of watching: who they set, who can't pass, where the block is weak, and three keys. Page 2 is six courts, one per rotation.",
+    "tag": "Volleyball",
+    "date": "2026-12-24",
+    "readingTime": "5 min read",
+    "keywords": [
+      "volleyball scouting report template",
+      "volleyball scouting report pdf",
+      "volleyball scouting sheet",
+      "how to scout a volleyball team",
+      "volleyball opponent scouting form",
+      "volleyball rotation scouting chart"
+    ],
+    "body": [
+      {
+        "p": "Volleyball is the easiest team sport to scout from the stands, because every rally starts the same way and the same six players come around again. You do not need video. You need one match, a pen, and a page that asks the questions that turn into serving and blocking decisions. This is that page."
+      },
+      {
+        "download": {
+          "href": "/downloads/volleyball-scouting-report.pdf",
+          "label": "Volleyball Scouting Report Template (printable PDF, 2 pages)",
+          "note": "Page 1: opponent details, key players table, their offense, their defense and serve receive, a tendencies checklist and three keys. Page 2: six courts to chart their rotations, plus lines for where they get stuck and what you do about it. Free, no email required."
+        }
+      },
+      {
+        "h2": "Scout the serve receive first"
+      },
+      {
+        "p": "At the youth and school level most points are won or lost on the first contact, so start there. Count their passers and find the one the others cover for. Write her number down; that is where your serves go. Then find the seam, the gap between two passers who both think the ball is the other's. A team that cannot pass cannot run the offense you were worried about."
+      },
+      {
+        "h2": "Who they set when it matters"
+      },
+      {
+        "table": {
+          "headers": [
+            "Line on the sheet",
+            "What it tells you",
+            "What you do"
+          ],
+          "rows": [
+            [
+              "Go-to hitter",
+              "Where the ball goes at 22–22",
+              "Put your best blocker in front of her"
+            ],
+            [
+              "Set under pressure",
+              "Almost always the outside",
+              "Commit the block early on a bad pass"
+            ],
+            [
+              "Setter dumps",
+              "Whether she attacks on two",
+              "One back-row defender watches her, not the ball"
+            ],
+            [
+              "Out of system",
+              "Free ball, tip or swing",
+              "Know whether to back up or move in"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "The checklist that becomes a plan"
+      },
+      {
+        "p": "Every ticked box is a decision. Weak in one rotation: serve tough and keep them there. Tips a lot: your middle-back defender plays shorter. Folds after errors: no missed serves when they are struggling, make them earn the way out. Misses serves under pressure: call the timeout before their server, not after."
+      },
+      {
+        "h2": "Page 2: six rotations"
+      },
+      {
+        "p": "Six small courts with the net at the top. For each rotation mark where the setter starts, circle the hitter who gets the ball, and put an X on the passer you serve at. You will not complete all six in one match and you do not need to. Get the rotation where they score in bunches and the one where they get stuck, and build your serving plan around those two."
+      },
+      {
+        "p": "The report is for the bench; the rest of the week lives on your team's site. In My-Team Sports the roster, the schedule with RSVPs and a live score parents can follow are all on one page, and the AI assistant coach (the Coach add-on) turns your own results into a practice plan."
+      }
+    ],
+    "related": [
+      {
+        "href": "/blog/volleyball-game-plan-template",
+        "label": "Volleyball Game Plan",
+        "note": "Your own rotation, subs and serving plan"
+      },
+      {
+        "href": "/blog/volleyball-stat-sheet-template",
+        "label": "Volleyball Stat Sheet",
+        "note": "Chart your own team the same way"
+      },
+      {
+        "href": "/blog/volleyball-rotation-explained",
+        "label": "Volleyball Rotation Explained",
+        "note": "The six zones and the overlap rule"
+      },
+      {
+        "href": "/blog/volleyball-lineup-sheet-template",
+        "label": "Volleyball Lineup Sheet",
+        "note": "Your starting six by set"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What should a volleyball scouting report include?",
+        "a": "Their best five or six players with one strength and one weakness each, their system and go-to hitter, how they serve receive and who the weakest passer is, their base defense and block, a short tendencies checklist, and three keys your players can repeat."
+      },
+      {
+        "q": "How do you scout a volleyball team without video?",
+        "a": "Watch one match from high in the stands behind the end line. Spend the first set on numbers and serve receive, the second on who they set and when. Chart only the two rotations that matter: where they score most and where they get stuck."
+      },
+      {
+        "q": "Where should you serve against a team you have scouted?",
+        "a": "At their weakest passer or at the seam between two passers, and short if they struggle moving forward. Keep serving there until they prove they can pass it."
+      },
+      {
+        "q": "How many keys should you give players before a match?",
+        "a": "Three, in plain words: who to serve, who to block, what to do on a free ball. More than that and none of it is remembered at 20–20."
+      }
+    ]
+  },
+  {
+    "slug": "baseball-scouting-report-template",
+    "title": "Baseball Scouting Report Template (Free Printable PDF)",
+    "description": "Free printable baseball scouting report, 2 pages: their hitters and how to pitch them, their pitchers and how to hit them, offense and defense tendencies, three keys to the game, and two field diagrams for a spray chart.",
+    "excerpt": "One opponent on one page from one game in the stands: who hits, who pitches, who runs, where the defense is soft. Page 2 is two fields to chart where they put the ball.",
+    "tag": "Baseball",
+    "date": "2026-12-24",
+    "readingTime": "5 min read",
+    "keywords": [
+      "baseball scouting report template",
+      "baseball scouting report pdf",
+      "baseball scouting sheet",
+      "how to scout a baseball team",
+      "youth baseball scouting report",
+      "baseball spray chart template"
+    ],
+    "body": [
+      {
+        "p": "Scouting a youth baseball team is not about radar guns. It is about a short list of facts that change how you pitch, where you stand and when you run: their lead-off hitter bunts, their catcher cannot throw to second, their number four pulls everything. One game of watching gets you that list if the page asks for it."
+      },
+      {
+        "download": {
+          "href": "/downloads/baseball-scouting-report.pdf",
+          "label": "Baseball Scouting Report Template (printable PDF, 2 pages)",
+          "note": "Page 1: opponent details, a hitters table, a pitchers table, their offense and defense, a tendencies checklist and three keys. Page 2: two field diagrams for a spray chart, plus how you line up, how you pitch them and when you run. Free, no email required."
+        }
+      },
+      {
+        "h2": "Hitters: one line each"
+      },
+      {
+        "p": "Five rows, because youth lineups are carried by four or five bats. For each one write which side he hits from, what he does at the plate in a few words, and a sentence your pitcher and catcher can use: \"first-pitch swinger, start him with a ball away\" or \"takes until he has a strike\". The last column is for speed, because a fast runner at first changes what your infield does on a ground ball."
+      },
+      {
+        "h2": "Pitchers: tempo and control beat velocity"
+      },
+      {
+        "p": "For each pitcher you see, note his arm side, what he throws, whether he works fast or slow, and how often he is in the zone. A pitcher who walks hitters tells your lineup to take until they see a strike. A pitcher who throws strikes with nothing behind them tells them to swing early. That one decision is worth more than any other line on the page."
+      },
+      {
+        "h2": "Find the free bases"
+      },
+      {
+        "ul": [
+          "Catcher's arm: if he cannot throw to second, you run",
+          "The weak arm in the outfield: take the extra base on balls hit to him",
+          "Whether the pitcher holds runners at all",
+          "Who covers on a bunt, and whether anyone covers third"
+        ]
+      },
+      {
+        "h2": "Page 2: the spray chart"
+      },
+      {
+        "p": "Two fields, one for the top of their order and one for the bottom. Draw a line from home plate for every ball in play and mark it L, G or F. Three balls to the same side from the same hitter is a pattern; move a fielder two steps, not ten. Underneath, write how you line up, how you pitch them and when you run, in sentences your players will hear before infield warm-up."
+      },
+      {
+        "p": "The report is for the bench; the rest of the week lives on your team's site. In My-Team Sports the roster, the schedule with RSVPs and a live score parents can follow are all on one page, and the AI assistant coach (the Coach add-on) turns your own results into a practice plan."
+      }
+    ],
+    "related": [
+      {
+        "href": "/blog/baseball-game-plan-template",
+        "label": "Baseball Game Plan",
+        "note": "Your pitching plan, signs and subs"
+      },
+      {
+        "href": "/blog/baseball-stat-sheet-template",
+        "label": "Baseball Stat Sheet",
+        "note": "Keep the same numbers on your own team"
+      },
+      {
+        "href": "/blog/baseball-pitch-count-tracker-template",
+        "label": "Pitch Count Tracker",
+        "note": "Know who you have available"
+      },
+      {
+        "href": "/blog/baseball-depth-chart-template",
+        "label": "Baseball Depth Chart",
+        "note": "Who plays where"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What should a baseball scouting report include?",
+        "a": "Their four or five best hitters and how to pitch each, the pitchers you are likely to face and how to hit them, whether they bunt and steal, the catcher's arm, any soft spot in the defense, and three keys in plain words."
+      },
+      {
+        "q": "How do you scout a youth baseball team?",
+        "a": "Watch one of their games from behind home plate. Chart where each ball is put in play, note who swings early and who takes, time the catcher's throw to second in warm-ups, and watch what they do with a runner on first."
+      },
+      {
+        "q": "What is a spray chart?",
+        "a": "A field diagram with a line drawn for every ball a hitter or a team puts in play. After a game or two it shows where they tend to hit it, which tells you where to position your fielders."
+      },
+      {
+        "q": "Is scouting worth it in youth baseball?",
+        "a": "In proportion, yes. One page from one game takes an hour and changes how you pitch to two hitters and when you run. That is usually a run or two."
+      }
+    ]
+  },
+  {
+    "slug": "softball-scouting-report-template",
+    "title": "Softball Scouting Report Template (Free Printable PDF)",
+    "description": "Free printable softball scouting report, 2 pages: their hitters and slappers, their pitchers and what they throw, short-game and baserunning tendencies, the defense's soft spots, three keys, and two field diagrams for a spray chart.",
+    "excerpt": "Built for fastpitch: who slaps, who bunts, what their pitcher throws when she is ahead, whether the corners play in. One page from one game, with a spray chart on page 2.",
+    "tag": "Softball",
+    "date": "2026-12-24",
+    "readingTime": "5 min read",
+    "keywords": [
+      "softball scouting report template",
+      "softball scouting report pdf",
+      "fastpitch scouting report",
+      "softball scouting sheet",
+      "how to scout a softball team",
+      "softball spray chart template"
+    ],
+    "body": [
+      {
+        "p": "A softball game turns on fewer things than a baseball game: one pitcher throws most of the innings, the bases are close, and the short game is always on. That makes a scouting report worth more, because the same three or four facts come up every inning. This page is built around them."
+      },
+      {
+        "download": {
+          "href": "/downloads/softball-scouting-report.pdf",
+          "label": "Softball Scouting Report Template (printable PDF, 2 pages)",
+          "note": "Page 1: opponent details, a hitters table with a speed and slap column, a pitchers table, their offense and defense, a tendencies checklist and three keys. Page 2: two field diagrams for a spray chart, plus how you line up, how you pitch them and when you run. Free, no email required."
+        }
+      },
+      {
+        "h2": "Start with their pitcher"
+      },
+      {
+        "p": "You will face her for most of the game, so she gets the most attention. Write down what she throws, and more importantly what she throws when she is ahead in the count and when she is behind. A pitcher who goes to the change-up with two strikes can be waited on. One who lives on the rise ball is asking your hitters to lay off anything above the hands. Note her control too: a pitcher who walks two an inning is beaten by patience, not swings."
+      },
+      {
+        "h2": "Slappers, bunters and speed"
+      },
+      {
+        "p": "Mark every slapper and every player who bunts for a hit, with her number. Your corners need to know before she steps in, not after she is standing on first. The speed column matters for the same reason: with a fast runner, a routine grounder to short is a close play, and your infield has to play a step in."
+      },
+      {
+        "h2": "Where their defense gives"
+      },
+      {
+        "table": {
+          "headers": [
+            "What you saw",
+            "What it means for you"
+          ],
+          "rows": [
+            [
+              "Catcher's throw is slow or high",
+              "Run on the first pitch"
+            ],
+            [
+              "Corners stay back",
+              "Bunt until they move in"
+            ],
+            [
+              "Corners crash hard",
+              "Slap or swing away past them"
+            ],
+            [
+              "Nobody covers third on a bunt",
+              "The runner from first keeps going"
+            ],
+            [
+              "An outfielder with a weak arm",
+              "Take the extra base on balls hit to her"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Page 2: where they hit it"
+      },
+      {
+        "p": "Two fields, top of the order and bottom. Draw a line for every ball in play. Slappers will fill the left side; power hitters will show you a pull side within two at-bats. Shade your outfield and say it out loud before the game so nobody is guessing."
+      },
+      {
+        "p": "The report is for the bench; the rest of the week lives on your team's site. In My-Team Sports the roster, the schedule with RSVPs and a live score parents can follow are all on one page, and the AI assistant coach (the Coach add-on) turns your own results into a practice plan."
+      }
+    ],
+    "related": [
+      {
+        "href": "/blog/softball-game-plan-template",
+        "label": "Softball Game Plan",
+        "note": "Your pitching plan, signs and subs"
+      },
+      {
+        "href": "/blog/softball-stat-sheet-template",
+        "label": "Softball Stat Sheet",
+        "note": "The same numbers for your own team"
+      },
+      {
+        "href": "/blog/softball-depth-chart-template",
+        "label": "Softball Depth Chart",
+        "note": "Who plays where, two deep"
+      },
+      {
+        "href": "/blog/baseball-scouting-report-template",
+        "label": "Baseball Scouting Report",
+        "note": "The baseball version"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What should a softball scouting report include?",
+        "a": "What their pitcher throws and when, their best hitters and how to pitch them, who slaps and bunts, how aggressive they are on the bases, the catcher's arm, how the corners play the bunt, and three keys for your team."
+      },
+      {
+        "q": "How do you scout a fastpitch pitcher?",
+        "a": "Watch from behind the plate for two innings. Note her pitches, her speed, and what she throws ahead and behind in the count. Count walks. Then decide one approach for your hitters: patient, or swinging early."
+      },
+      {
+        "q": "How do you defend a team with slappers?",
+        "a": "Know who they are before the at-bat. Bring the corners and the shortstop in a step, shade the outfield toward left, and make the play at first quickly rather than perfectly."
+      },
+      {
+        "q": "How long does it take to scout a softball team?",
+        "a": "One game. Most of the page is filled in by the third inning; the rest of the game confirms it."
+      }
+    ]
+  },
+  {
+    "slug": "soccer-scouting-report-template",
+    "title": "Soccer Scouting Report Template (Free Printable PDF)",
+    "description": "Free printable soccer scouting report, 2 pages: key players, how they attack and defend, set pieces, a tendencies checklist, three keys to the match, and field diagrams for their shape and their corners.",
+    "excerpt": "One opponent on one page from one match on the touchline: their shape, their danger player, where the space is, and three keys. Page 2 is a field to draw them on.",
+    "tag": "Soccer",
+    "date": "2026-12-24",
+    "readingTime": "5 min read",
+    "keywords": [
+      "soccer scouting report template",
+      "soccer scouting report pdf",
+      "soccer opponent scouting form",
+      "how to scout a soccer team",
+      "youth soccer scouting report",
+      "soccer match analysis template"
+    ],
+    "body": [
+      {
+        "p": "Most youth soccer teams do two or three things over and over: play through one player, attack down one side, defend corners the same way every time. A scouting report is the habit of writing those things down so your team hears them at training instead of discovering them in the first half."
+      },
+      {
+        "download": {
+          "href": "/downloads/soccer-scouting-report.pdf",
+          "label": "Soccer Scouting Report Template (printable PDF, 2 pages)",
+          "note": "Page 1: opponent details, key players table, their attack, their defense, a tendencies checklist and three keys. Page 2: a full field for their shape, a half field for corners and free kicks, and lines for where the space is and what you do about it. Free, no email required."
+        }
+      },
+      {
+        "h2": "Watch the team, not the ball"
+      },
+      {
+        "p": "For the first ten minutes write only their formation and the numbers. Then pick out the player everything goes through. There is nearly always one, and the line on the sheet that matters most is who marks her and how. After that, look away from the ball: where do their fullbacks stand when they attack, and how much space is behind them?"
+      },
+      {
+        "h2": "The questions that turn into a plan"
+      },
+      {
+        "table": {
+          "headers": [
+            "Line on the sheet",
+            "If the answer is…",
+            "Then you…"
+          ],
+          "rows": [
+            [
+              "Build-up",
+              "Short from the back",
+              "Press their weaker center back"
+            ],
+            [
+              "Back line",
+              "High",
+              "Play early balls behind for your fastest forward"
+            ],
+            [
+              "Width",
+              "From the fullbacks",
+              "Counter into the space they leave"
+            ],
+            [
+              "Keeper",
+              "Stays on her line",
+              "Cross and through-ball freely"
+            ],
+            [
+              "After losing it",
+              "They drop off",
+              "Take your time building; they will not press"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Set pieces decide close games"
+      },
+      {
+        "p": "Note who takes their corners and where they go: near post, far post or short. Note whether they defend corners by zone or player-to-player, and who they leave up the field. A youth match between even teams is often settled by one corner, and it is the easiest part of the game to prepare for."
+      },
+      {
+        "h2": "Page 2: draw their shape"
+      },
+      {
+        "p": "A full field to write their numbers where they actually stand, which is rarely where the formation says, and a half field for their corner routine. Draw what you saw twice, not what you saw once. Then fill in the two boxes at the bottom: where the space is, and what you do about it."
+      },
+      {
+        "p": "The report is for the bench; the rest of the week lives on your team's site. In My-Team Sports the roster, the schedule with RSVPs and a live score parents can follow are all on one page, and the AI assistant coach (the Coach add-on) turns your own results into a practice plan."
+      }
+    ],
+    "related": [
+      {
+        "href": "/blog/soccer-game-plan-template",
+        "label": "Soccer Game Plan",
+        "note": "Your shape, subs and set pieces for the match"
+      },
+      {
+        "href": "/blog/soccer-formations-by-age",
+        "label": "Youth Soccer Formations by Age",
+        "note": "7v7, 9v9 and 11v11 shapes"
+      },
+      {
+        "href": "/blog/soccer-lineup-formation-sheet",
+        "label": "Lineup & Formation Sheet",
+        "note": "Write your own eleven"
+      },
+      {
+        "href": "/blog/soccer-positions-explained",
+        "label": "Soccer Positions Explained",
+        "note": "With a printable cheat sheet"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What should a soccer scouting report include?",
+        "a": "Their formation, their best players and who marks them, how they build up and where their width comes from, how high they defend and whether they press, their set-piece routines, and three keys your players can repeat."
+      },
+      {
+        "q": "How do you scout a youth soccer team?",
+        "a": "Watch one match from as high and as central as you can. Write the shape and numbers first, find the player they play through, then watch away from the ball for the space they leave. Note every corner and free kick."
+      },
+      {
+        "q": "What do you look for when scouting an opponent?",
+        "a": "Patterns, not moments. The side they attack down, the defender who is slow to turn, what the keeper does on crosses, and what they do in the five seconds after losing the ball."
+      },
+      {
+        "q": "How do you share a scouting report with young players?",
+        "a": "Three sentences at the last training before the match, then walk through one thing on the field. Keep the sheet for the coaches."
+      }
+    ]
+  },
+  {
+    "slug": "volleyball-game-plan-template",
+    "title": "Volleyball Game Plan Template (Free Printable PDF)",
+    "description": "Free printable volleyball game plan, 2 pages: starting rotation for three sets, sub plan, offense and serving plan, defense and blocking assignments, three keys, between-sets notes and timeouts, plus a rotation-by-rotation serve card.",
+    "excerpt": "Starting rotations, subs, who you serve at and who you block, decided before the first whistle. Page 2 is a card with one row for each of your six rotations.",
+    "tag": "Volleyball",
+    "date": "2026-12-24",
+    "readingTime": "5 min read",
+    "keywords": [
+      "volleyball game plan template",
+      "volleyball game plan pdf",
+      "volleyball match plan",
+      "volleyball coaching game plan sheet",
+      "volleyball serving plan",
+      "volleyball rotation card"
+    ],
+    "body": [
+      {
+        "p": "A volleyball timeout is short, and half of it is gone before the players are looking at you. The coaches who use it well are not thinking faster. They decided most of it before the match and are reading it off a page. This is the page."
+      },
+      {
+        "download": {
+          "href": "/downloads/volleyball-game-plan.pdf",
+          "label": "Volleyball Game Plan Template (printable PDF, 2 pages)",
+          "note": "Page 1: starting rotation diagrams for three sets, libero, a sub table, offense and serving lines, defense lines, three keys, a between-sets box and a timeout plan. Page 2: a rotation and serve card, two copies to cut apart. Free, no email required."
+        }
+      },
+      {
+        "h2": "Start with the rotation, not the lineup"
+      },
+      {
+        "p": "Three small courts, one per set. Where you start your setter decides which of your rotations the other team sees most, so start in the one that scores and get through the weak one quickly. If you lost the first set in a particular rotation, the second court is where you fix it by starting one spot earlier or later."
+      },
+      {
+        "h2": "A serving plan in two lines"
+      },
+      {
+        "p": "\"Serve at number 7, zone 5\" and \"short serve when their setter is back row\". That is a serving plan. It only works if every server knows it before she walks back to the line, which is why it is written down. If you have scouted them, copy the target from your scouting report."
+      },
+      {
+        "h2": "Decide the defensive rules once"
+      },
+      {
+        "ul": [
+          "Who blocks their best hitter, and whether you give her line or cross",
+          "Who covers tips, so it is one player's job and not everyone's",
+          "What you do when they go on a run: timeout, sub, or serve-receive change",
+          "When your passing sub comes in"
+        ]
+      },
+      {
+        "h2": "Page 2: the rotation card"
+      },
+      {
+        "p": "Six rows, one for each rotation: who serves, who is front row, who is back row, what you run in serve receive, and what you do if you are stuck there. The last column is the one you will read most. Deciding in advance that rotation four gets a quick set to the middle or a different passing pattern is the difference between giving up two points there and giving up six. There are two copies; cut the bottom one off for your assistant."
+      },
+      {
+        "p": "The plan is for the bench. In My-Team Sports the lineup, the schedule and a live set-by-set score for parents are on your team's own site, and the AI assistant coach (the Coach add-on) turns your match results into a practice plan."
+      }
+    ],
+    "related": [
+      {
+        "href": "/blog/volleyball-scouting-report-template",
+        "label": "Volleyball Scouting Report",
+        "note": "Where the serving targets come from"
+      },
+      {
+        "href": "/blog/volleyball-lineup-sheet-template",
+        "label": "Volleyball Lineup Sheet",
+        "note": "The slip you hand the scorer"
+      },
+      {
+        "href": "/blog/volleyball-rotation-explained",
+        "label": "Volleyball Rotation Explained",
+        "note": "The overlap rule in plain words"
+      },
+      {
+        "href": "/blog/volleyball-score-sheet-template",
+        "label": "Volleyball Score Sheet",
+        "note": "Keep the book"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What goes in a volleyball game plan?",
+        "a": "Your starting rotation for each set, a sub plan, your offensive system and serve-receive pattern, serving targets, blocking and defensive assignments, three keys to win, and when you will use your timeouts."
+      },
+      {
+        "q": "How do you decide your starting rotation?",
+        "a": "Start in the rotation where you score most, and count how many times you will pass through your weakest one. Many coaches start their best server in zone 1 or their setter in the back row so she has three front-row hitters."
+      },
+      {
+        "q": "When should you call a timeout in volleyball?",
+        "a": "After the other team scores three in a row, or before their best server, not after she has run off five. Decide the trigger before the match so it is not an emotional call."
+      },
+      {
+        "q": "What is a serve-receive rotation card?",
+        "a": "A table with one row per rotation showing who is where and what play you run when receiving serve in that rotation. It lets you fix a bad rotation with a planned change rather than a guess."
+      }
+    ]
+  },
+  {
+    "slug": "baseball-game-plan-template",
+    "title": "Baseball Game Plan Template (Free Printable PDF)",
+    "description": "Free printable baseball game plan, 2 pages: batting order and positions, pitching plan with limits, approach at the plate, defensive calls, signs, three keys, and what you do if it goes wrong, plus two dugout cards to cut out.",
+    "excerpt": "Batting order, who pitches how long, your signs and your defensive calls on one page, decided before the first pitch. Page 2 is two dugout cards.",
+    "tag": "Baseball",
+    "date": "2026-12-24",
+    "readingTime": "5 min read",
+    "keywords": [
+      "baseball game plan template",
+      "baseball game plan pdf",
+      "baseball coaching game plan sheet",
+      "baseball dugout card template",
+      "youth baseball game plan",
+      "baseball pitching plan template"
+    ],
+    "body": [
+      {
+        "p": "The hardest decisions in a youth baseball game arrive at the worst moments: your pitcher is at his limit with the bases loaded, a parent is asking when her son gets in, and the other team just bunted for the third time. A game plan is those decisions made at the kitchen table the night before."
+      },
+      {
+        "download": {
+          "href": "/downloads/baseball-game-plan.pdf",
+          "label": "Baseball Game Plan Template (printable PDF, 2 pages)",
+          "note": "Page 1: batting order with positions and planned subs, a pitching plan with limits, catcher innings and base coaches, approach at the plate, defensive calls, signs, three keys and a what-if section. Page 2: two dugout cards with positions by inning, subs, pitchers and signs. Free, no email required."
+        }
+      },
+      {
+        "h2": "The pitching plan comes first"
+      },
+      {
+        "p": "Write who starts, how many innings you expect, his pitch limit, and who is next. Then write the sentence that matters: \"we change pitchers when…\". A number of pitches, a number of walks in an inning, whatever your rule is. A decision made in advance is easier to carry out with a kid looking at you from the mound, and it protects arms, because the plan does not get greedy in the fifth inning."
+      },
+      {
+        "h2": "Subs are part of the plan, not an afterthought"
+      },
+      {
+        "p": "The batting order table has a column for who comes in, in which inning, for whom. Fill it in before the game and every player knows when he is playing. The dugout cards on page 2 take it further: positions for each inning, with an X for the bench. Every player should have an X somewhere and a position somewhere."
+      },
+      {
+        "h2": "What you decide in advance"
+      },
+      {
+        "table": {
+          "headers": [
+            "At the plate and on the bases",
+            "In the field"
+          ],
+          "rows": [
+            [
+              "Approach against their pitcher: patient or early",
+              "Infield depth early and late"
+            ],
+            [
+              "Who has the green light to steal",
+              "Bunt coverage: who fields, who covers"
+            ],
+            [
+              "When you bunt",
+              "First-and-third defense"
+            ],
+            [
+              "What you do with runners on first and third",
+              "Who is the cutoff on throws home"
+            ],
+            [
+              "Two-strike approach",
+              "Which hitter you pitch around"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Signs today"
+      },
+      {
+        "p": "An indicator, then steal, bunt, hit-and-run, take, and a wipe-off. Write them on the plan and on the dugout cards. Change the indicator, not the signs, if you think they have been picked up."
+      },
+      {
+        "p": "The plan is for the dugout. In My-Team Sports the lineup and schedule are on your team's own site, the Scorekeeper lets a parent score the game live for everyone who could not come, and the stats add themselves up afterwards."
+      }
+    ],
+    "related": [
+      {
+        "href": "/blog/baseball-scouting-report-template",
+        "label": "Baseball Scouting Report",
+        "note": "What you know about them"
+      },
+      {
+        "href": "/blog/baseball-lineup-card-template",
+        "label": "Baseball Lineup Card",
+        "note": "The card you hand the umpire"
+      },
+      {
+        "href": "/blog/baseball-pitch-count-tracker-template",
+        "label": "Pitch Count Tracker",
+        "note": "Counts and required rest"
+      },
+      {
+        "href": "/blog/baseball-stat-sheet-template",
+        "label": "Baseball Stat Sheet",
+        "note": "Add up the game afterwards"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What goes in a baseball game plan?",
+        "a": "The batting order and positions, planned substitutions, a pitching plan with limits, your approach at the plate, defensive calls such as bunt coverage and first-and-third, your signs, and three keys to win."
+      },
+      {
+        "q": "How do you plan pitching for a youth baseball game?",
+        "a": "Decide the starter, his expected innings and pitch limit, and who relieves him, then write the rule for making the change. Check your league's pitch-count and rest rules before the game, not during it."
+      },
+      {
+        "q": "How do you make sure every player gets playing time?",
+        "a": "Plan it on paper. Write positions for every inning with an X for the bench, and check that each player has innings in the field and that no one sits twice before everyone has sat once."
+      },
+      {
+        "q": "What signs does a youth baseball team need?",
+        "a": "An indicator plus steal, bunt, take and a wipe-off covers almost every situation. Add hit-and-run when the team is ready for it."
+      }
+    ]
+  },
+  {
+    "slug": "softball-game-plan-template",
+    "title": "Softball Game Plan Template (Free Printable PDF)",
+    "description": "Free printable softball game plan, 2 pages: batting order with DP/FLEX, pitching plan, short-game and baserunning calls, defensive calls, signs, three keys, and a tiebreaker plan, plus two dugout cards to cut out.",
+    "excerpt": "Lineup with the DP and FLEX, who is in the circle and for how long, your short game and your signs. One page, decided before the first pitch, with dugout cards on page 2.",
+    "tag": "Softball",
+    "date": "2026-12-24",
+    "readingTime": "5 min read",
+    "keywords": [
+      "softball game plan template",
+      "softball game plan pdf",
+      "fastpitch game plan",
+      "softball coaching game plan sheet",
+      "softball dugout card template",
+      "softball lineup and pitching plan"
+    ],
+    "body": [
+      {
+        "p": "Softball moves fast: sixty feet between bases, a pitcher about forty feet away, and a short game that can score a run without a ball leaving the infield. There is no time to think it through during the game. This page is where you think it through first."
+      },
+      {
+        "download": {
+          "href": "/downloads/softball-game-plan.pdf",
+          "label": "Softball Game Plan Template (printable PDF, 2 pages)",
+          "note": "Page 1: batting order with DP and FLEX rows and planned subs, a pitching plan, catcher innings and courtesy runners, approach at the plate, defensive calls, signs, three keys and a what-if section with the tiebreaker. Page 2: two seven-inning dugout cards. Free, no email required."
+        }
+      },
+      {
+        "h2": "The lineup, with the DP and FLEX written in"
+      },
+      {
+        "p": "The batting order table has nine spots plus a DP row and a FLEX row, so the tenth player is on the page instead of in your head. Next to each name is a column for planned subs. Courtesy runners for the pitcher and catcher have their own line; decide who they are now, because the umpire will ask you with ten seconds' notice."
+      },
+      {
+        "h2": "The circle"
+      },
+      {
+        "p": "List who starts, how many innings you expect, her best pitch, and who is ready behind her. Softball pitchers can throw more innings than baseball pitchers, which is exactly why the second name matters: tournaments are lost on Sunday afternoon by teams that only developed one arm. Write the rule for making a change before the game."
+      },
+      {
+        "h2": "Your short game, in advance"
+      },
+      {
+        "ul": [
+          "Who has the green light to steal, and on which pitch",
+          "When you bunt, and who your slappers are",
+          "What you do with runners on first and third",
+          "Whether the squeeze is on today, and the sign"
+        ]
+      },
+      {
+        "h2": "Defense against theirs"
+      },
+      {
+        "p": "The field column asks the questions the other team's short game will ask you: how deep the infield plays, who covers on a bunt, how you defend first-and-third, and which hitters the corners move in for. If you have a scouting report on them, the numbers go here."
+      },
+      {
+        "h2": "The tiebreaker"
+      },
+      {
+        "p": "Many leagues start extra innings with a runner on second. Decide now who that runner is and whether you bunt her to third. It is the one inning where a plan is worth a run."
+      },
+      {
+        "p": "The plan is for the dugout. In My-Team Sports the lineup and schedule are on your team's own site, a parent can score the game live from the bench for everyone who could not come, and the season stats add themselves up."
+      }
+    ],
+    "related": [
+      {
+        "href": "/blog/softball-scouting-report-template",
+        "label": "Softball Scouting Report",
+        "note": "What you know about them"
+      },
+      {
+        "href": "/blog/softball-lineup-card-template",
+        "label": "Softball Lineup Card",
+        "note": "The card for the umpire"
+      },
+      {
+        "href": "/blog/softball-depth-chart-template",
+        "label": "Softball Depth Chart",
+        "note": "Who backs up whom"
+      },
+      {
+        "href": "/blog/softball-stat-sheet-template",
+        "label": "Softball Stat Sheet",
+        "note": "Add up the game afterwards"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What goes in a softball game plan?",
+        "a": "The batting order including DP and FLEX, planned subs and courtesy runners, a pitching plan, your short-game and stealing calls, defensive calls for bunts and first-and-third, your signs, three keys, and a plan for a tiebreaker inning."
+      },
+      {
+        "q": "How do you use the DP and FLEX in a lineup?",
+        "a": "The DP bats in the order in place of the FLEX, who plays defense and is listed tenth. It lets a strong hitter bat for a strong defender. Rules on re-entry and on the DP playing defense vary, so check your league's."
+      },
+      {
+        "q": "What do you do in a softball tiebreaker inning?",
+        "a": "With a runner starting on second and no outs, most teams bunt her to third and try to score her with a ground ball or fly ball. On defense, decide whether you play the infield in."
+      },
+      {
+        "q": "How many pitchers should you plan to use?",
+        "a": "Plan for two in every game even if you hope to use one. Write down who the second one is and when she starts warming up."
+      }
+    ]
+  },
+  {
+    "slug": "soccer-game-plan-template",
+    "title": "Soccer Game Plan Template (Free Printable PDF)",
+    "description": "Free printable soccer game plan, 2 pages: a field to write your starting shape, a sub plan, what you do with and without the ball, set pieces, three keys and a halftime box, plus set-piece cards for corners, free kicks and penalties.",
+    "excerpt": "Your shape, your subs, how you press and what you do on corners, decided before kickoff so halftime is for adjusting. Page 2 is set-piece cards.",
+    "tag": "Soccer",
+    "date": "2026-12-24",
+    "readingTime": "5 min read",
+    "keywords": [
+      "soccer game plan template",
+      "soccer game plan pdf",
+      "soccer match plan template",
+      "soccer coaching game plan sheet",
+      "soccer set piece template",
+      "youth soccer game plan"
+    ],
+    "body": [
+      {
+        "p": "Soccer gives a coach less control during play than almost any sport. There are no timeouts, and whatever you shout from the touchline reaches the two players nearest you. So the plan has to be in the players before kickoff, which means it has to be in the coach first. One page is enough."
+      },
+      {
+        "download": {
+          "href": "/downloads/soccer-game-plan.pdf",
+          "label": "Soccer Game Plan Template (printable PDF, 2 pages)",
+          "note": "Page 1: a field for your starting shape, a sub table, formation, captain and keeper, what you do with and without the ball, three keys, a halftime box and a playing-time section. Page 2: set-piece cards for your corner, their corner, free kicks, throw-ins, goal kicks and penalties. Free, no email required."
+        }
+      },
+      {
+        "h2": "Write the names on the field"
+      },
+      {
+        "p": "Draw the shape with names, not positions. It is the fastest way to see a problem before the match: two left-footers on the right, your only fast defender on the bench. The sub table next to it has the minute or quarter, who comes on, who comes off and where. Fill it in beforehand and playing time stops being a negotiation."
+      },
+      {
+        "h2": "With the ball, without the ball"
+      },
+      {
+        "table": {
+          "headers": [
+            "With the ball",
+            "Without the ball"
+          ],
+          "rows": [
+            [
+              "Play out from the back, or go long",
+              "Press high, hold the middle, or drop off"
+            ],
+            [
+              "Who we play through",
+              "The trigger for pressing"
+            ],
+            [
+              "Where our width comes from",
+              "Who marks their best player"
+            ],
+            [
+              "What we do in the first five minutes",
+              "Whether the back line steps up or drops"
+            ],
+            [
+              "What we do when we win it back",
+              "What we do when we lose it"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "Each line is one sentence. If you cannot write it in a sentence, the players will not be able to do it."
+      },
+      {
+        "h2": "Three keys and a halftime box"
+      },
+      {
+        "p": "Three keys in the players' words, said before kickoff and again at the break. The halftime box is for the two things that changed: what they are doing that you did not expect, and what you will do about it. You have a few minutes; a box that size is the right amount to say."
+      },
+      {
+        "h2": "Page 2: set pieces"
+      },
+      {
+        "p": "Two half fields, one for your corner and one for defending theirs, with a line for each job: taker, near post, far post, edge of the box, who stays back, who is on the posts. Below that, free kicks, throw-ins, goal kicks, and your five penalty takers in order. One routine each, practiced until it is boring."
+      },
+      {
+        "p": "The plan is for match day. In My-Team Sports the lineup, the schedule with RSVPs and a live score for parents are on your team's own site, and the AI assistant coach (the Coach add-on) turns your results into a themed practice."
+      }
+    ],
+    "related": [
+      {
+        "href": "/blog/soccer-scouting-report-template",
+        "label": "Soccer Scouting Report",
+        "note": "What you know about them"
+      },
+      {
+        "href": "/blog/soccer-lineup-formation-sheet",
+        "label": "Lineup & Formation Sheet",
+        "note": "Your shape on its own page"
+      },
+      {
+        "href": "/blog/soccer-substitution-rotation-planner",
+        "label": "Substitution Rotation Planner",
+        "note": "Equal playing time, planned"
+      },
+      {
+        "href": "/blog/soccer-formations-by-age",
+        "label": "Youth Soccer Formations by Age",
+        "note": "7v7, 9v9 and 11v11"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What goes in a soccer game plan?",
+        "a": "Your formation with names, a substitution plan, how you build up and where your width comes from, how and when you press, who marks their best player, your set-piece routines, and three keys to win."
+      },
+      {
+        "q": "How do you plan substitutions in youth soccer?",
+        "a": "On paper before the match: the minute or quarter, who comes on, who comes off, and the position. It keeps playing time fair and stops you forgetting a player on the bench."
+      },
+      {
+        "q": "What should you say at halftime?",
+        "a": "Two things at most: what the other team is doing that needs an answer, and the one change you are making. Then repeat your three keys."
+      },
+      {
+        "q": "How many set-piece routines does a youth team need?",
+        "a": "One attacking corner, one way of defending corners, and a rule for free kicks near the box. A single routine everyone knows beats three that half the team remembers."
+      }
+    ]
+  },
+  {
+    "slug": "hockey-stat-sheet-template",
+    "title": "Hockey Stat Sheet Template (Free Printable PDF)",
+    "description": "Free printable hockey stat sheet, 2 pages: a game sheet with goals, assists, points, plus/minus, shots, penalty minutes and face-offs for every skater, goalie lines and shots by period, plus season totals and a rink shot chart.",
+    "excerpt": "One game on page 1 for every skater and both goalies. Page 2 is the season, with a rink to chart where shots come from and the formulas for save percentage and goals-against average.",
+    "tag": "Hockey",
+    "date": "2026-12-24",
+    "readingTime": "5 min read",
+    "keywords": [
+      "hockey stat sheet template",
+      "hockey stat sheet pdf",
+      "printable hockey stat sheet",
+      "hockey stats tracker",
+      "youth hockey stat sheet",
+      "hockey shot chart template"
+    ],
+    "body": [
+      {
+        "p": "The official score sheet records goals and penalties. It will not tell you who was on the ice for the goals against, who is winning face-offs, or where your shots are coming from. A stat sheet does, and one parent in the stands can keep it."
+      },
+      {
+        "download": {
+          "href": "/downloads/hockey-stat-sheet.pdf",
+          "label": "Hockey Stat Sheet Template (printable PDF, 2 pages)",
+          "note": "Page 1: lines for 15 skaters (G, A, PTS, +/–, SOG, PIM, face-offs won and lost) with team totals, two goalie lines, shots and goals by period, special teams. Page 2: season totals, a rink shot chart, goalie season lines and the formulas. Free, no email required."
+        }
+      },
+      {
+        "h2": "What each column means"
+      },
+      {
+        "table": {
+          "headers": [
+            "Column",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "G / A / PTS",
+              "Goals, assists, and points (goals plus assists)"
+            ],
+            [
+              "+ / –",
+              "On the ice for an even-strength goal for (+1) or against (–1)"
+            ],
+            [
+              "SOG",
+              "Shots on goal: shots that score or are saved, not misses or blocks"
+            ],
+            [
+              "PIM",
+              "Penalty minutes"
+            ],
+            [
+              "FO won / lost",
+              "Face-offs taken and won"
+            ],
+            [
+              "Save %",
+              "Saves divided by shots against"
+            ]
+          ]
+        }
+      },
+      {
+        "h2": "Plus/minus needs a second pair of eyes"
+      },
+      {
+        "p": "It is the hardest column to keep and the most useful at the youth level, because it shows which lines keep the puck at the right end. The stat-keeper needs to know who is on the ice when a goal goes in, so have her note the line or the numbers as each shift starts. A power-play goal does not count either way: no plus for the team that scored it, no minus for the penalty killers."
+      },
+      {
+        "h2": "The shot chart"
+      },
+      {
+        "p": "Page 2 has a rink. Mark an X where each of your shots comes from and circle the goals. After a handful of games the picture is plain: a team that shoots from the boards and the blue line scores less than one that gets to the slot, whatever the shot total says. It is the best single piece of evidence you can show a team about where goals come from."
+      },
+      {
+        "h2": "Goalies: two numbers"
+      },
+      {
+        "p": "Save percentage is saves divided by shots against. Goals-against average is goals against times the length of your game in minutes, divided by minutes played. For young goalies, save percentage is the fairer number, because it does not punish a goalie for playing behind a team that gives up forty shots."
+      },
+      {
+        "p": "In My-Team Sports the roster, schedule and a live score for parents are on your team's own site, and stat categories adapt to hockey, so season totals do not have to be added up by hand."
+      }
+    ],
+    "related": [
+      {
+        "href": "/blog/hockey-score-sheet-template",
+        "label": "Hockey Score Sheet",
+        "note": "The scorekeeper's page"
+      },
+      {
+        "href": "/blog/hockey-line-chart-template",
+        "label": "Hockey Line Chart",
+        "note": "Lines and pairings on one sheet"
+      },
+      {
+        "href": "/blog/hockey-shift-chart-template",
+        "label": "Hockey Shift Chart",
+        "note": "Track ice time"
+      },
+      {
+        "href": "/blog/hockey-practice-plan-template",
+        "label": "Hockey Practice Plan",
+        "note": "Sixty minutes of ice, planned"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What stats should you track in youth hockey?",
+        "a": "Goals, assists, shots on goal, plus/minus and penalty minutes for skaters; shots against, goals against and save percentage for goalies; and shots by period for the team. Add face-offs if you have a second person."
+      },
+      {
+        "q": "How is plus/minus calculated in hockey?",
+        "a": "A player gets +1 for being on the ice when their team scores at even strength or shorthanded, and –1 for being on the ice when the other team scores at even strength or shorthanded. Power-play goals do not count."
+      },
+      {
+        "q": "How do you calculate save percentage?",
+        "a": "Saves divided by shots on goal against. Twenty-seven saves on 30 shots is .900."
+      },
+      {
+        "q": "What counts as a shot on goal?",
+        "a": "A shot that goes in or would have gone in if the goalie had not stopped it. Shots that miss the net, hit the post or are blocked by a skater are not shots on goal."
+      }
+    ]
+  },
+  {
+    "slug": "hockey-score-sheet-template",
+    "title": "Hockey Score Sheet Template (Free Printable PDF)",
+    "description": "Free printable hockey score sheet, 2 pages: score and shots by period, a scoring table with goal, assists, time and type, a penalty table with infraction and times, plus rosters for both teams, goalie lines and officials.",
+    "excerpt": "The scorekeeper's page: every goal with its assists and time, every penalty with when it starts and ends. Page 2 has both rosters and the goalie lines.",
+    "tag": "Hockey",
+    "date": "2026-12-24",
+    "readingTime": "5 min read",
+    "keywords": [
+      "hockey score sheet template",
+      "hockey score sheet pdf",
+      "printable hockey score sheet",
+      "hockey game sheet",
+      "hockey scoresheet template",
+      "how to fill out a hockey score sheet"
+    ],
+    "body": [
+      {
+        "p": "Sooner or later every hockey parent gets handed the score sheet. It looks worse than it is: a hockey game sheet records four things — who is playing, who scored, who was penalized, and the shots. This template lays those out in the order you will need them, with the abbreviations printed at the bottom."
+      },
+      {
+        "download": {
+          "href": "/downloads/hockey-score-sheet.pdf",
+          "label": "Hockey Score Sheet Template (printable PDF, 2 pages)",
+          "note": "Page 1: game details, score by period, shots by period, a scoring table (11 goals) with period, time, team, scorer, two assists and type, and a penalty table (9 rows) with infraction, minutes and times. Page 2: 20-player rosters for both teams, goalie lines, coach initials and officials. Free, no email required."
+        }
+      },
+      {
+        "h2": "Before the puck drops"
+      },
+      {
+        "p": "Fill in page 2 first: both rosters with numbers, captain marked C and alternates A, and anyone not dressed crossed out. Ask each coach to check and initial their roster. It takes a minute and settles most arguments about who scored before they start."
+      },
+      {
+        "h2": "Recording a goal"
+      },
+      {
+        "table": {
+          "headers": [
+            "Column",
+            "What to write"
+          ],
+          "rows": [
+            [
+              "Per",
+              "1, 2, 3 or OT"
+            ],
+            [
+              "Time",
+              "The time on the clock when the goal was scored"
+            ],
+            [
+              "Goal #",
+              "The scorer's number, as the referee reports it"
+            ],
+            [
+              "Assist #",
+              "Up to two; the last two players on the scoring team to touch the puck"
+            ],
+            [
+              "Type",
+              "EV even strength, PP power play, SH shorthanded, EN empty net"
+            ]
+          ]
+        }
+      },
+      {
+        "p": "Wait for the referee to come to the box and tell you the numbers. Do not write what you think you saw; the referee's report is the record."
+      },
+      {
+        "h2": "Recording a penalty"
+      },
+      {
+        "p": "Write the period, the team, the player's number, the infraction as the referee calls it, and the minutes. Then three times: when the penalty was called, when it starts and when it ends. Usually a penalty starts when it is called; it starts later only when the team already has two players in the box. A minor penalty ends early if the other team scores on the power play; cross out the end time and write the time of the goal."
+      },
+      {
+        "h2": "Shots"
+      },
+      {
+        "p": "Keep a tally of shots on goal for each team by period in the box at the top. A shot counts if it goes in or the goalie has to stop it. At the end of the game the goalie lines on page 2 are filled in from these: shots against, minus goals, is saves."
+      },
+      {
+        "p": "In My-Team Sports the roster and schedule are on your team's own site, and a parent can post the score live so everyone who could not get to the rink can follow along."
+      }
+    ],
+    "related": [
+      {
+        "href": "/blog/hockey-stat-sheet-template",
+        "label": "Hockey Stat Sheet",
+        "note": "Plus/minus, shots and a shot chart"
+      },
+      {
+        "href": "/blog/hockey-line-chart-template",
+        "label": "Hockey Line Chart",
+        "note": "Lines and pairings"
+      },
+      {
+        "href": "/blog/hockey-shift-chart-template",
+        "label": "Hockey Shift Chart",
+        "note": "Who is on the ice"
+      },
+      {
+        "href": "/blog/live-scorekeeping-every-sport",
+        "label": "Live Scorekeeping",
+        "note": "Post the score for parents in real time"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How do you fill out a hockey score sheet?",
+        "a": "Before the game, write both rosters with numbers. During the game, record each goal with the period, clock time, scorer and assists as the referee reports them, and each penalty with the player, infraction, minutes and times. Keep a running tally of shots on goal by period."
+      },
+      {
+        "q": "What do EV, PP, SH and EN mean on a hockey score sheet?",
+        "a": "Even strength, power play, shorthanded and empty net. They describe the situation when the goal was scored."
+      },
+      {
+        "q": "How many assists can be given on a goal?",
+        "a": "Up to two: the last two players on the scoring team to touch the puck before the scorer, as long as the other team did not gain control in between."
+      },
+      {
+        "q": "When does a penalty end early?",
+        "a": "A minor penalty ends when the team on the power play scores. Major penalties and misconducts are served in full."
+      }
+    ]
+  },
+  {
     "slug": "baseball-score-sheet-template",
     "title": "Baseball Score Sheet Template (Free Printable PDF)",
     "description": "Free printable baseball score sheet, 2 pages: a real scorebook page with 12 batters, 7 innings, diamonds, box score and pitching line, plus a simple one-team sheet with the position numbers and symbols a first-time scorer needs.",
@@ -145,6 +2095,11 @@ export const posts = [
       }
     ],
     "related": [
+      {
+        "href": "/blog/baseball-stat-sheet-template",
+        "label": "Baseball Stat Sheet",
+        "note": "Season totals and the formulas"
+      },
       {
         "href": "/blog/baseball-pitch-count-tracker-template",
         "label": "Pitch Count Tracker",
@@ -317,6 +2272,11 @@ export const posts = [
       }
     ],
     "related": [
+      {
+        "href": "/blog/softball-stat-sheet-template",
+        "label": "Softball Stat Sheet",
+        "note": "Season totals and the formulas"
+      },
       {
         "href": "/blog/softball-lineup-card-template",
         "label": "Softball Lineup Card",
@@ -929,6 +2889,11 @@ export const posts = [
       }
     ],
     "related": [
+      {
+        "href": "/blog/baseball-tryout-plan-template",
+        "label": "Baseball Tryout Plan",
+        "note": "The two-hour schedule to run it"
+      },
       {
         "href": "/blog/youth-baseball-practice-plan",
         "label": "Baseball Practice Plan",
@@ -2113,6 +4078,11 @@ export const posts = [
     ],
     "related": [
       {
+        "href": "/blog/baseball-scouting-report-template",
+        "label": "Baseball Scouting Report",
+        "note": "Hitters, pitchers and a spray chart"
+      },
+      {
         "href": "/blog/baseball-lineup-card-template",
         "label": "Baseball Lineup Card Template",
         "note": "Today's nine, batting order and positions"
@@ -2309,6 +4279,11 @@ export const posts = [
     ],
     "related": [
       {
+        "href": "/blog/volleyball-game-plan-template",
+        "label": "Volleyball Game Plan",
+        "note": "Rotation, subs and serving plan"
+      },
+      {
         "href": "/blog/volleyball-rotation-explained",
         "label": "Volleyball Rotation Explained",
         "note": "The overlap rules, minus the headache"
@@ -2424,6 +4399,11 @@ export const posts = [
       }
     ],
     "related": [
+      {
+        "href": "/blog/volleyball-scouting-report-template",
+        "label": "Volleyball Scouting Report",
+        "note": "Chart the other team"
+      },
       {
         "href": "/blog/volleyball-lineup-sheet-template",
         "label": "Volleyball Lineup Sheet",
@@ -2793,6 +4773,7 @@ export const posts = [
       { p: "Paper is right for the bench boards, but it cannot tell the parent who could not get to the rink what the score is. If you run your team on My-Team Sports, your roster, schedule with rink addresses and RSVPs, and the live score by period all live on one page your whole team shares with a single link — and you can draw and print your breakouts and faceoff plays from the Coach's Playbook. Print this chart as the bench copy." },
     ],
     related: [
+      { href: "/blog/hockey-stat-sheet-template", label: "Hockey Stat Sheet", note: "Points, plus/minus and a shot chart" },
       { href: "/blog/hockey-shift-chart-template", label: "Hockey Shift Chart Template", note: "Track ice time period by period" },
       { href: "/blog/hockey-practice-plan-template", label: "60-Minute Hockey Practice Plan", note: "Station-based, free printable" },
       { href: "/sports/hockey-team-website", label: "Hockey Team Website", note: "Roster, live scores, and stats in one link" },
@@ -2830,6 +4811,7 @@ export const posts = [
       { p: "The chart lives on the bench, but the season lives somewhere else. If you run your team on My-Team Sports, the roster, the schedule with rink addresses and RSVPs, the live score by period, and your season stats all sit on one page that parents open with a link and a passcode — no app, no account, and no charge to them ever. Print this sheet for the bench and let the site handle everything after the handshake line." },
     ],
     related: [
+      { href: "/blog/hockey-score-sheet-template", label: "Hockey Score Sheet", note: "Goals, assists and penalties" },
       { href: "/blog/hockey-line-chart-template", label: "Hockey Line Chart Template", note: "Four lines, three D pairs, one page" },
       { href: "/blog/hockey-practice-plan-template", label: "60-Minute Hockey Practice Plan", note: "Station-based, free printable" },
       { href: "/blog/basketball-rotation-chart", label: "Basketball Rotation Chart", note: "The same equal-minutes idea, on a court" },
@@ -2904,6 +4886,7 @@ export const posts = [
       { p: "Paper is perfect for the dugout fence, but it can't tell you whether Saturday's lineup keeps everyone inside your league's playing-time rules. If you run your team on My-Team Sports, you can build the lineup online, keep score play by play from your phone, and let the AI lineup advisor suggest a batting order and defensive rotation from your roster — then print this card as the dugout copy." },
     ],
     related: [
+      { href: "/blog/baseball-game-plan-template", label: "Baseball Game Plan", note: "Pitching plan, signs and subs" },
       { href: "/blog/baseball-score-sheet-template", label: "Baseball Score Sheet", note: "Scorebook page plus a simple sheet" },
       { href: "/blog/youth-baseball-practice-plan", label: "90-Minute Baseball Practice Plan", note: "Free reusable template" },
       { href: "/blog/baseball-scorekeeping-app", label: "Baseball Scorekeeping App", note: "Play-by-play scoring from your phone" },
@@ -2974,6 +4957,7 @@ export const posts = [
       { p: "The paper card runs the dugout; the season runs better online. With My-Team Sports you can build the lineup from your roster, score the game play by play from your phone, and let the AI lineup advisor suggest a batting order and rotation — then print this card as the copy that lives on the fence." },
     ],
     related: [
+      { href: "/blog/softball-depth-chart-template", label: "Softball Depth Chart", note: "Every position two deep" },
       { href: "/blog/baseball-lineup-card-template", label: "Baseball Lineup Card Template", note: "The baseball version of this card" },
       { href: "/blog/softball-scorekeeping-app", label: "Softball Scorekeeping App", note: "Play-by-play scoring from your phone" },
       { href: "/blog/live-scorekeeping-every-sport", label: "Live Scorekeeping", note: "Every sport, one scoreboard" },
@@ -3185,6 +5169,11 @@ export const posts = [
       }
     ],
     "related": [
+      {
+        "href": "/blog/soccer-scouting-report-template",
+        "label": "Soccer Scouting Report",
+        "note": "Chart the other team"
+      },
       {
         "href": "/blog/soccer-lineup-formation-sheet",
         "label": "Soccer Lineup & Formation Sheet",
@@ -3780,6 +5769,7 @@ export const posts = [
       { p: "The substitutes section includes space for a sub plan — who comes on, for whom, and when. Deciding it before kickoff is how every kid gets fair minutes without you doing math mid-match. If you run your team on My-Team Sports, the Coach's Playbook also draws formations digitally on a proper pitch, and players can study them from the team site during the week." },
     ],
     related: [
+      { href: "/blog/soccer-game-plan-template", label: "Soccer Game Plan", note: "Shape, subs and set pieces" },
       { href: "/blog/soccer-practice-plan-template", label: "Soccer Practice Plan", note: "Free 75-minute template" },
       { href: "/blog/soccer-positions-explained", label: "Soccer Positions Explained", note: "A parent-friendly guide" },
       { href: "/blog/how-to-coach-youth-soccer", label: "How to Coach Youth Soccer", note: "A first-timer's guide" },
@@ -3835,18 +5825,19 @@ export const posts = [
   },
   {
     slug: "soccer-positions-explained",
-    title: "Soccer Positions Explained (A Parent-Friendly Guide)",
+    title: "Soccer Positions Explained (Free Printable Cheat Sheet)",
     description:
-      "Every soccer position explained in plain language — goalkeeper, defenders, midfielders, and forwards — plus youth coaching tips on where to play each kid.",
+      "Every soccer position explained in plain language — goalkeeper, defenders, midfielders, and forwards — with a free printable cheat sheet showing all eleven positions, their numbers, and the 7v7 and 9v9 versions.",
     excerpt:
       "What a fullback actually does, why the striker keeps standing up front, and where your kid fits — soccer's positions in plain English.",
     tag: "Soccer",
     date: "2026-07-10",
-    updated: "2026-07-10",
+    updated: "2026-12-24",
     readingTime: "5 min read",
-    keywords: ["soccer positions explained", "youth soccer positions", "soccer positions for beginners", "what does a midfielder do"],
+    keywords: ["soccer positions cheat sheet", "soccer positions printable", "soccer position numbers", "soccer positions explained", "youth soccer positions", "soccer positions for beginners", "what does a midfielder do"],
     body: [
       { p: "Watching your first youth soccer game, the positions can look like organized chaos — and sometimes it is just chaos. Here is what each position actually does, in plain language, plus a coach's guide to which kids tend to thrive where." },
+      { download: {"href":"/downloads/soccer-positions-cheat-sheet.pdf","label":"Soccer Positions Cheat Sheet (printable PDF, 2 pages)","note":"Page 1: an 11v11 field with every position and its traditional number, a one-line job for each, and a box for a new player to write their own. Page 2: 7v7 and 9v9 positions for younger teams. Free, no email required."} },
       { h2: "Goalkeeper" },
       { p: "The only player who can use hands, and only inside the penalty area. Beyond shot-stopping, keepers organize the defense — they see the whole field and should be loud about it. Brave, focused kids do well here; at youth level, rotate the job so no one is 'stuck in goal' every week." },
       { h2: "Defenders" },
@@ -3855,6 +5846,9 @@ export const posts = [
       { p: "The engine room. Central midfielders connect defense and attack, touching the ball more than anyone — put your fittest, most involved players here. Wide midfielders or wingers hug the touchline, take on defenders, and deliver crosses. If a kid never stops running and always wants the ball, they are a midfielder." },
       { h2: "Forwards" },
       { p: "Strikers finish attacks: they hunt rebounds, run behind the defense, and shoot without hesitation. It is a role of confidence more than size — the kid who celebrates every goal like a World Cup final belongs up front. Modern forwards also start the defense, pressuring defenders the moment the ball is lost." },
+      { h2: "The numbers, and why coaches use them" },
+      { p: "Coaches often name a role by its traditional number rather than its position: the 6 is the holding midfielder, the 10 is the playmaker, the 9 is the striker. They are not shirt numbers. The cheat sheet shows all eleven on a field so a new player or parent can follow the conversation." },
+      { table: {"headers":["No.","Position","The job in one line"],"rows":[["1","Goalkeeper","Stops shots, starts attacks, talks the most"],["2 / 3","Right and left back","Defend the wide areas and join the attack"],["4 / 5","Center backs","Win the ball in front of goal; one goes, one covers"],["6","Defensive midfielder","Screens the back line and plays the simple pass"],["8","Center midfielder","Box to box: helps defend, arrives to shoot"],["10","Attacking midfielder","Finds space and makes the last pass"],["7 / 11","Right and left wing","Take on the fullback, cross or cut inside"],["9","Striker","Scores, holds the ball up, presses first"]]} },
       { h2: "Where should your kid play?" },
       { p: "Wherever they will touch the ball a lot — which for young players usually means midfield. Position labels matter far less than development: rotate kids through several spots each season, keep goalkeeping duty shared at young ages, and let enthusiasm, not size, guide the assignment. The tall eight-year-old center back may be a winger by twelve." },
     ],
@@ -3864,6 +5858,7 @@ export const posts = [
       { href: "/blog/soccer-drills-for-beginners", label: "Soccer Drills for Beginners", note: "Fun drills that teach" },
     ],
     faqs: [
+      { q: "What do the numbers 6, 8 and 10 mean in soccer?", a: "They are traditional names for midfield roles. The 6 is the defensive midfielder who protects the back line, the 8 is the box-to-box central midfielder, and the 10 is the attacking midfielder who creates chances. They describe the job, not the number on the shirt." },
       { q: "What position should a beginner play in soccer?", a: "Midfield or fullback — spots with lots of touches and forgiving mistakes. Avoid making a nervous beginner the permanent goalkeeper or lone striker; both roles concentrate pressure." },
       { q: "What is the difference between a fullback and a center back?", a: "Center backs defend the middle in front of the goal; fullbacks defend the wide areas and often push forward to support attacks. Center backs need strength and calm, fullbacks need engines." },
       { q: "Why do youth teams rotate the goalkeeper?", a: "At young ages, keeping one kid in goal stunts their field development and can make goalkeeping feel like a punishment. Rotating spreads the experience and often reveals a kid who genuinely loves it." },

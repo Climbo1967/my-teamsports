@@ -70,10 +70,10 @@ export const SPORTS = [
     related: [
       { slug: "baseball-lineup-card-template", title: "Baseball Lineup Card Template (Free Printable PDF)" },
       { slug: "baseball-score-sheet-template", title: "Baseball Score Sheet Template (Free Printable PDF)" },
+      { slug: "baseball-stat-sheet-template", title: "Baseball Stat Sheet Template (Free Printable PDF)" },
       { slug: "youth-baseball-practice-plan", title: "Baseball Practice Plan Template (Free Printable PDF)" },
       { slug: "baseball-tryout-evaluation-form", title: "Baseball Tryout Evaluation Form (Free Printable PDF)" },
-      { slug: "baseball-depth-chart-template", title: "Baseball Depth Chart Template (Free Printable PDF)" },
-      { slug: "baseball-pitch-count-tracker-template", title: "Baseball Pitch Count Tracker Template (Free Printable PDF)" },
+      { slug: "baseball-scouting-report-template", title: "Baseball Scouting Report Template (Free Printable PDF)" },
     ],
   },
 
@@ -143,9 +143,10 @@ export const SPORTS = [
     related: [
       { slug: "softball-lineup-card-template", title: "Softball Lineup Card Template (Free Printable PDF)" },
       { slug: "softball-score-sheet-template", title: "Softball Score Sheet Template (Free Printable PDF)" },
-      { slug: "baseball-tryout-evaluation-form", title: "Baseball Tryout Evaluation Form (Free Printable PDF)" },
-      { slug: "softball-scorekeeping-app", title: "Softball Scorekeeping App: Pitch-by-Pitch Scoring Parents Can Watch Live" },
-      { slug: "live-scorekeeping-every-sport", title: "Live Scorekeeping for Every Sport — and Parents Watch in Real Time" },
+      { slug: "softball-stat-sheet-template", title: "Softball Stat Sheet Template (Free Printable PDF)" },
+      { slug: "softball-practice-plan-template", title: "Softball Practice Plan Template (Free Printable PDF)" },
+      { slug: "softball-tryout-evaluation-form", title: "Softball Tryout Evaluation Form (Free Printable PDF)" },
+      { slug: "softball-depth-chart-template", title: "Softball Depth Chart Template (Free Printable PDF)" },
     ],
   },
 
@@ -289,8 +290,9 @@ export const SPORTS = [
       { slug: "soccer-lineup-formation-sheet", title: "Soccer Lineup & Formation Sheet (Free Printable)" },
       { slug: "soccer-substitution-rotation-planner", title: "Soccer Substitution Rotation Planner (Equal Playing Time, Free Printable)" },
       { slug: "soccer-practice-plan-template", title: "Soccer Practice Plan: 75-Minute Template (Printable)" },
-      { slug: "soccer-formations-by-age", title: "Youth Soccer Formations by Age: 7v7, 9v9, and 11v11 (Printable)" },
-      { slug: "soccer-positions-explained", title: "Soccer Positions Explained (A Parent-Friendly Guide)" },
+      { slug: "soccer-positions-explained", title: "Soccer Positions Explained (Free Printable Cheat Sheet)" },
+      { slug: "soccer-scouting-report-template", title: "Soccer Scouting Report Template (Free Printable PDF)" },
+      { slug: "soccer-game-plan-template", title: "Soccer Game Plan Template (Free Printable PDF)" },
     ],
   },
 
@@ -506,8 +508,8 @@ export const SPORTS = [
       { slug: "volleyball-stat-sheet-template", title: "Volleyball Stat Sheet Template (Free Printable PDF)" },
       { slug: "volleyball-score-sheet-template", title: "Volleyball Score Sheet Template (Free Printable PDF)" },
       { slug: "volleyball-rotation-explained", title: "Volleyball Rotation Explained + Free Printable Rotation Sheet (PDF)" },
-      { slug: "volleyball-practice-plan-template", title: "Volleyball Practice Plan: 90-Minute Template (Printable)" },
-      { slug: "volleyball-tryout-evaluation-form", title: "Volleyball Tryout Evaluation Form (Free Printable PDF)" },
+      { slug: "volleyball-scouting-report-template", title: "Volleyball Scouting Report Template (Free Printable PDF)" },
+      { slug: "volleyball-game-plan-template", title: "Volleyball Game Plan Template (Free Printable PDF)" },
     ],
   },
 
@@ -578,8 +580,8 @@ export const SPORTS = [
       { slug: "hockey-line-chart-template", title: "Hockey Line Chart Template (Free Printable PDF)" },
       { slug: "hockey-shift-chart-template", title: "Hockey Shift Chart Template (Free Printable PDF)" },
       { slug: "hockey-practice-plan-template", title: "60-Minute Hockey Practice Plan Template (Free Printable PDF)" },
-      { slug: "live-scorekeeping-every-sport", title: "Live Scorekeeping for Every Sport — and Parents Watch in Real Time" },
-      { slug: "coachs-playbook-draw-and-print-plays", title: "The Coach's Playbook: Draw Up Plays on a Dry-Erase Board, Then Print Them" },
+      { slug: "hockey-stat-sheet-template", title: "Hockey Stat Sheet Template (Free Printable PDF)" },
+      { slug: "hockey-score-sheet-template", title: "Hockey Score Sheet Template (Free Printable PDF)" },
     ],
   },
 ];
