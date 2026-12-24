@@ -105,7 +105,11 @@ function PaidCell({ info, known }) {
 // teamBoard: Team Board use ({ total, today, d7, teams: { id: { d7, last,
 // demo, own } } }), or null when it could not be read. The three numbers leave
 // out the demo teams and the owner's own teams; `teams` flags those instead.
-export default function AdminDirectory({ data, counters = {}, emailMeta = null, emailLog = [], openSupport = 0, outreachWaiting = 0, teamViews = null, teamBoard = null, payments = null, children = null }) {
+// coachActivity: when coaches were last in the app ({ today, d7, last,
+// coaches: { "<email>": { last, own, today } } }), or null when it could not be read.
+// "Active" is the latest of signing up, signing in, or opening the app while
+// signed in. today, d7 and last leave out the owner's own and test accounts.
+export default function AdminDirectory({ data, counters = {}, emailMeta = null, emailLog = [], openSupport = 0, outreachWaiting = 0, teamViews = null, teamBoard = null, payments = null, coachActivity = null, children = null }) {
   const { totals, teams, coaches } = data;
   const [roleFilter, setRoleFilter] = useState("all");
   const [sportFilter, setSportFilter] = useState("all");
@@ -254,6 +258,11 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
 
   const fmt = (n) => Number(n || 0).toLocaleString();
 
+  // Times on this page are Central, like the "today" the numbers use.
+  const CT = "America/Chicago";
+  const whenCT = (iso) => new Date(iso).toLocaleString("en-US", { timeZone: CT, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  const activity = (email) => coachActivity?.coaches?.[String(email || "").toLowerCase()] || null;
+
   // Every tile jumps to the part of this page that is closest to its number.
   // `open` is the saved flag of a collapsed list to open first.
   const COACHES = { to: "admin-coaches", open: "mts-admin-coaches-open" };
@@ -261,6 +270,13 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
   const FUNNEL = { to: "admin-panels" };
   const summary = [
     { label: "Coaches", value: totals.coaches, icon: "🧢", ...COACHES },
+    // Coaches who signed up, signed in or opened the app today (Central day).
+    // The owner's own and test accounts are not counted. The line under it
+    // says how many in the last 7 days and when the latest one was in.
+    { label: "Coaches active today", value: coachActivity ? fmt(coachActivity.today) : "—", icon: "🟢", ...COACHES,
+      note: coachActivity
+        ? `${fmt(coachActivity.d7)} in 7 days${coachActivity.last ? ` · last ${whenCT(coachActivity.last)}` : ""}`
+        : null },
     { label: "Teams", value: totals.teams, icon: "🏟️", ...TEAMS },
     // Teams that have paid through Stripe, and the dollars collected. Demo
     // teams and passes granted by hand are not counted. Not the same thing as
@@ -546,7 +562,7 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
               <th className="py-3 px-4 text-slate-400 font-medium">Coach</th>
               <th className="py-3 px-4 text-slate-400 font-medium">Role</th>
               <th className="py-3 px-4 text-slate-400 font-medium">Teams</th>
-              <th className="py-3 px-4 text-slate-400 font-medium">Last sign-in</th>
+              <th className="py-3 px-4 text-slate-400 font-medium">{coachActivity ? "Last active" : "Last sign-in"}</th>
               <th className="py-3 px-4 text-slate-400 font-medium">Joined</th>
             </tr>
           </thead>
@@ -596,7 +612,21 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
                   )}
                 </td>
                 <td className="py-3 px-4 text-slate-400 whitespace-nowrap">
-                  {c.last_sign_in_at
+                  {/* Behind the "Coaches active today" tile: the coach's latest
+                      activity, with a green "today" when it was today. Falls
+                      back to the sign-in date when activity could not be read. */}
+                  {activity(c.email)?.last ? (
+                    <>
+                      {/* Date on one line (the width the column had before),
+                          time and marks under it, free to wrap when tight. */}
+                      {new Date(activity(c.email).last).toLocaleDateString("en-US", { timeZone: CT, month: "short", day: "numeric", year: "numeric" })}
+                      <span className="block text-xs whitespace-normal">
+                        {new Date(activity(c.email).last).toLocaleTimeString("en-US", { timeZone: CT, hour: "numeric", minute: "2-digit" })}
+                        {activity(c.email).today ? <span className="font-semibold text-green-400"> today</span> : null}
+                        {activity(c.email).own ? <span className="text-slate-500"> yours</span> : null}
+                      </span>
+                    </>
+                  ) : c.last_sign_in_at
                     ? new Date(c.last_sign_in_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
                     : "—"}
                 </td>
