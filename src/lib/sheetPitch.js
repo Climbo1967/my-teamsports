@@ -1,0 +1,68 @@
+// The short sign-up line shown right under a post's "Download PDF" button.
+//
+// Why it exists: printable posts bring most of the site's visitors, and the
+// only sign-up box was at the very bottom of the article. A coach who came for
+// the sheet clicks Download at the top and leaves without ever seeing it. This
+// line sits where that coach already is, and says what the app does about the
+// job the sheet is for. The words depend on the kind of sheet (worked out from
+// the post's slug) and the sport (the post's tag).
+//
+// Every claim here is something the app does for every sport: roster, schedule
+// with RSVPs, live score, stats entered once with totals worked out, the
+// Coach's Playbook (draw, save, print), and the AI assistant coach (the Coach
+// add-on) writing practice plans. Keep it that
+// way: do not promise a feature that only one sport has.
+
+const SPORTS = new Set(["Soccer", "Basketball", "Flag Football", "Football", "Baseball", "Softball", "Volleyball", "Hockey"]);
+
+// First match wins, so the more specific words come first.
+const KINDS = [
+  ["tryout", /tryout/],
+  ["practice", /practice-(plan|script)|drills/],
+  ["stats", /stat-sheet|score-sheet/],
+  ["plan", /scouting-report|game-plan/],
+  ["plays", /wristband|play-sheet/],
+  ["lineup", /lineup|depth-chart|rotation|roster|line-chart|shift-chart|formation|substitution|positions/],
+];
+
+export function sheetKind(slug) {
+  const s = String(slug || "");
+  for (const [kind, re] of KINDS) if (re.test(s)) return kind;
+  return "team";
+}
+
+export function sheetPitch(slug, tag) {
+  const team = SPORTS.has(tag) ? `${/^[AEIOU]/.test(tag) ? "an" : "a"} ${tag.toLowerCase()} team` : "a youth sports team";
+  switch (sheetKind(slug)) {
+    case "tryout":
+      return {
+        lead: "Roster picked?",
+        text: "Paste the names in once and the team has its own site: schedule with RSVPs, live scores and photos, all behind one link for parents.",
+      };
+    case "practice":
+      return {
+        lead: "Want next week's plan written for you?",
+        text: "The AI assistant coach (the Coach add-on) turns your own games into a practice plan, on the same team site as your roster and schedule.",
+      };
+    case "stats":
+      return {
+        lead: "Rather not add it up by hand?",
+        text: "Keep score on your phone, enter the stats once, and the season totals add themselves up on your team's own site. Parents follow along with one link.",
+      };
+    case "plays":
+      return {
+        lead: "Draw it once, print it every week.",
+        text: "The Coach's Playbook is a dry-erase board on your phone: draw your plays, save them, print them, and players open them on your team's own site.",
+      };
+    case "lineup":
+      return {
+        lead: "Tired of rewriting this every week?",
+        text: "Put the roster and schedule on your team's own site: always current, parents RSVP there, and everyone opens the same link.",
+      };
+    default:
+      return {
+        lead: `Coaching ${team} this season?`,
+        text: "Give it a home: roster, schedule with RSVPs and a live score on one site parents open with a link. No app to install.",
+      };
+  }
+}

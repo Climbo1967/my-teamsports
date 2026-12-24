@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { OG_IMAGES, TWITTER_IMAGES } from "@/lib/seo";
 import pdfPages from "@/lib/pdfPages.json";
+import { sheetPitch } from "@/lib/sheetPitch";
 
 const SITE_URL = "https://my-teamsports.com";
 
@@ -95,7 +96,30 @@ function formatDate(iso) {
   return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 }
 
-function Block({ block }) {
+// The sign-up line directly under the Download button (wording: lib/sheetPitch.js).
+// A coach who came for the sheet never scrolls to the box at the end of the
+// article, so the offer has to be where the download is. src=blog-sheet lets a
+// sign-up from this line be told apart from one from the bottom box (src=blog).
+function SheetPitch({ post }) {
+  if (!post) return <div className="mb-8" />;
+  const pitch = sheetPitch(post.slug, post.tag);
+  return (
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mt-3 mb-8 px-5 py-4 rounded-2xl border border-white/10 bg-white/[0.03]">
+      <p className="flex-1 min-w-[220px] m-0 text-base leading-snug text-slate-300">
+        <strong className="text-white">{pitch.lead}</strong> {pitch.text}
+        <span className="block mt-1 text-xs text-slate-500">Free for 30 days &middot; No credit card to start &middot; Parents never pay</span>
+      </p>
+      <Link
+        href="/signup?src=blog-sheet"
+        className="shrink-0 no-underline text-sm font-semibold text-white px-5 py-2.5 rounded-xl border border-green-500/50 hover:bg-green-500/10 transition-colors"
+      >
+        Start your team free
+      </Link>
+    </div>
+  );
+}
+
+function Block({ block, post }) {
   if (block.h2) return <h2 className="text-2xl md:text-3xl font-bold text-white mt-10 mb-4">{block.h2}</h2>;
   if (block.h3) return <h3 className="text-xl font-bold text-white mt-8 mb-3">{block.h3}</h3>;
   if (block.p) return <p className="mb-5">{block.p}</p>;
@@ -117,21 +141,24 @@ function Block({ block }) {
     );
   if (block.download)
     return (
-      <a
-        href={block.download.href}
-        download
-        className="flex flex-wrap items-center gap-4 my-8 p-5 rounded-2xl no-underline bg-gradient-to-br from-green-500/[0.08] to-blue-500/[0.06] border border-green-500/20 transition-all hover:border-green-500/40"
-      >
-        <div className="flex-1 min-w-[200px]">
-          <div className="text-lg font-bold text-white">{block.download.label}</div>
-          {block.download.note ? (
-            <div className="mt-0.5 text-sm text-slate-400">{block.download.note}</div>
-          ) : null}
-        </div>
-        <span className="bg-[var(--color-accent-green)] text-white text-sm font-semibold px-6 py-3 rounded-xl">
-          Download PDF
-        </span>
-      </a>
+      <>
+        <a
+          href={block.download.href}
+          download
+          className="flex flex-wrap items-center gap-4 mt-8 p-5 rounded-2xl no-underline bg-gradient-to-br from-green-500/[0.08] to-blue-500/[0.06] border border-green-500/20 transition-all hover:border-green-500/40"
+        >
+          <div className="flex-1 min-w-[200px]">
+            <div className="text-lg font-bold text-white">{block.download.label}</div>
+            {block.download.note ? (
+              <div className="mt-0.5 text-sm text-slate-400">{block.download.note}</div>
+            ) : null}
+          </div>
+          <span className="bg-[var(--color-accent-green)] text-white text-sm font-semibold px-6 py-3 rounded-xl">
+            Download PDF
+          </span>
+        </a>
+        <SheetPitch post={post} />
+      </>
     );
   if (block.table)
     return (
@@ -299,7 +326,7 @@ export default async function BlogPost({ params }) {
           <PreviewFigure preview={preview} />
           <div className="text-slate-300 text-lg leading-relaxed">
             {post.body.map((b, i) => (
-              <Block key={i} block={b} />
+              <Block key={i} block={b} post={post} />
             ))}
           </div>
           <ArticleCTA tag={post.tag} />
