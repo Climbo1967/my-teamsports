@@ -1,4 +1,18 @@
+import fs from "node:fs";
+
 /** @type {import('next').NextConfig} */
+
+// Each printable PDF belongs to one blog post (src/lib/pdfPages.json: file name
+// to post slug). The PDFs were showing up in search on their own, and a click
+// on one lands on a file with no way to sign up. A canonical header tells
+// search engines the post is the page to show. The blog template refuses to
+// build if a post's PDF is missing from that file, so a new sheet can't be
+// forgotten.
+const pdfPages = JSON.parse(fs.readFileSync(new URL("./src/lib/pdfPages.json", import.meta.url), "utf8"));
+const pdfHeaders = Object.entries(pdfPages).map(([file, slug]) => ({
+  source: `/downloads/${file}`,
+  headers: [{ key: "Link", value: `<https://my-teamsports.com/blog/${slug}>; rel="canonical"` }],
+}));
 
 // Security response headers.
 // Content-Security-Policy is enforced. The allowlist reflects every external
@@ -37,7 +51,7 @@ const securityHeaders = [
 
 const nextConfig = {
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [{ source: "/:path*", headers: securityHeaders }, ...pdfHeaders];
   },
   // The three commercial sport landing pages at /sports/*-team-website
   // supersede the earlier same-named blog posts. Permanently redirect the old

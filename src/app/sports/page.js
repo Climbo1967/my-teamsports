@@ -7,9 +7,9 @@ import { OG_IMAGES } from "@/lib/seo";
 const SITE_URL = "https://my-teamsports.com";
 
 export const metadata = {
-  title: "Team Websites for Every Youth Sport — Free, No App",
+  title: "Team Websites for Every Youth Sport — No App, Free to Try",
   description:
-    "Free team websites built for your sport — baseball, softball, basketball, soccer, football, flag football, volleyball, and hockey. Roster, live scores, stats, schedule, and photos. Parents never download an app or pay.",
+    "Team websites built for your sport, free to try for 30 days — baseball, softball, basketball, soccer, football, flag football, volleyball, and hockey. Roster, live scores, stats, schedule, and photos. Parents never download an app or pay.",
   keywords: [
     "youth sports team website",
     "team website for every sport",
@@ -20,7 +20,7 @@ export const metadata = {
   openGraph: {
     title: "Team Websites for Every Youth Sport | My-Team Sports",
     description:
-      "Free team websites built for your sport — roster, live scores, stats, schedule, and photos. Parents never download an app or pay.",
+      "Team websites built for your sport, free to try for 30 days — roster, live scores, stats, schedule, and photos. Parents never download an app or pay.",
     url: `${SITE_URL}/sports`,
     images: OG_IMAGES,
     type: "website",

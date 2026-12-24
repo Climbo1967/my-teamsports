@@ -12,9 +12,9 @@ export const SPORTS = [
     accentBorder: "border-red-500/30",
     accentBg: "bg-red-500/10",
     accentDot: "bg-red-500",
-    titleTag: "Free Baseball Team Website — Roster, Live Scores & Stats",
+    titleTag: "Baseball Team Website (Free to Try) — Roster, Live Scores & Stats",
     metaDescription:
-      "Build a free youth baseball team website in 5 minutes — roster, live pitch-by-pitch scoring, batting stats, schedule with RSVPs, photos, and game film. Parents never download an app, make an account, or pay.",
+      "Build a youth baseball team website in 5 minutes, free for 30 days — roster, live pitch-by-pitch scoring, batting stats, schedule with RSVPs, photos, and game film. Parents never download an app, make an account, or pay.",
     keywords: [
       "baseball team website",
       "free baseball team website",
@@ -47,6 +47,7 @@ export const SPORTS = [
       "The batting order and pitching rotation, visible to players and parents before the first pitch.",
       "Season stats that compute themselves — AVG, OBP, ERA, RBI, and your win-loss record.",
       "The AI Assistant Coach builds your lineup from real on-base and power numbers (Coach add-on).",
+      "A Team Board for carpools, snacks, and who's in — you start the thread and parents reply right on the team page.",
     ],
     faqs: [
       {
@@ -67,11 +68,12 @@ export const SPORTS = [
       },
     ],
     related: [
-      { slug: "youth-baseball-practice-plan", title: "Baseball Practice Plan Template (Free Printable PDF)" },
-      { slug: "ai-baseball-practice-plan-generator", title: "An AI Baseball Practice Plan Generator" },
+      { slug: "baseball-lineup-card-template", title: "Baseball Lineup Card Template (Free Printable PDF)" },
       { slug: "baseball-score-sheet-template", title: "Baseball Score Sheet Template (Free Printable PDF)" },
-      { slug: "baseball-scorekeeping-app", title: "The Baseball Scorekeeping App Parents Can Follow Live" },
-      { slug: "baseball-rainout-notifications", title: "Baseball Rainout Notifications the Whole Team Gets" },
+      { slug: "youth-baseball-practice-plan", title: "Baseball Practice Plan Template (Free Printable PDF)" },
+      { slug: "baseball-tryout-evaluation-form", title: "Baseball Tryout Evaluation Form (Free Printable PDF)" },
+      { slug: "baseball-depth-chart-template", title: "Baseball Depth Chart Template (Free Printable PDF)" },
+      { slug: "baseball-pitch-count-tracker-template", title: "Baseball Pitch Count Tracker Template (Free Printable PDF)" },
     ],
   },
 
@@ -83,9 +85,9 @@ export const SPORTS = [
     accentBorder: "border-yellow-500/30",
     accentBg: "bg-yellow-500/10",
     accentDot: "bg-yellow-500",
-    titleTag: "Free Softball Team Website — Roster, Live Scores & Stats",
+    titleTag: "Softball Team Website (Free to Try) — Roster, Live Scores & Stats",
     metaDescription:
-      "Build a free youth softball team website in 5 minutes — roster, live scoring, batting stats, schedule with RSVPs, photos, and game film. Parents never download an app, make an account, or pay.",
+      "Build a youth softball team website in 5 minutes, free for 30 days — roster, live scoring, batting stats, schedule with RSVPs, photos, and game film. Parents never download an app, make an account, or pay.",
     keywords: [
       "softball team website",
       "free softball team website",
@@ -118,6 +120,7 @@ export const SPORTS = [
       "The batting order and pitching circle, visible to players and parents before first pitch.",
       "Season stats that compute themselves — AVG, OBP, ERA, RBI, and your win-loss record.",
       "The AI Assistant Coach builds your lineup from real on-base and power numbers (Coach add-on).",
+      "A Team Board for carpools, snacks, and who's in — you start the thread and parents reply right on the team page.",
     ],
     faqs: [
       {
@@ -138,11 +141,11 @@ export const SPORTS = [
       },
     ],
     related: [
-      { slug: "softball-scorekeeping-app", title: "The Softball Scorekeeping App Parents Can Follow Live" },
-      { slug: "live-scorekeeping-every-sport", title: "Live Scorekeeping for Every Sport" },
-      { slug: "ai-assistant-coach-for-youth-teams", title: "An AI Assistant Coach for Youth Teams" },
-      { slug: "game-day-alerts-team-notifications", title: "Game-Day Alerts and Team Notifications" },
-      { slug: "share-team-schedule-and-photos-without-an-app", title: "Share the Team Schedule and Photos Without an App" },
+      { slug: "softball-lineup-card-template", title: "Softball Lineup Card Template (Free Printable PDF)" },
+      { slug: "softball-score-sheet-template", title: "Softball Score Sheet Template (Free Printable PDF)" },
+      { slug: "baseball-tryout-evaluation-form", title: "Baseball Tryout Evaluation Form (Free Printable PDF)" },
+      { slug: "softball-scorekeeping-app", title: "Softball Scorekeeping App: Pitch-by-Pitch Scoring Parents Can Watch Live" },
+      { slug: "live-scorekeeping-every-sport", title: "Live Scorekeeping for Every Sport — and Parents Watch in Real Time" },
     ],
   },
 
@@ -154,9 +157,9 @@ export const SPORTS = [
     accentBorder: "border-orange-500/30",
     accentBg: "bg-orange-500/10",
     accentDot: "bg-orange-500",
-    titleTag: "Free Basketball Team Website — Roster, Live Scoreboard & Stats",
+    titleTag: "Basketball Team Website (Free to Try) — Roster, Live Scoreboard & Stats",
     metaDescription:
-      "Build a free youth basketball team website in 5 minutes — roster, live scoreboard, points/rebounds/assists, schedule with RSVPs, photos, and saved plays. Parents never download an app, make an account, or pay.",
+      "Build a youth basketball team website in 5 minutes, free for 30 days — roster, live scoreboard, points/rebounds/assists, schedule with RSVPs, photos, and saved plays. Parents never download an app, make an account, or pay.",
     keywords: [
       "basketball team website",
       "free basketball team website",
@@ -189,6 +192,7 @@ export const SPORTS = [
       "Season stats that compute themselves — points, rebounds, assists, and your win-loss record.",
       "Saved plays from the Coach's Play Board live on the team site for players to study.",
       "The AI Assistant Coach turns your real game data into a briefing and a printable practice plan (Coach add-on).",
+      "A Team Board for carpools, snacks, and who's in — you start the thread and parents reply right on the team page.",
     ],
     faqs: [
       {
@@ -209,11 +213,12 @@ export const SPORTS = [
       },
     ],
     related: [
-      { slug: "basketball-rotation-chart", title: "A Basketball Rotation Chart That Keeps Minutes Fair" },
-      { slug: "how-to-coach-youth-basketball", title: "How to Coach Youth Basketball" },
-      { slug: "basketball-positions-explained", title: "Basketball Positions Explained for Youth Coaches" },
-      { slug: "basketball-live-scoreboard-app", title: "The Basketball Live Scoreboard App Parents Can Follow" },
-      { slug: "basketball-play-designer", title: "A Basketball Play Designer You Can Print" },
+      { slug: "basketball-scouting-report-template", title: "Basketball Scouting Report Template (Free Printable PDF)" },
+      { slug: "basketball-stat-sheet-template", title: "Basketball Stat Sheet Template (Free Printable PDF)" },
+      { slug: "basketball-score-sheet-template", title: "Basketball Score Sheet Template (Free Printable PDF)" },
+      { slug: "basketball-shot-chart-template", title: "Basketball Shot Chart Template (Free Printable PDF)" },
+      { slug: "basketball-rotation-chart", title: "Basketball Rotation & Substitution Chart (Free Printable PDF)" },
+      { slug: "basketball-game-plan-template", title: "Basketball Game Plan Template (Free Printable PDF)" },
     ],
   },
 
@@ -225,9 +230,9 @@ export const SPORTS = [
     accentBorder: "border-blue-500/30",
     accentBg: "bg-blue-500/10",
     accentDot: "bg-blue-500",
-    titleTag: "Free Soccer Team Website — Roster, Live Scores & Formations",
+    titleTag: "Soccer Team Website (Free to Try) — Roster, Live Scores & Formations",
     metaDescription:
-      "Build a free youth soccer team website in 5 minutes — roster, live scores, schedule with RSVPs, photos, and formations from the Coach's Playbook. Parents never download an app, make an account, or pay.",
+      "Build a youth soccer team website in 5 minutes, free for 30 days — roster, live scores, schedule with RSVPs, photos, and formations from the Coach's Playbook. Parents never download an app, make an account, or pay.",
     keywords: [
       "soccer team website",
       "free soccer team website",
@@ -260,6 +265,7 @@ export const SPORTS = [
       "Season stats that compute themselves — goals, assists, clean sheets, and your record.",
       "Set pieces and formations from the Coach's Playbook, on the team site for players to study.",
       "The AI Assistant Coach turns your results into a briefing and a printable practice plan (Coach add-on).",
+      "A Team Board for carpools, snacks, and who's in — you start the thread and parents reply right on the team page.",
     ],
     faqs: [
       {
@@ -280,11 +286,11 @@ export const SPORTS = [
       },
     ],
     related: [
-      { slug: "soccer-lineup-formation-sheet", title: "A Soccer Lineup and Formation Sheet You Can Print" },
-      { slug: "soccer-drills-for-beginners", title: "Soccer Drills for Beginners" },
-      { slug: "soccer-positions-explained", title: "Soccer Positions Explained for Youth Coaches" },
-      { slug: "how-to-coach-youth-soccer", title: "How to Coach Youth Soccer" },
-      { slug: "ai-soccer-practice-planner", title: "An AI Soccer Practice Planner" },
+      { slug: "soccer-lineup-formation-sheet", title: "Soccer Lineup & Formation Sheet (Free Printable)" },
+      { slug: "soccer-substitution-rotation-planner", title: "Soccer Substitution Rotation Planner (Equal Playing Time, Free Printable)" },
+      { slug: "soccer-practice-plan-template", title: "Soccer Practice Plan: 75-Minute Template (Printable)" },
+      { slug: "soccer-formations-by-age", title: "Youth Soccer Formations by Age: 7v7, 9v9, and 11v11 (Printable)" },
+      { slug: "soccer-positions-explained", title: "Soccer Positions Explained (A Parent-Friendly Guide)" },
     ],
   },
 
@@ -296,9 +302,9 @@ export const SPORTS = [
     accentBorder: "border-green-500/30",
     accentBg: "bg-green-500/10",
     accentDot: "bg-green-500",
-    titleTag: "Free Football Team Website — Roster, Depth Chart & Playbook",
+    titleTag: "Football Team Website (Free to Try) — Roster, Depth Chart & Playbook",
     metaDescription:
-      "Build a free youth football team website in 5 minutes — roster, depth chart, live scores, schedule with RSVPs, photos, and a playbook you draw and print. Parents never download an app, make an account, or pay.",
+      "Build a youth football team website in 5 minutes, free for 30 days — roster, depth chart, live scores, schedule with RSVPs, photos, and a playbook you draw and print. Parents never download an app, make an account, or pay.",
     keywords: [
       "football team website",
       "free football team website",
@@ -331,6 +337,7 @@ export const SPORTS = [
       "Live score updates on your team page as the game happens.",
       "The depth chart and roster, organized by position and visible to your whole staff.",
       "The AI Assistant Coach turns your game data into a briefing and a printable practice plan (Coach add-on).",
+      "A Team Board for carpools, snacks, and who's in — you start the thread and parents reply right on the team page.",
     ],
     faqs: [
       {
@@ -351,11 +358,11 @@ export const SPORTS = [
       },
     ],
     related: [
-      { slug: "football-depth-chart-template", title: "A Football Depth Chart Template for Youth Coaches" },
-      { slug: "football-roster-template", title: "A Youth Football Roster Template" },
-      { slug: "football-positions-explained", title: "Football Positions Explained for Youth Coaches" },
-      { slug: "how-to-coach-youth-football", title: "How to Coach Youth Football" },
-      { slug: "football-coaching-app-playbook-ai-coach", title: "A Football Coaching App with a Playbook and AI Coach" },
+      { slug: "football-depth-chart-template", title: "Football Depth Chart Template (Free Printable PDF)" },
+      { slug: "football-play-wristband-template", title: "Football Wristband Template: Free Play Cards (12-Play PDF)" },
+      { slug: "special-teams-depth-chart-template", title: "Special Teams Depth Chart Template (Free Printable PDF)" },
+      { slug: "football-roster-template", title: "Football Roster Template (Free Printable)" },
+      { slug: "football-practice-plan-template", title: "Football Practice Plan Template: A 90-Minute Youth Practice (Free Printable)" },
     ],
   },
 
@@ -367,9 +374,9 @@ export const SPORTS = [
     accentBorder: "border-emerald-500/30",
     accentBg: "bg-emerald-500/10",
     accentDot: "bg-emerald-500",
-    titleTag: "Free Flag Football Team Website — Roster, Playbook & Live Scores",
+    titleTag: "Flag Football Team Website (Free to Try) — Roster, Playbook & Live Scores",
     metaDescription:
-      "Build a free youth flag football team website in 5 minutes — roster, a play designer you can print, live scores, schedule with RSVPs, and photos. Parents never download an app, make an account, or pay.",
+      "Build a youth flag football team website in 5 minutes, free for 30 days — roster, a play designer you can print, live scores, schedule with RSVPs, and photos. Parents never download an app, make an account, or pay.",
     keywords: [
       "flag football team website",
       "free flag football team website",
@@ -402,6 +409,7 @@ export const SPORTS = [
       "Saved plays on the team site for players to study before Saturday.",
       "Live score updates on your team page as the game happens.",
       "The AI Assistant Coach turns your game data into a briefing and a printable practice plan (Coach add-on).",
+      "A Team Board for carpools, snacks, and who's in — you start the thread and parents reply right on the team page.",
     ],
     faqs: [
       {
@@ -422,11 +430,11 @@ export const SPORTS = [
       },
     ],
     related: [
-      { slug: "flag-football-play-sheet-template", title: "A Flag Football Play Sheet Template" },
-      { slug: "flag-football-play-designer", title: "A Flag Football Play Designer You Can Print" },
-      { slug: "flag-football-positions-explained", title: "Flag Football Positions Explained" },
-      { slug: "how-to-coach-youth-flag-football", title: "How to Coach Youth Flag Football" },
-      { slug: "flag-football-drills-for-beginners", title: "Flag Football Drills for Beginners" },
+      { slug: "flag-football-play-sheet-template", title: "Flag Football Play Sheet Template (Free Printable PDF)" },
+      { slug: "flag-football-depth-chart-template", title: "Flag Football Depth Chart Template (Free Printable PDF)" },
+      { slug: "flag-football-positions-5v5", title: "5v5 Flag Football Positions Explained (With Printable Cheat Sheet)" },
+      { slug: "flag-football-practice-plan-template", title: "Flag Football Practice Plan: 60-Minute Template (Printable)" },
+      { slug: "flag-football-play-designer", title: "Flag Football Play Designer: Draw, Save, and Print Your Plays" },
     ],
   },
 
@@ -438,9 +446,9 @@ export const SPORTS = [
     accentBorder: "border-purple-500/30",
     accentBg: "bg-purple-500/10",
     accentDot: "bg-purple-500",
-    titleTag: "Free Volleyball Team Website — Roster, Rotations & Live Scores",
+    titleTag: "Volleyball Team Website (Free to Try) — Roster, Rotations & Live Scores",
     metaDescription:
-      "Build a free youth volleyball team website in 5 minutes — roster, rotations from the Coach's Playbook, live set scores, schedule with RSVPs, stats, and photos. Parents never download an app, make an account, or pay.",
+      "Build a youth volleyball team website in 5 minutes, free for 30 days — roster, rotations from the Coach's Playbook, live set scores, schedule with RSVPs, stats, and photos. Parents never download an app, make an account, or pay.",
     keywords: [
       "volleyball team website",
       "free volleyball team website",
@@ -473,6 +481,7 @@ export const SPORTS = [
       "Season stats that compute themselves — kills, aces, digs, and your win-loss record.",
       "Rotations you draw on the Coach's Playbook, on the team site for players to study.",
       "The AI Assistant Coach turns your match data into a briefing and a printable practice plan (Coach add-on).",
+      "A Team Board for carpools, snacks, and who's in — you start the thread and parents reply right on the team page.",
     ],
     faqs: [
       {
@@ -493,11 +502,12 @@ export const SPORTS = [
       },
     ],
     related: [
-      { slug: "live-scorekeeping-every-sport", title: "Live Scorekeeping for Every Sport" },
-      { slug: "coachs-playbook-draw-and-print-plays", title: "The Coach's Playbook — Draw and Print Plays" },
-      { slug: "ai-assistant-coach-for-youth-teams", title: "An AI Assistant Coach for Youth Teams" },
-      { slug: "game-day-alerts-team-notifications", title: "Game-Day Alerts and Team Notifications" },
-      { slug: "share-team-schedule-and-photos-without-an-app", title: "Share the Team Schedule and Photos Without an App" },
+      { slug: "volleyball-lineup-sheet-template", title: "Volleyball Lineup Sheet Template (Free Printable PDF)" },
+      { slug: "volleyball-stat-sheet-template", title: "Volleyball Stat Sheet Template (Free Printable PDF)" },
+      { slug: "volleyball-score-sheet-template", title: "Volleyball Score Sheet Template (Free Printable PDF)" },
+      { slug: "volleyball-rotation-explained", title: "Volleyball Rotation Explained + Free Printable Rotation Sheet (PDF)" },
+      { slug: "volleyball-practice-plan-template", title: "Volleyball Practice Plan: 90-Minute Template (Printable)" },
+      { slug: "volleyball-tryout-evaluation-form", title: "Volleyball Tryout Evaluation Form (Free Printable PDF)" },
     ],
   },
 
@@ -509,9 +519,9 @@ export const SPORTS = [
     accentBorder: "border-cyan-500/30",
     accentBg: "bg-cyan-500/10",
     accentDot: "bg-cyan-500",
-    titleTag: "Free Hockey Team Website — Roster, Live Scores & Stats",
+    titleTag: "Hockey Team Website (Free to Try) — Roster, Live Scores & Stats",
     metaDescription:
-      "Build a free youth hockey team website in 5 minutes — roster, live scores, goals/assists/saves, schedule with RSVPs, photos, and breakouts from the Coach's Playbook. Parents never download an app, make an account, or pay.",
+      "Build a youth hockey team website in 5 minutes, free for 30 days — roster, live scores, goals/assists/saves, schedule with RSVPs, photos, and breakouts from the Coach's Playbook. Parents never download an app, make an account, or pay.",
     keywords: [
       "hockey team website",
       "free hockey team website",
@@ -544,6 +554,7 @@ export const SPORTS = [
       "Season stats that compute themselves — goals, assists, save percentage, and your record.",
       "Breakouts and set plays from the Coach's Playbook, on the team site for players to study.",
       "The AI Assistant Coach turns your game data into a briefing and a printable practice plan (Coach add-on).",
+      "A Team Board for carpools, snacks, and who's in — you start the thread and parents reply right on the team page.",
     ],
     faqs: [
       {
@@ -564,11 +575,11 @@ export const SPORTS = [
       },
     ],
     related: [
-      { slug: "live-scorekeeping-every-sport", title: "Live Scorekeeping for Every Sport" },
-      { slug: "coachs-playbook-draw-and-print-plays", title: "The Coach's Playbook — Draw and Print Plays" },
-      { slug: "ai-assistant-coach-for-youth-teams", title: "An AI Assistant Coach for Youth Teams" },
-      { slug: "game-day-alerts-team-notifications", title: "Game-Day Alerts and Team Notifications" },
-      { slug: "share-team-schedule-and-photos-without-an-app", title: "Share the Team Schedule and Photos Without an App" },
+      { slug: "hockey-line-chart-template", title: "Hockey Line Chart Template (Free Printable PDF)" },
+      { slug: "hockey-shift-chart-template", title: "Hockey Shift Chart Template (Free Printable PDF)" },
+      { slug: "hockey-practice-plan-template", title: "60-Minute Hockey Practice Plan Template (Free Printable PDF)" },
+      { slug: "live-scorekeeping-every-sport", title: "Live Scorekeeping for Every Sport — and Parents Watch in Real Time" },
+      { slug: "coachs-playbook-draw-and-print-plays", title: "The Coach's Playbook: Draw Up Plays on a Dry-Erase Board, Then Print Them" },
     ],
   },
 ];

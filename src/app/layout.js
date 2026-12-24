@@ -59,7 +59,7 @@ export const metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "My-Team Sports — free youth sports team websites, no app needed",
+        alt: "My-Team Sports — youth sports team websites, no app needed",
       },
     ],
   },

@@ -1,14 +1,192 @@
 %PDF-1.3
-%∫ﬂ¨‡
+%‚„œ”
+1 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+/OpenAction [ 3 0 R /FitH null ]
+/PageLayout /OneColumn
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Kids [ 3 0 R ]
+/Count 1
+>>
+endobj
 3 0 obj
-<</Type /Page
-/Parent 1 0 R
-/Resources 2 0 R
-/MediaBox [0 0 612. 792.]
-/Contents 4 0 R
+<<
+/Type /Page
+/Parent 2 0 R
+/Resources 4 0 R
+/MediaBox [ 0 0 612 792 ]
+/Contents 19 0 R
+/Annots [ 21 0 R 22 0 R ]
 >>
 endobj
 4 0 obj
+<<
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+/Font <<
+/F1 5 0 R
+/F2 6 0 R
+/F3 7 0 R
+/F4 8 0 R
+/F5 9 0 R
+/F6 10 0 R
+/F7 11 0 R
+/F8 12 0 R
+/F9 13 0 R
+/F10 14 0 R
+/F11 15 0 R
+/F12 16 0 R
+/F13 17 0 R
+/F14 18 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+5 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+6 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+7 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+8 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+9 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+10 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+19 0 obj
 <<
 /Length 53857
 >>
@@ -1591,217 +1769,76 @@ BT
 ET
 endstream
 endobj
-1 0 obj
-<</Type /Pages
-/Kids [3 0 R ]
-/Count 1
->>
-endobj
-5 0 obj
-<<
-/Type /Font
-/BaseFont /Helvetica
-/Subtype /Type1
-/Encoding /WinAnsiEncoding
-/FirstChar 32
-/LastChar 255
->>
-endobj
-6 0 obj
-<<
-/Type /Font
-/BaseFont /Helvetica-Bold
-/Subtype /Type1
-/Encoding /WinAnsiEncoding
-/FirstChar 32
-/LastChar 255
->>
-endobj
-7 0 obj
-<<
-/Type /Font
-/BaseFont /Helvetica-Oblique
-/Subtype /Type1
-/Encoding /WinAnsiEncoding
-/FirstChar 32
-/LastChar 255
->>
-endobj
-8 0 obj
-<<
-/Type /Font
-/BaseFont /Helvetica-BoldOblique
-/Subtype /Type1
-/Encoding /WinAnsiEncoding
-/FirstChar 32
-/LastChar 255
->>
-endobj
-9 0 obj
-<<
-/Type /Font
-/BaseFont /Courier
-/Subtype /Type1
-/Encoding /WinAnsiEncoding
-/FirstChar 32
-/LastChar 255
->>
-endobj
-10 0 obj
-<<
-/Type /Font
-/BaseFont /Courier-Bold
-/Subtype /Type1
-/Encoding /WinAnsiEncoding
-/FirstChar 32
-/LastChar 255
->>
-endobj
-11 0 obj
-<<
-/Type /Font
-/BaseFont /Courier-Oblique
-/Subtype /Type1
-/Encoding /WinAnsiEncoding
-/FirstChar 32
-/LastChar 255
->>
-endobj
-12 0 obj
-<<
-/Type /Font
-/BaseFont /Courier-BoldOblique
-/Subtype /Type1
-/Encoding /WinAnsiEncoding
-/FirstChar 32
-/LastChar 255
->>
-endobj
-13 0 obj
-<<
-/Type /Font
-/BaseFont /Times-Roman
-/Subtype /Type1
-/Encoding /WinAnsiEncoding
-/FirstChar 32
-/LastChar 255
->>
-endobj
-14 0 obj
-<<
-/Type /Font
-/BaseFont /Times-Bold
-/Subtype /Type1
-/Encoding /WinAnsiEncoding
-/FirstChar 32
-/LastChar 255
->>
-endobj
-15 0 obj
-<<
-/Type /Font
-/BaseFont /Times-Italic
-/Subtype /Type1
-/Encoding /WinAnsiEncoding
-/FirstChar 32
-/LastChar 255
->>
-endobj
-16 0 obj
-<<
-/Type /Font
-/BaseFont /Times-BoldItalic
-/Subtype /Type1
-/Encoding /WinAnsiEncoding
-/FirstChar 32
-/LastChar 255
->>
-endobj
-17 0 obj
-<<
-/Type /Font
-/BaseFont /ZapfDingbats
-/Subtype /Type1
-/FirstChar 32
-/LastChar 255
->>
-endobj
-18 0 obj
-<<
-/Type /Font
-/BaseFont /Symbol
-/Subtype /Type1
-/FirstChar 32
-/LastChar 255
->>
-endobj
-2 0 obj
-<<
-/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
-/Font <<
-/F1 5 0 R
-/F2 6 0 R
-/F3 7 0 R
-/F4 8 0 R
-/F5 9 0 R
-/F6 10 0 R
-/F7 11 0 R
-/F8 12 0 R
-/F9 13 0 R
-/F10 14 0 R
-/F11 15 0 R
-/F12 16 0 R
-/F13 17 0 R
-/F14 18 0 R
->>
-/XObject <<
->>
->>
-endobj
-19 0 obj
-<<
-/Producer (jsPDF 2.5.2)
-/CreationDate (D:20260912105935-05'00')
->>
-endobj
 20 0 obj
 <<
-/Type /Catalog
-/Pages 1 0 R
-/OpenAction [3 0 R /FitH null]
-/PageLayout /OneColumn
+/Producer (jsPDF 2\0565\0562)
+/CreationDate (D\07220260912105935\05505\04700\047)
+/Title (Flag Football Depth Chart \050Free Printable PDF\051 \055 My\055Team Sports)
+/Author (My\055Team Sports)
+/Subject (Free printable from my\055teamsports\056com)
+/Creator (My\055Team Sports)
+>>
+endobj
+21 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 477.3 707.1 560.4 720.1 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057my\055teamsports\056com\057\077src\075pdf\055flag\055football\055depth\055chart)
+>>
+/P 3 0 R
+>>
+endobj
+22 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 140 81.8 243.8 96.3 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057my\055teamsports\056com\057\077src\075pdf\055flag\055football\055depth\055chart)
+>>
+/P 3 0 R
 >>
 endobj
 xref
-0 21
+0 23
 0000000000 65535 f 
-0000054030 00000 n 
-0000055847 00000 n 
 0000000015 00000 n 
 0000000120 00000 n 
-0000054087 00000 n 
-0000054212 00000 n 
-0000054342 00000 n 
-0000054475 00000 n 
-0000054612 00000 n 
-0000054735 00000 n 
-0000054864 00000 n 
-0000054996 00000 n 
-0000055132 00000 n 
-0000055260 00000 n 
-0000055387 00000 n 
-0000055516 00000 n 
-0000055649 00000 n 
-0000055751 00000 n 
-0000056095 00000 n 
-0000056181 00000 n 
+0000000179 00000 n 
+0000000312 00000 n 
+0000000562 00000 n 
+0000000687 00000 n 
+0000000817 00000 n 
+0000000950 00000 n 
+0000001087 00000 n 
+0000001210 00000 n 
+0000001339 00000 n 
+0000001471 00000 n 
+0000001607 00000 n 
+0000001735 00000 n 
+0000001862 00000 n 
+0000001991 00000 n 
+0000002124 00000 n 
+0000002226 00000 n 
+0000002322 00000 n 
+0000056233 00000 n 
+0000056534 00000 n 
+0000056780 00000 n 
 trailer
 <<
-/Size 21
-/Root 20 0 R
-/Info 19 0 R
-/ID [ <EDD454C4D8071378CBF7E82C2B0EDB8D> <EDD454C4D8071378CBF7E82C2B0EDB8D> ]
+/Size 23
+/Root 1 0 R
+/Info 20 0 R
+/ID [ <edd454c4d8071378cbf7e82c2b0edb8d> <edd454c4d8071378cbf7e82c2b0edb8d> ]
 >>
 startxref
-56285
+57022
 %%EOF

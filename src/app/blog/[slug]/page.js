@@ -6,6 +6,7 @@ import { pricingCopy } from "@/lib/pricingCopy";
 import fs from "node:fs";
 import path from "node:path";
 import { OG_IMAGES, TWITTER_IMAGES } from "@/lib/seo";
+import pdfPages from "@/lib/pdfPages.json";
 
 const SITE_URL = "https://my-teamsports.com";
 
@@ -44,7 +45,17 @@ function previewFor(post) {
 export const revalidate = 3600;
 
 export function generateStaticParams() {
-  return getAllPosts().map((p) => ({ slug: p.slug }));
+  const posts = getAllPosts();
+  // Every PDF a post offers must be listed in lib/pdfPages.json (next.config
+  // reads it to point search engines from the PDF to its post). Fail the build
+  // here so a new sheet is never shipped without it.
+  for (const p of posts) {
+    for (const b of p.body || []) {
+      const file = b?.download?.href?.startsWith("/downloads/") ? path.basename(b.download.href) : null;
+      if (file && !pdfPages[file]) throw new Error(`Add "${file}" to src/lib/pdfPages.json (post: ${p.slug})`);
+    }
+  }
+  return posts.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }) {

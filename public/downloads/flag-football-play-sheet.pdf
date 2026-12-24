@@ -1,34 +1,29 @@
-%PDF-1.4
+%PDF-1.3
 %‚„œ”
 1 0 obj
 <<
-/Type /Pages
-/Count 2
-/Kids [ 4 0 R 11 0 R ]
+/Type /Catalog
+/Pages 2 0 R
 >>
 endobj
 2 0 obj
 <<
-/Producer (pypdf)
+/Type /Pages
+/Count 2
+/Kids [ 3 0 R 10 0 R ]
 >>
 endobj
 3 0 obj
 <<
-/Type /Catalog
-/Pages 1 0 R
->>
-endobj
-4 0 obj
-<<
-/Contents 5 0 R
+/Contents 4 0 R
 /MediaBox [ 0 0 612 792 ]
 /Resources <<
 /Font <<
-/F1 6 0 R
-/F1-0 7 0 R
-/F2 8 0 R
-/F2-0 9 0 R
-/F3 10 0 R
+/F1 5 0 R
+/F1-0 6 0 R
+/F2 7 0 R
+/F2-0 8 0 R
+/F3 9 0 R
 >>
 /ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
 >>
@@ -36,11 +31,11 @@ endobj
 /Trans <<
 >>
 /Type /Page
-/Annots [ ]
-/Parent 1 0 R
+/Annots [ 15 0 R ]
+/Parent 2 0 R
 >>
 endobj
-5 0 obj
+4 0 obj
 <<
 /Length 10503
 >>
@@ -474,6 +469,15 @@ Q
 
 endstream
 endobj
+5 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
 6 0 obj
 <<
 /BaseFont /Helvetica
@@ -485,9 +489,9 @@ endobj
 endobj
 7 0 obj
 <<
-/BaseFont /Helvetica
+/BaseFont /Helvetica-Bold
 /Encoding /WinAnsiEncoding
-/Name /F1
+/Name /F2
 /Subtype /Type1
 /Type /Font
 >>
@@ -503,15 +507,6 @@ endobj
 endobj
 9 0 obj
 <<
-/BaseFont /Helvetica-Bold
-/Encoding /WinAnsiEncoding
-/Name /F2
-/Subtype /Type1
-/Type /Font
->>
-endobj
-10 0 obj
-<<
 /BaseFont /Helvetica-Oblique
 /Encoding /WinAnsiEncoding
 /Name /F3
@@ -519,17 +514,17 @@ endobj
 /Type /Font
 >>
 endobj
-11 0 obj
+10 0 obj
 <<
-/Contents 12 0 R
+/Contents 11 0 R
 /MediaBox [ 0 0 612 792 ]
 /Resources <<
 /Font <<
-/F1 6 0 R
-/F1-0 13 0 R
-/F2 8 0 R
-/F2-0 14 0 R
-/F3 10 0 R
+/F1 5 0 R
+/F1-0 12 0 R
+/F2 7 0 R
+/F2-0 13 0 R
+/F3 9 0 R
 >>
 /ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
 >>
@@ -537,11 +532,11 @@ endobj
 /Trans <<
 >>
 /Type /Page
-/Annots [ ]
-/Parent 1 0 R
+/Annots [ 16 0 R 17 0 R 18 0 R ]
+/Parent 2 0 R
 >>
 endobj
-12 0 obj
+11 0 obj
 <<
 /Length 10093
 >>
@@ -937,7 +932,7 @@ Q
 
 endstream
 endobj
-13 0 obj
+12 0 obj
 <<
 /BaseFont /Helvetica
 /Encoding /WinAnsiEncoding
@@ -946,7 +941,7 @@ endobj
 /Type /Font
 >>
 endobj
-14 0 obj
+13 0 obj
 <<
 /BaseFont /Helvetica-Bold
 /Encoding /WinAnsiEncoding
@@ -955,29 +950,98 @@ endobj
 /Type /Font
 >>
 endobj
+14 0 obj
+<<
+/Producer (pypdf)
+/Title (Flag Football Play Sheet \050Free Printable PDF\051 \055 My\055Team Sports)
+/Author (My\055Team Sports)
+/Subject (Free printable from my\055teamsports\056com)
+/Creator (My\055Team Sports)
+>>
+endobj
+15 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 492.2 739.3 570.8 751.8 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057my\055teamsports\056com\057\077src\075pdf\055flag\055football\055play\055sheet)
+>>
+/P 3 0 R
+>>
+endobj
+16 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 492.2 739.3 570.8 751.8 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057my\055teamsports\056com\057\077src\075pdf\055flag\055football\055play\055sheet)
+>>
+/P 10 0 R
+>>
+endobj
+17 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 41.2 56.2 128.8 69 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057my\055teamsports\056com\057\077src\075pdf\055flag\055football\055play\055sheet)
+>>
+/P 10 0 R
+>>
+endobj
+18 0 obj
+<<
+/Type /Annot
+/Subtype /Link
+/Rect [ 492.2 35.8 570.8 48.3 ]
+/Border [ 0 0 0 ]
+/A <<
+/S /URI
+/Type /Action
+/URI (https\072\057\057my\055teamsports\056com\057\077src\075pdf\055flag\055football\055play\055sheet)
+>>
+/P 10 0 R
+>>
+endobj
 xref
-0 15
+0 19
 0000000000 65535 f 
 0000000015 00000 n 
-0000000081 00000 n 
-0000000120 00000 n 
-0000000169 00000 n 
-0000000425 00000 n 
-0000010981 00000 n 
-0000011088 00000 n 
-0000011195 00000 n 
-0000011307 00000 n 
-0000011419 00000 n 
-0000011535 00000 n 
-0000011795 00000 n 
-0000021942 00000 n 
-0000022050 00000 n 
+0000000064 00000 n 
+0000000130 00000 n 
+0000000392 00000 n 
+0000010948 00000 n 
+0000011055 00000 n 
+0000011162 00000 n 
+0000011274 00000 n 
+0000011386 00000 n 
+0000011501 00000 n 
+0000011781 00000 n 
+0000021928 00000 n 
+0000022036 00000 n 
+0000022149 00000 n 
+0000022385 00000 n 
+0000022630 00000 n 
+0000022876 00000 n 
+0000023117 00000 n 
 trailer
 <<
-/Size 15
-/Root 3 0 R
-/Info 2 0 R
+/Size 19
+/Root 1 0 R
+/Info 14 0 R
 >>
 startxref
-22163
+23361
 %%EOF

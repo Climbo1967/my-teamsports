@@ -3667,14 +3667,14 @@ export const posts = [
   },
   {
     slug: "volleyball-rotation-explained",
-    title: "Volleyball Rotation Explained (Beginner-Friendly, with Printable Sheet)",
+    title: "Volleyball Rotation Explained + Free Printable Rotation Sheet (PDF)",
     description:
-      "Volleyball rotation explained in plain English — which way you rotate, when you rotate, the six zones, and the overlap rule, with a free printable rotation sheet and lineup card.",
+      "Free printable volleyball rotation sheet (PDF) with all six rotations, plus volleyball rotation explained in plain English — which way you rotate, when, the six zones, and the overlap rule.",
     excerpt:
       "Which way, when, and why: the six zones, the overlap rule in plain words, and a printable sheet that keeps your lineup legal.",
     tag: "Volleyball",
     date: "2026-08-03",
-    updated: "2026-08-03",
+    updated: "2026-12-24",
     readingTime: "6 min read",
     keywords: ["volleyball rotation explained", "volleyball rotations for beginners", "volleyball rotation sheet printable", "how does volleyball rotation work", "volleyball overlap rule"],
     body: [
@@ -3946,14 +3946,14 @@ export const posts = [
   },
   {
     slug: "basketball-rotation-chart",
-    title: "Basketball Rotation Chart (Free Printable PDF)",
+    title: "Basketball Rotation & Substitution Chart (Free Printable PDF)",
     description:
-      "A free printable basketball rotation chart that makes equal playing time simple — split each quarter into two segments, mark who plays, and end minutes arguments.",
+      "A free printable basketball rotation and substitution chart that makes equal playing time simple — split each quarter into two segments, mark who subs in, and end minutes arguments.",
     excerpt:
       "Split each quarter in half, mark who plays each segment, and equal minutes becomes simple math instead of a halftime argument. Free printable.",
     tag: "Basketball",
     date: "2026-07-10",
-    updated: "2026-07-10",
+    updated: "2026-12-24",
     readingTime: "5 min read",
     keywords: ["basketball rotation chart", "basketball substitution chart", "equal playing time basketball", "youth basketball playing time"],
     body: [
@@ -3985,14 +3985,14 @@ export const posts = [
   },
   {
     slug: "basketball-practice-plan-template",
-    title: "Basketball Practice Plan: 75-Minute Template (Printable)",
+    title: "Basketball Practice Plan Template (Free Printable PDF)",
     description:
       "A free basketball practice plan template for youth coaches — a printable 75-minute session with ball handling, stations, defense, small-sided games, and free throws.",
     excerpt:
       "Every kid has a ball, no line longer than three deep, and 3v3 instead of standing around — a 75-minute plan you can run every week.",
     tag: "Basketball",
     date: "2026-07-10",
-    updated: "2026-07-10",
+    updated: "2026-12-24",
     readingTime: "5 min read",
     keywords: ["basketball practice plan", "youth basketball practice plan template", "basketball practice schedule", "basketball practice drills"],
     body: [
@@ -4417,14 +4417,14 @@ export const posts = [
   },
   {
     slug: "football-depth-chart-template",
-    title: "Football Depth Chart Template: Offense, Defense & Special Teams",
+    title: "Football Depth Chart Template (Free Printable PDF)",
     description:
       "Free editable football depth chart with first, second and third string for offense, defense and special teams. Download the PDF and fill it in for game day.",
     excerpt:
       "Your game-day map: who starts, who backs them up, and where players go when someone is out. Free printable for all three units.",
     tag: "Coaching",
     date: "2026-07-10",
-    updated: "2026-10-12",
+    updated: "2026-12-24",
     readingTime: "4 min read",
     keywords: ["football depth chart template", "football depth chart printable", "youth football depth chart", "football lineup template"],
     body: [

@@ -62,6 +62,10 @@ const faqs = (c) => [
     a: "Right on the team site. Parents pick their player and respond going / maybe / not going to upcoming events, and they can upload action shots straight from the bleachers — all without an account.",
   },
   {
+    q: "Is there a group chat for the team?",
+    a: "Yes. Every team has a Team Board, a group message board on the team page. The coach starts a thread — carpools, snacks, who's in — and parents reply right there with their name, behind the same passcode. There is no app to install, no accounts, and no private messages. The coach can lock a thread or remove a reply at any time.",
+  },
+  {
     q: "How does game film work?",
     a: "Paste a YouTube or Vimeo link into your team's Game Film section and the full video plays right on the site. It's free and unlimited, with no extra subscriptions for anyone.",
   },
