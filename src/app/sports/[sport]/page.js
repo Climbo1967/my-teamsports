@@ -278,7 +278,7 @@ export default async function SportPage({ params }) {
         </section>
       ) : null}
 
-      <CTASection />
+      <CTASection how />
       <SiteFooter />
     </div>
   );

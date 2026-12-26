@@ -67,7 +67,7 @@ export default function SportsIndexPage() {
         </div>
       </section>
 
-      <CTASection />
+      <CTASection how />
       <SiteFooter />
     </div>
   );

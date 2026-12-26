@@ -107,7 +107,10 @@ function SheetPitch({ post }) {
     <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mt-3 mb-8 px-5 py-4 rounded-2xl border border-white/10 bg-white/[0.03]">
       <p className="flex-1 min-w-[220px] m-0 text-base leading-snug text-slate-300">
         <strong className="text-white">{pitch.lead}</strong> {pitch.text}
-        <span className="block mt-1 text-xs text-slate-500">Free for 30 days &middot; No credit card to start &middot; Parents never pay</span>
+        <span className="block mt-1 text-xs text-slate-500">
+          Free for 30 days &middot; No credit card to start &middot; Parents never pay &middot;{" "}
+          <Link href="/#how" className="font-semibold text-green-400 underline underline-offset-2 hover:text-green-300">See how it works</Link>
+        </span>
       </p>
       <Link
         href="/signup?src=blog-sheet"
@@ -201,12 +204,18 @@ function ArticleCTA({ tag }) {
         assistant coach on one site parents open like an app. No app store, no group-text chaos. Setup
         takes five minutes, and {priceLine}.
       </p>
-      <Link
-        href="/signup?src=blog"
-        className="inline-block bg-[var(--color-accent-green)] text-white font-semibold px-7 py-3 rounded-xl hover:bg-green-500 transition-all duration-200 hover:-translate-y-0.5 shadow-lg shadow-green-500/25 no-underline"
-      >
-        Create your team now
-      </Link>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <Link
+          href="/signup?src=blog"
+          className="inline-block bg-[var(--color-accent-green)] text-white font-semibold px-7 py-3 rounded-xl hover:bg-green-500 transition-all duration-200 hover:-translate-y-0.5 shadow-lg shadow-green-500/25 no-underline"
+        >
+          Create your team now
+        </Link>
+        {/* For the coach who wants to know what this is before signing up. */}
+        <Link href="/#how" className="text-sm font-semibold text-green-400 underline underline-offset-4 hover:text-green-300">
+          See how it works
+        </Link>
+      </div>
       <p className="mt-3 text-xs text-slate-500">No credit card to start &middot; Parents never need accounts or apps</p>
     </aside>
   );
@@ -334,7 +343,7 @@ export default async function BlogPost({ params }) {
           <FaqSection faqs={post.faqs} />
         </div>
       </article>
-      <CTASection />
+      <CTASection how />
       <SiteFooter />
       <script
         type="application/ld+json"

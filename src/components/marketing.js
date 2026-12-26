@@ -79,7 +79,11 @@ export function SiteFooter() {
   );
 }
 
-export function CTASection() {
+// how: also show a "See how it works" link to the homepage's how-it-works
+// section. The search pages (blog posts, sport pages and their index pages)
+// pass it: every button on them went straight to the sign-up form, and a coach
+// who wants to know what this is first had only the logo to click.
+export function CTASection({ how = false }) {
   // Season price from lib/pricing.js. Every page that renders this is static
   // and sets revalidate = 3600 so the line rolls over on January 1.
   const price = pricingCopy();
@@ -97,6 +101,13 @@ export function CTASection() {
         >
           CREATE YOUR TEAM NOW
         </Link>
+        {how ? (
+          <p className="mt-5">
+            <Link href="/#how" className="text-sm font-semibold text-green-400 underline underline-offset-4 hover:text-green-300">
+              See how it works
+            </Link>
+          </p>
+        ) : null}
         <p className="mt-4 text-xs text-slate-500">No credit card. No app. No catch.</p>
       </div>
     </section>

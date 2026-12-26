@@ -60,7 +60,7 @@ export default function BlogIndex() {
           ))}
         </div>
       </section>
-      <CTASection />
+      <CTASection how />
       <SiteFooter />
     </div>
   );
