@@ -11,6 +11,7 @@ import AdminSupport from "./AdminSupport";
 import AdminAiUse from "./AdminAiUse";
 import AdminOutreach from "./AdminOutreach";
 import { coachIsPaying, outreachBody } from "@/lib/outreach";
+import { signupCounts } from "@/lib/adminSignups";
 
 export const metadata = { title: "Admin" };
 
@@ -54,6 +55,11 @@ export default async function AdminPage() {
   // RPC). Null until the admin_coach_activity migration is applied; the page
   // then shows a dash on the tile and the old sign-in date in the Coaches list.
   const { data: coachActivity } = await supabase.rpc("admin_coach_activity");
+
+  // Sign-ups today and in 7 days, for the line under the Coaches tile. Counted
+  // here, on the server, from the coach list above, so the page and the
+  // browser never disagree about what "now" is.
+  const signups = signupCounts(data.coaches, coachActivity || null, new Date());
 
   // Money collected through Stripe, in total and per team (admin-only RPC).
   // Null until the admin_payments migration is applied; the page then shows a
@@ -145,7 +151,7 @@ export default async function AdminPage() {
     <>
       {/* The three panels render inside the directory, under the summary
           tiles and above the Email Coaches card. */}
-      <AdminDirectory data={data} counters={counters || {}} emailMeta={emailMeta} emailLog={emailLog} openSupport={openSupport} outreachWaiting={(outreach || []).filter((o) => o.status === "pending").length} teamViews={teamViews || null} teamBoard={teamBoard || null} payments={payments || null} coachActivity={coachActivity || null}>
+      <AdminDirectory data={data} counters={counters || {}} emailMeta={emailMeta} emailLog={emailLog} openSupport={openSupport} outreachWaiting={(outreach || []).filter((o) => o.status === "pending").length} teamViews={teamViews || null} teamBoard={teamBoard || null} payments={payments || null} coachActivity={coachActivity || null} signups={signups}>
         {/* Targets of the section list beside the page. */}
         <div id="admin-funnel" className="scroll-mt-24">
           <AdminActivation data={data} />

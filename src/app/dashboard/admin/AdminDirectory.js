@@ -109,7 +109,7 @@ function PaidCell({ info, known }) {
 // coaches: { "<email>": { last, own, today } } }), or null when it could not be read.
 // "Active" is the latest of signing up, signing in, or opening the app while
 // signed in. today, d7 and last leave out the owner's own and test accounts.
-export default function AdminDirectory({ data, counters = {}, emailMeta = null, emailLog = [], openSupport = 0, outreachWaiting = 0, teamViews = null, teamBoard = null, payments = null, coachActivity = null, children = null }) {
+export default function AdminDirectory({ data, counters = {}, emailMeta = null, emailLog = [], openSupport = 0, outreachWaiting = 0, teamViews = null, teamBoard = null, payments = null, coachActivity = null, signups = null, children = null }) {
   const { totals, teams, coaches } = data;
   const [roleFilter, setRoleFilter] = useState("all");
   const [sportFilter, setSportFilter] = useState("all");
@@ -269,7 +269,10 @@ export default function AdminDirectory({ data, counters = {}, emailMeta = null, 
   const TEAMS = { to: "admin-teams", open: "mts-admin-teams-open" };
   const FUNNEL = { to: "admin-panels" };
   const summary = [
-    { label: "Coaches", value: totals.coaches, icon: "🧢", ...COACHES },
+    // The line under it: accounts made today (Central day) and in the last 7
+    // days, without the owner's own and test accounts (src/lib/adminSignups.js).
+    { label: "Coaches", value: totals.coaches, icon: "🧢", ...COACHES,
+      note: signups ? `${fmt(signups.today)} signed up today · ${fmt(signups.d7)} in 7 days` : null },
     // Coaches who signed up, signed in or opened the app today (Central day).
     // The owner's own and test accounts are not counted. The line under it
     // says how many in the last 7 days and when the latest one was in.
