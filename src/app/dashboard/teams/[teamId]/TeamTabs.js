@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 const TABS = [
   { slug: "", label: "Overview", icon: "🏟️" },
   { slug: "roster", label: "Roster", icon: "📋" },
+  { slug: "depth-chart", label: "Depth Chart", icon: "📊" },
   { slug: "schedule", label: "Schedule", icon: "📅" },
   { slug: "scorekeeper", label: "Scorekeeper", icon: "⚾" },
   { slug: "scouting", label: "Scouting", icon: "📈" },

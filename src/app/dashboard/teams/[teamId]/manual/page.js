@@ -4,6 +4,7 @@ import { audienceFor } from "@/lib/audience";
 const SECTIONS = [
   { id: "getting-started", label: "Getting started" },
   { id: "roster", label: "Roster" },
+  { id: "depth-chart", label: "Depth chart" },
   { id: "schedule", label: "Schedule, results & stats" },
   { id: "rsvps", label: "RSVPs" },
   { id: "scorekeeper", label: "The Scorekeeper (live scoring)" },
@@ -82,7 +83,7 @@ export default async function ManualPage({ params }) {
               <Step><strong>View public site</strong> (top-right of any team) opens exactly what {w.many} see.</Step>
             </ul>
             <p className="text-slate-400">
-              The tabs across the top of a team are: Overview, Roster, Schedule, Scorekeeper, Scouting, AI Coach, Playbook, Message Board, Coach&apos;s Notes, Photos, Game Film, Support, Manual, and Settings. Each one is covered below.
+              The tabs across the top of a team are: Overview, Roster, Depth Chart, Schedule, Scorekeeper, Scouting, AI Coach, Playbook, Message Board, Team Board, Coach&apos;s Notes, Photos, Game Film, Billing, Support, Manual, and Settings. Each one is covered below.
             </p>
           </Section>
 
@@ -93,6 +94,16 @@ export default async function ManualPage({ params }) {
               <Step>Edit or remove a player anytime &mdash; changes appear on the public site immediately.</Step>
               <Step>Use the <strong>↑ / ↓ arrows</strong> on each player to set the order they appear on your team site (otherwise they fall back to name order).</Step>
               <Step>The roster powers the Scorekeeper lineup, stats, and RSVP player picker, so keep it current.</Step>
+            </ul>
+          </Section>
+
+          <Section id="depth-chart" title="Depth chart">
+            <p>The Depth Chart tab is your map of who plays where: for each position, who starts and who backs them up. It fills in from your roster, so add your players first.</p>
+            <ul className="list-disc pl-5 space-y-1.5">
+              <Step><strong>Pick players:</strong> each position has three spots across. Choose a player for each one; a player can hold a spot at more than one position.</Step>
+              <Step><strong>Fit it to how you play:</strong> the chart starts with the standard positions for your sport (football has offense, defense and special teams; hockey has lines). Rename any position, remove the ones you don&apos;t use, and add your own with &quot;Add position&quot;.</Step>
+              <Step><strong>Nobody left out:</strong> under each group the chart lists the players who don&apos;t have a spot there yet.</Step>
+              <Step><strong>Print:</strong> one page for your clipboard. It saves as you go, and your other coaches see the same chart. Parents and players never see it.</Step>
             </ul>
           </Section>
 
