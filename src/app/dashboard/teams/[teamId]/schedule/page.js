@@ -1,6 +1,7 @@
 "use client";
 
 import { use, useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { STAT_KEYS } from "@/lib/constants";
 import { Input, Select, Label, Button, Card, EmptyState, ErrorText, Spinner, TextArea } from "@/components/ui";
@@ -8,6 +9,7 @@ import { queueScheduleAlert } from "@/lib/pushClient";
 import { confirmDialog } from "@/components/confirm";
 import { useAudience } from "@/components/Audience";
 import { opponentLabel, homeAwayTag, throughLabel, eventEndMs, eventTypeName } from "@/lib/eventLabel";
+import { normOpponent } from "@/lib/scouting";
 
 // Push slice 3: build the human-readable alert line for a schedule change.
 // Formatted on the client so times render in the coach's local timezone.
@@ -39,6 +41,8 @@ export default function SchedulePage({ params }) {
   const [players, setPlayers] = useState([]);
   const [rsvps, setRsvps] = useState([]);
   const [sport, setSport] = useState("other");
+  // Scouting reports by opponent, so a game can say one is ready (lib/scouting.js).
+  const [scouted, setScouted] = useState({});
   const [editing, setEditing] = useState(null);
   const [statsFor, setStatsFor] = useState(null); // event object
   const [error, setError] = useState(null);
@@ -47,21 +51,29 @@ export default function SchedulePage({ params }) {
   // Fetch only (no state writes) so the mount effect can apply the result in a
   // promise callback and drop a response that lands after unmount.
   const fetchData = useCallback(async () => {
-    const [{ data: eventRows, error: err }, { data: playerRows }, { data: rsvpRows }, { data: team }] = await Promise.all([
+    const [{ data: eventRows, error: err }, { data: playerRows }, { data: rsvpRows }, { data: team }, { data: reportRows }] = await Promise.all([
       supabase.from("events").select("*").eq("team_id", teamId).order("starts_at"),
       supabase.from("players").select("id, name, jersey_number").eq("team_id", teamId).order("name"),
       supabase.from("rsvps").select("event_id, player_id, status, note").eq("team_id", teamId),
       supabase.from("teams").select("sport").eq("id", teamId).single(),
+      // Newest first, so the latest report on an opponent is the one linked.
+      supabase.from("scouting_reports").select("id, opponent").eq("team_id", teamId).order("updated_at", { ascending: false }),
     ]);
-    return { eventRows, err, playerRows, rsvpRows, team, loadedAt: Date.now() };
+    return { eventRows, err, playerRows, rsvpRows, team, reportRows, loadedAt: Date.now() };
   }, [teamId]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const apply = useCallback(({ eventRows, err, playerRows, rsvpRows, team, loadedAt }) => {
+  const apply = useCallback(({ eventRows, err, playerRows, rsvpRows, team, reportRows, loadedAt }) => {
     if (err) setError(err.message);
     setEvents(eventRows || []);
     setPlayers(playerRows || []);
     setRsvps(rsvpRows || []);
     if (team) setSport(team.sport);
+    const byOpponent = {};
+    for (const r of reportRows || []) {
+      const k = normOpponent(r.opponent);
+      if (k && !byOpponent[k]) byOpponent[k] = r.id;
+    }
+    setScouted(byOpponent);
     // Upcoming/past split is taken as of each load, not re-read every render.
     setNow(loadedAt);
   }, []);
@@ -140,7 +152,8 @@ export default function SchedulePage({ params }) {
               <div className="space-y-3">
                 {upcoming.map((e) => (
                   <EventRow
-                    key={e.id} event={e} players={players}
+                    key={e.id} event={e} players={players} teamId={teamId}
+                    reportId={scouted[normOpponent(e.opponent)] || null}
                     rsvps={rsvps.filter((r) => r.event_id === e.id)}
                     onEdit={() => setEditing(e)} onDelete={() => remove(e)}
                   />
@@ -154,7 +167,8 @@ export default function SchedulePage({ params }) {
               <div className="space-y-3">
                 {past.map((e) => (
                   <EventRow
-                    key={e.id} event={e} past players={players}
+                    key={e.id} event={e} past players={players} teamId={teamId}
+                    reportId={scouted[normOpponent(e.opponent)] || null}
                     rsvps={[]}
                     onEdit={() => setEditing(e)} onDelete={() => remove(e)}
                     onStats={e.event_type === "game" ? () => setStatsFor(e) : null}
@@ -169,13 +183,17 @@ export default function SchedulePage({ params }) {
   );
 }
 
-function EventRow({ event, past, players, rsvps, onEdit, onDelete, onStats }) {
+function EventRow({ event, past, players, rsvps, onEdit, onDelete, onStats, teamId, reportId }) {
   const [showRsvps, setShowRsvps] = useState(false);
   const d = new Date(event.starts_at);
   const going = rsvps.filter((r) => r.status === "going");
   const maybe = rsvps.filter((r) => r.status === "maybe");
   const out = rsvps.filter((r) => r.status === "not_going");
   const playerName = (id) => players.find((p) => p.id === id)?.name || "Unknown";
+  // A game against a named opponent: open the scouting report on them, or
+  // (before the game) start one with the name already filled in.
+  const isGameVs = event.event_type === "game" && !!event.opponent;
+  const scoutBase = `/dashboard/teams/${teamId}/scouting`;
 
   return (
     <div className={`bg-white/[0.03] border border-white/[0.06] rounded-xl px-5 py-4 ${past ? "opacity-80" : ""}`}>
@@ -215,6 +233,12 @@ function EventRow({ event, past, players, rsvps, onEdit, onDelete, onStats }) {
           </span>
         )}
         <div className="flex gap-3 items-center">
+          {isGameVs && reportId && (
+            <Link href={`${scoutBase}/${reportId}`} className="text-xs text-purple-300 hover:underline font-semibold whitespace-nowrap">📈 Scouting report</Link>
+          )}
+          {isGameVs && !reportId && !past && (
+            <Link href={`${scoutBase}?opponent=${encodeURIComponent(event.opponent)}`} className="text-xs text-slate-400 hover:text-white hover:underline whitespace-nowrap">📈 Scout them</Link>
+          )}
           {onStats && <button onClick={onStats} className="text-xs text-[var(--color-accent-green)] hover:underline font-semibold">📊 Stats</button>}
           {!event.league_game_id && (
             <>

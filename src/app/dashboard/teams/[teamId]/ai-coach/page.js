@@ -155,6 +155,17 @@ export default function AiCoachPage({ params }) {
         </Link>
       </Card>
 
+      {/* GAME PLAN — the one tool that needs no stats, so it works on day one. */}
+      <Card className="border-purple-500/25 flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-[220px] flex-1">
+          <h3 className="font-bold">🎯 Game plan for your next opponent <span className="ml-2 text-[10px] uppercase tracking-wide bg-purple-500/15 text-purple-300 rounded px-1.5 py-0.5">New</span></h3>
+          <p className="text-slate-400 text-sm">Fill in a scouting report on a team you are about to play (about five minutes, no stats needed) and your assistant coach turns it into a game plan and a practice to get ready.</p>
+        </div>
+        <Link href={`/dashboard/teams/${teamId}/scouting`} className="inline-block bg-[var(--color-accent-blue)] text-white font-semibold text-sm px-5 py-2.5 rounded-lg hover:bg-blue-600 transition-all no-underline">
+          Open Scouting
+        </Link>
+      </Card>
+
       {/* COACH'S BRIEFING */}
       <section>
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">

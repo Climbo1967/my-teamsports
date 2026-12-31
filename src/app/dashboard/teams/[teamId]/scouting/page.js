@@ -1,243 +1,229 @@
 "use client";
 
-import { use, useCallback, useEffect, useMemo, useState } from "react";
+// The Scouting tab: one report per opponent, for every sport.
+//
+// Until 2026-12-31 this tab only held hit charts for baseball and softball
+// and told every other sport to change sport, while the page that brings the
+// most coaches in from search is the printable scouting report. A coach now
+// fills the same report in here, on a phone, and it stays for the rematch.
+// Baseball and softball keep their hit charts underneath.
+
+import { use, useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { SCOREKEEPER_SPORTS, HIT_TYPES } from "@/lib/constants";
-import { computeTendencies, tendencySentence, ZONE_LABEL, DEPTH_LABEL, pctText } from "@/lib/spray";
-import { recommendLineup, fmtAvg, MIN_PA } from "@/lib/lineup";
-import { BaseballField } from "@/components/field";
-import { Card, EmptyState, Spinner } from "@/components/ui";
-import { fetchAll } from "@/lib/supabase/fetchAll";
+import { SCOREKEEPER_SPORTS } from "@/lib/constants";
+import { Button, Card, ErrorText, Input, Label, Spinner } from "@/components/ui";
+import { confirmDialog } from "@/components/confirm";
+import { opponentLabel } from "@/lib/eventLabel";
+import { formFor, normOpponent, reportSummary, localDay, dayLabel } from "@/lib/scouting";
+import HitterTendencies from "./HitterTendencies";
 
 export default function ScoutingPage({ params }) {
   const { teamId } = use(params);
+  const router = useRouter();
   const supabase = createClient();
-  const [sport, setSport] = useState(null);
-  const [players, setPlayers] = useState([]);
-  const [atBats, setAtBats] = useState(null);
-  const [pitching, setPitching] = useState([]);
-  const [selected, setSelected] = useState(null);
+  const base = `/dashboard/teams/${teamId}/scouting`;
 
-  // Fetch only (no state writes) so the mount effect can apply the result in a
-  // promise callback and drop a response that lands after unmount.
+  const [team, setTeam] = useState(undefined);
+  const [reports, setReports] = useState(null);
+  const [games, setGames] = useState([]);        // upcoming games with an opponent
+  const [error, setError] = useState(null);
+  const [adding, setAdding] = useState(false);
+  const [name, setName] = useState("");
+  const [busy, setBusy] = useState(false);
+
   const fetchData = useCallback(async () => {
-    const [{ data: team }, { data: playerRows }, { data: abRows }, { data: plRows }] = await Promise.all([
-      supabase.from("teams").select("sport").eq("id", teamId).single(),
-      supabase.from("players").select("id, name, jersey_number").eq("team_id", teamId).order("sort_order").order("name"),
-      fetchAll(() => supabase.from("at_bats").select("player_id, result, hit_x, hit_y, hit_type").eq("team_id", teamId)),
-      fetchAll(() => supabase.from("pitching_lines").select("player_id, pitches, outs, strikeouts, walks, hits, runs").eq("team_id", teamId)),
+    const [{ data: t }, { data: rows, error: err }, { data: evs }] = await Promise.all([
+      supabase.from("teams").select("name, sport").eq("id", teamId).single(),
+      supabase.from("scouting_reports")
+        .select("id, opponent, sport, scouted_on, data, ai_plan_at, updated_at")
+        .eq("team_id", teamId).order("updated_at", { ascending: false }),
+      supabase.from("events")
+        .select("id, event_type, opponent, is_home, starts_at")
+        .eq("team_id", teamId).eq("event_type", "game").order("starts_at"),
     ]);
-    return { team, playerRows, abRows, plRows };
+    return { t, rows, err, evs, loadedAt: Date.now() };
   }, [teamId]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const apply = useCallback(({ team, playerRows, abRows, plRows }) => {
-    setSport(team?.sport || "other");
-    setPlayers(playerRows || []);
-    setAtBats(abRows || []);
-    setPitching(plRows || []);
-    setSelected((cur) => cur || (playerRows && playerRows[0]?.id) || null);
+  const apply = useCallback(({ t, rows, err, evs, loadedAt }) => {
+    setTeam(t || null);
+    if (err) setError("Scouting reports could not be loaded. Refresh the page to try again.");
+    setReports(rows || []);
+    setGames((evs || []).filter((e) => e.opponent && new Date(e.starts_at).getTime() >= loadedAt));
   }, []);
 
   const load = useCallback(async () => { apply(await fetchData()); }, [fetchData, apply]);
 
   useEffect(() => {
     let live = true;
-    fetchData().then((d) => { if (live) apply(d); });
+    fetchData().then((d) => {
+      if (!live) return;
+      apply(d);
+      // Arriving from "Scout them" on the Schedule tab: open the box with the
+      // opponent already typed. Nothing is created until the coach says so.
+      const want = new URLSearchParams(window.location.search).get("opponent");
+      if (want) { setName(want.slice(0, 80)); setAdding(true); }
+    });
     return () => { live = false; };
   }, [fetchData, apply]);
 
-  const byPlayer = useMemo(() => {
-    const m = {};
-    for (const a of atBats || []) {
-      if (!a.player_id) continue;
-      (m[a.player_id] = m[a.player_id] || []).push(a);
-    }
-    return m;
-  }, [atBats]);
-
-  const pitcherTotals = useMemo(() => {
-    const m = {};
-    for (const r of pitching || []) {
-      const t = (m[r.player_id] = m[r.player_id] || { pitches: 0, outs: 0, strikeouts: 0, walks: 0, hits: 0, runs: 0, games: 0 });
-      t.pitches += r.pitches || 0; t.outs += r.outs || 0; t.strikeouts += r.strikeouts || 0;
-      t.walks += r.walks || 0; t.hits += r.hits || 0; t.runs += r.runs || 0; t.games += 1;
-    }
-    return m;
-  }, [pitching]);
-
-  if (sport === null || atBats === null) return <Spinner />;
-
-  if (!SCOREKEEPER_SPORTS.includes(sport)) {
-    return <EmptyState icon="📈" text="Scouting tendencies are built from baseball/softball live scoring. Set your team's sport in Settings to use it." />;
-  }
-  if (players.length === 0) {
-    return <EmptyState icon="📋" text="Add players on the Roster tab, then score a game to start building tendencies." />;
+  async function create(opponent, from = null) {
+    const clean = String(opponent || "").trim().slice(0, 80);
+    if (!clean) { setError("Type the opponent's name first."); return; }
+    setBusy(true); setError(null);
+    const { data, error: err } = await supabase.from("scouting_reports")
+      .insert({
+        team_id: teamId,
+        opponent: clean,
+        sport: team?.sport || null,
+        scouted_on: localDay(),
+        data: from?.data || {},
+      })
+      .select("id").single();
+    setBusy(false);
+    if (err || !data) { setError("That report could not be started. Try again."); return; }
+    router.push(`${base}/${data.id}`);
   }
 
-  const player = players.find((p) => p.id === selected) || players[0];
-  const t = computeTendencies(byPlayer[player.id] || []);
+  async function remove(r) {
+    const ok = await confirmDialog({
+      title: "Delete this scouting report?",
+      message: `Your report on ${r.opponent} will be gone for good, along with its AI game plan.`,
+      confirmLabel: "Delete report",
+      danger: true,
+    });
+    if (!ok) return;
+    const { error: err } = await supabase.from("scouting_reports").delete().eq("id", r.id);
+    if (err) setError("That report could not be deleted. Try again.");
+    load();
+  }
+
+  if (team === undefined || reports === null) return <Spinner />;
+
+  const sport = team?.sport || "other";
+  const form = formFor(sport);
+  const byOpponent = new Map();
+  for (const r of reports) {
+    const k = normOpponent(r.opponent);
+    if (k && !byOpponent.has(k)) byOpponent.set(k, r); // newest first
+  }
+  // The next game against each opponent, soonest first.
+  const nextGame = new Map();
+  for (const g of games) {
+    const k = normOpponent(g.opponent);
+    if (k && !nextGame.has(k)) nextGame.set(k, g);
+  }
+  const comingUp = [...nextGame.entries()].slice(0, 6);
+  const gameDay = (g) => new Date(g.starts_at).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 
   return (
     <div>
-      <h2 className="text-xl font-bold mb-1">📈 Scouting</h2>
-      <p className="text-slate-400 text-sm mb-5">Where each batter tends to hit — built automatically from games you score live.</p>
-
-      {/* Batter picker */}
-      <div className="flex flex-wrap gap-2 mb-6">
-        {players.map((p) => {
-          const n = (byPlayer[p.id] || []).filter((a) => a.hit_x != null).length;
-          const active = p.id === player.id;
-          return (
-            <button key={p.id} onClick={() => setSelected(p.id)}
-              className={`px-3 py-2 rounded-lg text-sm border transition-colors ${active ? "bg-[var(--color-accent-blue)] border-[var(--color-accent-blue)] text-white" : "bg-white/[0.05] border-white/10 text-slate-300 hover:border-white/25"}`}>
-              {p.jersey_number ? `#${p.jersey_number} ` : ""}{p.name}
-              <span className={`ml-1.5 text-xs ${active ? "text-white/70" : "text-slate-500"}`}>{n}</span>
-            </button>
-          );
-        })}
+      <div className="flex flex-wrap items-start justify-between gap-3 mb-5">
+        <div className="min-w-[220px] flex-1">
+          <h2 className="text-xl font-bold mb-1">📈 Scouting reports</h2>
+          <p className="text-slate-400 text-sm max-w-2xl">
+            One report per opponent. Fill it in on your phone from {form.watch}, open it again before the rematch, and print it on one page for the bench.
+          </p>
+        </div>
+        {!adding && <Button variant="green" onClick={() => { setAdding(true); setError(null); }}>+ New report</Button>}
       </div>
 
-      {t.n === 0 ? (
-        <EmptyState icon="⚾" text={`No tracked hit locations for ${player.name} yet. Score a game on the Scorekeeper tab and tap where each ball goes.`} />
-      ) : (
-        <div className="grid md:grid-cols-2 gap-6">
-          <Card className="border-white/10">
-            <BaseballField points={t.points} />
-            <div className="flex items-center justify-center gap-5 mt-3 text-xs text-slate-400">
-              <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-[var(--color-accent-green)]" /> Hit</span>
-              <span className="flex items-center gap-1.5"><span className="w-3 h-3 rounded-full bg-slate-400" /> Out / in play</span>
+      <ErrorText>{error}</ErrorText>
+
+      {adding && (
+        <Card className="border-green-500/25 mb-6">
+          <form
+            onSubmit={(e) => { e.preventDefault(); create(name); }}
+            className="flex flex-wrap items-end gap-3"
+          >
+            <div className="flex-1 min-w-[220px]">
+              <Label>Who are you scouting?</Label>
+              <Input
+                id="scout-opponent" autoFocus value={name} maxLength={80}
+                onChange={(e) => setName(e.target.value)} placeholder="Opponent's name"
+                list="scout-opponents"
+              />
+              <datalist id="scout-opponents">
+                {comingUp.map(([k, g]) => <option key={k} value={g.opponent} />)}
+              </datalist>
             </div>
-          </Card>
+            <Button variant="green" type="submit" disabled={busy}>{busy ? "Starting..." : "Start report"}</Button>
+            <Button variant="ghost" type="button" onClick={() => { setAdding(false); setName(""); }}>Cancel</Button>
+          </form>
+        </Card>
+      )}
 
-          <div>
-            <Card className="border-[var(--color-accent-blue)]/25 mb-4">
-              <p className="text-xs uppercase tracking-widest text-[var(--color-accent-blue)] mb-1">Read</p>
-              <p className="text-lg font-semibold text-white mb-1">{tendencySentence(t)}</p>
-              {t.n >= 4 && (
-                <p className="text-sm text-slate-400">Mostly to {DEPTH_LABEL[t.depth.zone]} ({pctText(t.depth.pct)}) · {pctText(t.hitRate)} go for hits.</p>
-              )}
-            </Card>
-
-            <p className="text-xs uppercase tracking-widest text-slate-500 mb-2">Spray distribution</p>
-            <div className="space-y-2 mb-5">
-              {t.horizontal.map((z) => (
-                <div key={z.zone} className="flex items-center gap-3">
-                  <span className="w-28 text-sm text-slate-300 capitalize">{ZONE_LABEL[z.zone]}</span>
-                  <div className="flex-1 h-3 rounded-full bg-white/[0.06] overflow-hidden">
-                    <div className={`h-full rounded-full ${z.zone === t.primary.zone ? "bg-[var(--color-accent-blue)]" : "bg-white/25"}`} style={{ width: `${Math.round(z.pct * 100)}%` }} />
-                  </div>
-                  <span className="w-14 text-right text-sm font-semibold text-white">{pctText(z.pct)}</span>
-                </div>
-              ))}
-            </div>
-
-            {Object.keys(t.types).length > 0 && (
-              <>
-                <p className="text-xs uppercase tracking-widest text-slate-500 mb-2">Contact type</p>
-                <div className="flex flex-wrap gap-2">
-                  {HIT_TYPES.filter((h) => t.types[h.key]).map((h) => (
-                    <span key={h.key} className="px-3 py-1.5 rounded-lg bg-white/[0.05] border border-white/10 text-xs text-slate-300">
-                      {h.label}: <span className="text-white font-semibold">{t.types[h.key]}</span>
-                    </span>
-                  ))}
-                </div>
-              </>
-            )}
-
-            <p className="text-xs text-slate-500 mt-5">Based on {t.n} tracked {t.n === 1 ? "ball" : "balls"} in play.</p>
+      {comingUp.length > 0 && (
+        <div className="mb-6" id="scout-coming-up">
+          <p className="text-xs uppercase tracking-widest text-slate-500 mb-2">Coming up on your schedule</p>
+          <div className="flex flex-wrap gap-2">
+            {comingUp.map(([k, g]) => {
+              const r = byOpponent.get(k);
+              return r ? (
+                <Link key={k} href={`${base}/${r.id}`}
+                  className="px-3 py-2 rounded-lg text-sm border bg-green-500/10 border-green-500/30 text-green-300 hover:border-green-400/60 no-underline">
+                  {opponentLabel(g)} · {gameDay(g)} <span className="font-semibold">· Report ready →</span>
+                </Link>
+              ) : (
+                <button key={k} type="button" disabled={busy} onClick={() => create(g.opponent)}
+                  className="px-3 py-2 rounded-lg text-sm border bg-white/[0.05] border-white/10 text-slate-300 hover:border-white/25">
+                  {opponentLabel(g)} · {gameDay(g)} <span className="font-semibold text-[var(--color-accent-blue)]">· Scout them →</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       )}
 
-      <RecommendedOrder players={players} byPlayer={byPlayer} />
+      {reports.length === 0 ? (
+        <div className="bg-white/[0.02] border border-dashed border-white/[0.08] rounded-2xl p-8 md:p-10" id="scout-empty">
+          <div className="text-4xl mb-3">📈</div>
+          <p className="text-white font-semibold mb-2">No scouting reports yet.</p>
+          <p className="text-slate-400 text-sm max-w-xl mb-4">
+            Watch your next opponent for one game and fill this in as you go: their key players and how you handle each one, what they run, what they can&apos;t handle, and three keys for your team. It takes about five minutes and needs no stats.
+          </p>
+          <ul className="text-slate-400 text-sm space-y-1.5 mb-5 list-disc pl-5 max-w-xl">
+            <li>Saved with your team, so it is there when you play them again.</li>
+            <li>Prints on one page for the bench.</li>
+            <li>Your other coaches can open and add to it.</li>
+            <li>The AI Coach turns it into a game plan and a practice plan.</li>
+          </ul>
+          {!adding && <Button variant="green" onClick={() => setAdding(true)}>Start your first report</Button>}
+        </div>
+      ) : (
+        <div className="space-y-3" id="scout-list">
+          {reports.map((r) => {
+            const g = nextGame.get(normOpponent(r.opponent));
+            return (
+              <div key={r.id} className="bg-white/[0.03] border border-white/[0.06] rounded-xl px-5 py-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Link href={`${base}/${r.id}`} className="flex-1 min-w-[200px] no-underline">
+                  <p className="font-semibold text-white">
+                    {r.opponent}
+                    {r.ai_plan_at && <span className="ml-2 text-[10px] uppercase tracking-wide bg-purple-500/15 text-purple-300 rounded px-1.5 py-0.5 align-middle">Game plan</span>}
+                  </p>
+                  <p className="text-sm text-slate-400">
+                    {r.scouted_on ? `Scouted ${dayLabel(r.scouted_on)} · ` : ""}{reportSummary(r.data, r.sport || sport)}
+                  </p>
+                  {g && <p className="text-xs text-green-400 mt-0.5">You play them {gameDay(g)}</p>}
+                </Link>
+                <div className="flex flex-wrap gap-3 items-center text-xs">
+                  <Link href={`${base}/${r.id}`} className="text-[var(--color-accent-blue)] hover:underline font-semibold">Open</Link>
+                  <a href={`${base}/${r.id}/print`} target="_blank" rel="noreferrer" className="text-slate-300 hover:underline">Print</a>
+                  <button type="button" disabled={busy} onClick={() => create(r.opponent, r)} className="text-slate-300 hover:underline" title="Start a new report on this opponent from a copy of this one">Scout again</button>
+                  <button type="button" onClick={() => remove(r)} className="text-red-400 hover:underline">Delete</button>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
 
-      <PitchingSection players={players} totals={pitcherTotals} />
-    </div>
-  );
-}
-
-function RecommendedOrder({ players, byPlayer }) {
-  const ranked = recommendLineup(players, byPlayer);
-  const withData = ranked.filter((r) => r.hasData);
-  if (withData.length === 0) return null;
-
-  return (
-    <div className="mt-10">
-      <h3 className="text-sm font-semibold uppercase tracking-widest text-slate-500 mb-1">🧠 Recommended batting order</h3>
-      <p className="text-xs text-slate-500 mb-3">Weighted toward getting on base — your best on-base hitters bat first. A suggestion, not a rule.</p>
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="text-left text-slate-400">
-              <th className="py-2 pr-4 font-medium">#</th>
-              <th className="py-2 pr-4 font-medium">Batter</th>
-              <th className="py-2 px-2 text-center font-medium" title="Plate appearances">PA</th>
-              <th className="py-2 px-2 text-center font-medium" title="Batting average">AVG</th>
-              <th className="py-2 px-2 text-center font-medium" title="On-base %">OBP</th>
-              <th className="py-2 px-2 text-center font-medium" title="On-base plus slugging">OPS</th>
-            </tr>
-          </thead>
-          <tbody>
-            {withData.map((r, i) => (
-              <tr key={r.player.id} className="border-t border-white/[0.05]">
-                <td className="py-2 pr-4 font-bold text-[var(--color-accent-blue)]">{i + 1}</td>
-                <td className="py-2 pr-4 text-white whitespace-nowrap">{r.player.jersey_number ? <span className="text-slate-500">#{r.player.jersey_number} </span> : ""}{r.player.name}</td>
-                <td className="py-2 px-2 text-center text-slate-300">{r.o.pa}</td>
-                <td className="py-2 px-2 text-center text-slate-300">{fmtAvg(r.o.avg)}</td>
-                <td className="py-2 px-2 text-center text-white font-semibold">{fmtAvg(r.o.obp)}</td>
-                <td className="py-2 px-2 text-center text-slate-300">{fmtAvg(r.o.ops)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="text-xs text-slate-500 mt-2">Only batters with at least {MIN_PA} plate appearances are ranked. Score live games to sharpen it.</p>
-    </div>
-  );
-}
-
-function PitchingSection({ players, totals }) {
-  const rows = players
-    .map((p) => ({ p, t: totals[p.id] }))
-    .filter((r) => r.t)
-    .sort((a, b) => b.t.pitches - a.t.pitches);
-  if (rows.length === 0) return null;
-
-  const ip = (outs) => `${Math.floor(outs / 3)}.${outs % 3}`;
-  return (
-    <div className="mt-10">
-      <h3 className="text-sm font-semibold uppercase tracking-widest text-slate-500 mb-3">⚾ Pitching — season totals</h3>
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="text-left text-slate-400">
-              <th className="py-2 pr-4 font-medium">Pitcher</th>
-              <th className="py-2 px-2 text-center font-medium" title="Games">G</th>
-              <th className="py-2 px-2 text-center font-medium" title="Pitches">P</th>
-              <th className="py-2 px-2 text-center font-medium" title="Innings pitched">IP</th>
-              <th className="py-2 px-2 text-center font-medium" title="Strikeouts">K</th>
-              <th className="py-2 px-2 text-center font-medium" title="Walks">BB</th>
-              <th className="py-2 px-2 text-center font-medium" title="Hits allowed">H</th>
-              <th className="py-2 px-2 text-center font-medium" title="Runs allowed">R</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(({ p, t }) => (
-              <tr key={p.id} className="border-t border-white/[0.05]">
-                <td className="py-2 pr-4 text-white whitespace-nowrap">{p.jersey_number ? <span className="text-slate-500">#{p.jersey_number} </span> : ""}{p.name}</td>
-                <td className="py-2 px-2 text-center text-slate-300">{t.games}</td>
-                <td className="py-2 px-2 text-center text-white font-semibold">{t.pitches}</td>
-                <td className="py-2 px-2 text-center text-slate-300">{ip(t.outs)}</td>
-                <td className="py-2 px-2 text-center text-slate-300">{t.strikeouts}</td>
-                <td className="py-2 px-2 text-center text-slate-300">{t.walks}</td>
-                <td className="py-2 px-2 text-center text-slate-300">{t.hits}</td>
-                <td className="py-2 px-2 text-center text-slate-300">{t.runs}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="text-xs text-slate-500 mt-2">Pitch counts are tracked live while your team is on defense. Use them to manage rest and pitch-count limits.</p>
+      {SCOREKEEPER_SPORTS.includes(sport) && (
+        <div className="mt-12 pt-8 border-t border-white/10">
+          <HitterTendencies teamId={teamId} />
+        </div>
+      )}
     </div>
   );
 }

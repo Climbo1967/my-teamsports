@@ -1,7 +1,7 @@
 // PURE: turns AI Coach use-log rows into the numbers the admin page shows.
 // No server or browser imports, so it can be tested on its own.
 
-export const AI_TOOL_KINDS = ["briefing", "practice", "lineup", "chat"];
+export const AI_TOOL_KINDS = ["briefing", "practice", "lineup", "chat", "game_plan"];
 export const AI_VIEW_KINDS = ["hub_view", "locked_view"];
 export const AI_USE_KINDS = [...AI_TOOL_KINDS, ...AI_VIEW_KINDS];
 
@@ -10,6 +10,7 @@ export const AI_TOOL_LABELS = {
   practice: "Practice planner",
   lineup: "Lineup advisor",
   chat: "Coach chat",
+  game_plan: "Game plan (from a scouting report)",
 };
 
 const DAY_MS = 86_400_000;
@@ -71,7 +72,7 @@ export function summarizeAiUse(events = [], teams = [], coaches = [], now = new 
         teamId: r.team_id,
         name: r.team.name || "(unnamed team)",
         coachEmail: coachById.get(r.team.coach_id)?.email || "",
-        briefing: 0, practice: 0, lineup: 0, chat: 0,
+        briefing: 0, practice: 0, lineup: 0, chat: 0, game_plan: 0,
         lastOpenedAt: null, lastLockedAt: null, lastUseAt: null, lastAt: 0,
       };
       byTeamMap.set(r.team_id, t);

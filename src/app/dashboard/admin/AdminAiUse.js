@@ -87,6 +87,7 @@ export default function AdminAiUse({ summary, truncated = false }) {
                 <th className="py-3 px-4 text-slate-400 font-medium">Practice</th>
                 <th className="py-3 px-4 text-slate-400 font-medium">Lineup</th>
                 <th className="py-3 px-4 text-slate-400 font-medium">Chat</th>
+                <th className="py-3 px-4 text-slate-400 font-medium whitespace-nowrap">Game plan</th>
                 <th className="py-3 px-4 text-slate-400 font-medium whitespace-nowrap">Last use</th>
               </tr>
             </thead>
@@ -103,6 +104,7 @@ export default function AdminAiUse({ summary, truncated = false }) {
                   <td className="py-2.5 px-4 text-slate-300">{t.practice}</td>
                   <td className="py-2.5 px-4 text-slate-300">{t.lineup}</td>
                   <td className="py-2.5 px-4 text-slate-300">{t.chat}</td>
+                  <td className="py-2.5 px-4 text-slate-300">{t.game_plan}</td>
                   <td className="py-2.5 px-4 text-slate-400 whitespace-nowrap">{when(t.lastUseAt)}</td>
                 </tr>
               ))}

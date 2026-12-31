@@ -142,21 +142,29 @@ export default async function ManualPage({ params }) {
           </Section>
 
           <Section id="scouting" title="Scouting & insights">
-            <p>The Scouting tab turns the data you capture while scoring into coaching insights. It is most powerful for baseball and softball.</p>
+            <p>The Scouting tab is where you keep a <strong>scouting report on each opponent</strong>, for every sport. Fill it in on your phone while you watch them play; it saves as you type.</p>
+            <ul className="list-disc pl-5 space-y-1.5">
+              <Step><strong>Start a report</strong> with &quot;New report&quot; and the opponent&apos;s name, or tap &quot;Scout them&quot; next to a game on the Schedule tab.</Step>
+              <Step><strong>What it asks</strong> fits your sport: their key players and how you handle each one, what they run on offense and defense, a list of tendencies to tap, three keys to the game, and (for most sports) a board to draw what they run.</Step>
+              <Step><strong>It stays with your team.</strong> When that opponent is on your schedule again, the game shows a &quot;Scouting report&quot; link. &quot;Scout again&quot; starts a fresh report from a copy of the last one.</Step>
+              <Step><strong>Print</strong> puts it on one page for the bench. Your other coaches can open and add to it. Parents and players never see it.</Step>
+              <Step><strong>AI game plan</strong> (with the AI Assistant Coach) reads the report and writes keys to the game, how to handle each of their players, and a 60-minute practice to get ready. It needs no stats, so it works before your first game.</Step>
+            </ul>
+            <p>For baseball and softball the same tab also turns the games you score live into insights about <strong>your own hitters</strong>:</p>
             <ul className="list-disc pl-5 space-y-1.5">
               <Step><strong>Spray charts</strong> show where each batter hits the ball, with a plain-English read of their tendencies once you have enough at-bats.</Step>
               <Step><strong>Pitching</strong> shows season lines per pitcher (innings, strikeouts, walks, hits, runs).</Step>
               <Step><strong>Recommended batting order</strong> suggests a lineup based on on-base and slugging numbers &mdash; a starting point you can adjust.</Step>
             </ul>
-            <p className="text-slate-400">Want the same thinking in plain English, plus a lineup and a practice plan? See the AI Assistant Coach below.</p>
           </Section>
 
           <Section id="ai-coach" title="AI Assistant Coach">
             <p>
-              An assistant coach that actually knows your team. It reads your real roster, record, recent results, and player stats, then gives you three tools. Everything it produces is a starting point &mdash; use your own coaching judgment.
+              An assistant coach that actually knows your team. It reads your real roster, record, recent results, and player stats, and the scouting reports you fill in. Everything it produces is a starting point &mdash; use your own coaching judgment.
             </p>
             <ul className="list-disc pl-5 space-y-1.5">
               <Step><strong>Coach&apos;s Briefing</strong> (any sport) &mdash; one tap gives you a snapshot of the season, what&apos;s working, what to work on, players to watch, and a focus for your next practice.</Step>
+              <Step><strong>Game Plan</strong> (any sport) &mdash; open a scouting report on the Scouting tab and tap &quot;Build game plan&quot;. It works from what you wrote about the opponent, so you can use it before you have any games or stats of your own.</Step>
               <Step><strong>Lineup Advisor</strong> (baseball &amp; softball) &mdash; builds a batting order from your real at-bats, with each player&apos;s AVG / OBP / SLG / OPS and the reasoning behind the order.</Step>
               <Step><strong>Coach Chat</strong> (any sport) &mdash; a conversation, not a one-shot: ask follow-ups (&quot;who needs more touches?&quot;, &quot;draft a message to{" "}{w.many}&quot;) and it answers from this team&apos;s real data. Private to you, and you can clear it anytime.</Step>
               <Step><strong>Practice Planner</strong> (any sport) &mdash; pick a length (45 / 60 / 75 / 90 minutes) and a focus, and it lays out a timed practice from warm-up to cool-down that you can print or save as a PDF.</Step>

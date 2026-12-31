@@ -9,8 +9,9 @@
 //
 // Every claim here is something the app does for every sport: roster, schedule
 // with RSVPs, live score, stats entered once with totals worked out, the
-// Coach's Playbook (draw, save, print), and the AI assistant coach (the Coach
-// add-on) writing practice plans. Keep it that
+// Coach's Playbook (draw, save, print), a scouting report per opponent (the
+// Scouting tab), and the AI assistant coach (the Coach
+// add-on) writing practice plans and game plans. Keep it that
 // way: do not promise a feature that only one sport has.
 
 const SPORTS = new Set(["Soccer", "Basketball", "Flag Football", "Football", "Baseball", "Softball", "Volleyball", "Hockey"]);
@@ -20,7 +21,8 @@ const KINDS = [
   ["tryout", /tryout/],
   ["practice", /practice-(plan|script)|drills/],
   ["stats", /stat-sheet|score-sheet/],
-  ["plan", /scouting-report|game-plan/],
+  ["scout", /scouting-report/],
+  ["plan", /game-plan/],
   ["plays", /wristband|play-sheet/],
   ["lineup", /lineup|depth-chart|rotation|roster|line-chart|shift-chart|formation|substitution|positions/],
 ];
@@ -48,6 +50,11 @@ export function sheetPitch(slug, tag) {
       return {
         lead: "Rather not add it up by hand?",
         text: "Keep score on your phone, enter the stats once, and the season totals add themselves up on your team's own site. Parents follow along with one link.",
+      };
+    case "scout":
+      return {
+        lead: "Rather fill it in on your phone?",
+        text: "The same scouting report is in the app: one per opponent, saved with your team for the rematch and printed on one page. The AI assistant coach (the Coach add-on) turns it into a game plan.",
       };
     case "plays":
       return {

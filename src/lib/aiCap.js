@@ -19,6 +19,7 @@ export const AI_MONTHLY_CAPS = {
   briefing: 100,
   practice: 100,
   lineup: 100,
+  game_plan: 100,
 };
 
 const TOOL_NAMES = {
@@ -26,6 +27,7 @@ const TOOL_NAMES = {
   briefing: "Coach's briefing",
   practice: "practice planner",
   lineup: "lineup advisor",
+  game_plan: "game plan",
 };
 
 export function monthStart(now = new Date()) {
