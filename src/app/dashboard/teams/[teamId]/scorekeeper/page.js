@@ -14,6 +14,7 @@ import QuickAddPlayer from "@/components/QuickAddPlayer";
 import { QuickGameCard, ShareTeamCard, formatGameWhen } from "../FirstSession";
 import { fetchAll } from "@/lib/supabase/fetchAll";
 import { opponentLabel } from "@/lib/eventLabel";
+import ScoreNav from "./ScoreNav";
 
 async function fetchScorekeeper(supabase, teamId) {
   const [{ data: team }, { data: eventRows }, { data: playerRows }] = await Promise.all([
@@ -109,6 +110,8 @@ export default function ScorekeeperPage({ params }) {
 
   return (
     <div>
+      {/* Basketball has a second view here: the shot chart. */}
+      {sport === "basketball" && <ScoreNav teamId={teamId} current="score" />}
       <h2 className="text-xl font-bold mb-1">⚾ Live Scorekeeper</h2>
       <p className="text-slate-400 text-sm mb-6">Pick a game to score. Stats roll into each player&apos;s season totals automatically, and the score goes live on your team page.</p>
       <ErrorText>{error}</ErrorText>

@@ -4442,7 +4442,7 @@ export const posts = [
     "excerpt": "Four shot charts in one printable — zone, game, quarter, and practice shooting — so by halftime you know which shots to stop taking and by next week which ones to fix.",
     "tag": "Basketball",
     "date": "2026-08-24",
-    "updated": "2026-09-22",
+    "updated": "2026-12-31",
     "readingTime": "6 min read",
     "keywords": [
       "basketball shot chart template",
@@ -4575,6 +4575,9 @@ export const posts = [
       },
       {
         "p": "The chart covers where — My-Team Sports covers everything else. The live basketball scoreboard tracks the score from your phone while parents follow along on the team site, the Coach's Playbook draws the sets that get the ball to zones 1, 2, 8 and 9, and the AI assistant coach turns what the chart told you into a practice plan. Print the chart, clip it to the bench, done."
+      },
+      {
+        "p": "Or skip the pen. The same shot chart is in the app for basketball teams: whoever has the phone taps the court where each shot was taken, then Made or Missed, and the shooter's number if they caught it. The same 12 zones add themselves up, by quarter and by player, every game goes into a season chart, and the page prints with the marks and the zone table on it."
       }
     ],
     "related": [

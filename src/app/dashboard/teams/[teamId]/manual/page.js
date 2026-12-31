@@ -148,6 +148,14 @@ export default async function ManualPage({ params }) {
               <Step>Tap the scoring buttons (for example +2 / +3 in basketball, Goal in soccer, TD in football). You&apos;re asked to credit a player only when it earns a season stat &mdash; basketball prompts on every basket, football / flag only on a touchdown (a field goal, extra point, or 2-point play just adds the points).</Step>
               <Step>Use Undo for mistakes, adjust the clock or period if needed, and End game to finalize.</Step>
             </ul>
+            <p className="font-semibold text-white">Basketball shot chart:</p>
+            <ul className="list-disc pl-5 space-y-1.5">
+              <Step>Basketball teams have a second view on the Scorekeeper tab, <strong>Shot chart</strong>. Start a chart from a game on your schedule, or type a name for it.</Step>
+              <Step>Pick the quarter, then for every shot tap the spot on the court and tap <strong>Made</strong> or <strong>Missed</strong>. Tapping the shooter&apos;s number first is optional. A circle is a make, an X is a miss.</Step>
+              <Step>The 12 zones add themselves up (makes, shots and percent), with totals for the paint, mid-range and threes, by quarter and by shooter. &quot;Zones&quot; shows the numbers on the court instead of the marks.</Step>
+              <Step>Tap a mark to change it or delete it; &quot;Undo last shot&quot; takes back the newest one. It saves as you go and prints on one page.</Step>
+              <Step>Every charted game adds to the season chart on the same page. Only you and your coaches see shot charts.</Step>
+            </ul>
             <p className="text-slate-400">
               Only one game shows as live on your public page at a time &mdash; if you start a second while one is still going, you&apos;ll be warned that the new one takes over the banner. (The Scorekeeper isn&apos;t available for the &quot;Other&quot; sport.)
             </p>

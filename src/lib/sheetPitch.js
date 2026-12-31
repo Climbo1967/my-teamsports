@@ -12,7 +12,9 @@
 // Coach's Playbook (draw, save, print), a scouting report per opponent (the
 // Scouting tab), a depth chart and a rotation plan (the Depth Chart tab), and the AI assistant coach (the Coach
 // add-on) writing practice plans and game plans. Keep it that
-// way: do not promise a feature that only one sport has.
+// way: do not promise a feature that only one sport has. The one exception is
+// the shot chart line, which only ever shows on the basketball shot chart
+// post, and the shot chart is a basketball feature.
 
 const SPORTS = new Set(["Soccer", "Basketball", "Flag Football", "Football", "Baseball", "Softball", "Volleyball", "Hockey"]);
 
@@ -20,6 +22,7 @@ const SPORTS = new Set(["Soccer", "Basketball", "Flag Football", "Football", "Ba
 const KINDS = [
   ["tryout", /tryout/],
   ["practice", /practice-(plan|script)|drills/],
+  ["shot", /shot-chart/],
   ["stats", /stat-sheet|score-sheet/],
   ["scout", /scouting-report/],
   ["plan", /game-plan/],
@@ -52,6 +55,11 @@ export function sheetPitch(slug, tag) {
       return {
         lead: "Rather not add it up by hand?",
         text: "Keep score on your phone, enter the stats once, and the season totals add themselves up on your team's own site. Parents follow along with one link.",
+      };
+    case "shot":
+      return {
+        lead: "Rather tap it than tally it?",
+        text: "The same shot chart is in the app: tap the court for each shot, made or missed, and the 12 zones add themselves up by quarter and by player. Every game adds to a season chart, and it prints on one page.",
       };
     case "scout":
       return {
