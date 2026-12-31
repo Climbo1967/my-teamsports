@@ -91,9 +91,11 @@ export default function PlaybookPage({ params, searchParams }) {
     }
   }
 
-  function openPrint(playId) {
+  // layout: "sheet" (numbered play sheet) or "wristband" (cards cut to size);
+  // without it, one play per page as before (lib/playbookPrint.js).
+  function openPrint(playId, layout) {
     const base = `/dashboard/teams/${teamId}/playbook/print`;
-    window.open(playId ? `${base}?id=${playId}` : base, "_blank");
+    window.open(playId ? `${base}?id=${playId}` : layout ? `${base}?layout=${layout}` : base, "_blank");
   }
 
   if (sport === null || plays === null) return <Spinner />;
@@ -129,10 +131,14 @@ export default function PlaybookPage({ params, searchParams }) {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <p className="text-slate-400 text-sm max-w-xl">Draw up plays on the coach&apos;s board, save them to your playbook, and print them for practice or the sideline.</p>
-        <div className="flex gap-2">
+        <p className="text-slate-400 text-sm max-w-xl">Draw up plays on the coach&apos;s board, save them to your playbook, and print them for practice or the sideline: one play per page, a numbered play sheet, or wristband cards cut to size.</p>
+        <div className="flex flex-wrap gap-2 justify-end">
           {plays.length > 0 && (
-            <Button variant="ghost" onClick={() => openPrint(null)}>🖨 Print playbook</Button>
+            <>
+              <Button variant="ghost" onClick={() => openPrint(null)}>🖨 Print playbook</Button>
+              <Button variant="ghost" onClick={() => openPrint(null, "sheet")}>📄 Play sheet</Button>
+              <Button variant="ghost" onClick={() => openPrint(null, "wristband")}>⌚ Wristband cards</Button>
+            </>
           )}
           <Button variant="green" onClick={() => setEditing("new")}>+ New Play</Button>
         </div>

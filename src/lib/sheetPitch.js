@@ -59,7 +59,7 @@ export function sheetPitch(slug, tag) {
     case "plays":
       return {
         lead: "Draw it once, print it every week.",
-        text: "The Coach's Playbook is a dry-erase board on your phone: draw your plays, save them, print them, and players open them on your team's own site.",
+        text: "The Coach's Playbook is a dry-erase board on your phone: draw your plays, save them, and print them as a numbered play sheet or as wristband cards cut to size. Players open them on your team's own site.",
       };
     case "lineup":
       return {

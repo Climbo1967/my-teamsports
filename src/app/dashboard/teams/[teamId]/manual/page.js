@@ -183,6 +183,7 @@ export default async function ManualPage({ params }) {
               <Step><strong>Organize:</strong> file each play under a category that fits your sport (for example Offense / Defense / Special Teams for football, or Set Piece for soccer), and reorder plays with the ↑ / ↓ arrows. Category filter chips appear once you have plays in more than one category.</Step>
               <Step><strong>Share or keep private:</strong> each play has an &quot;On team site / Hidden&quot; toggle. Plays are visible to your team by default so players can study them; flip any play to Hidden to keep it off the public site.</Step>
               <Step><strong>Print:</strong> print a single play or your full playbook as clean sheets for practice or the sideline.</Step>
+              <Step><strong>Play sheet and wristband cards:</strong> &quot;Play sheet&quot; puts up to 12 plays on a page, each with its drawing and a number. &quot;Wristband cards&quot; prints the same plays as insert cards at real size (standard 4.5 &times; 2.5 in or youth 3.5 &times; 2.25 in), as small drawings or as a list of numbers and names, with as many copies as you have players. The numbers follow your playbook order (the ↑ / ↓ arrows), so the number you call is the same on the sheet and on the wrist. Print at 100% and cut on the dashed lines.</Step>
             </ul>
             <p className="text-slate-400">The Play Board is available for every sport except &quot;Other.&quot;</p>
           </Section>

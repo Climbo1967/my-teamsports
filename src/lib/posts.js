@@ -5588,7 +5588,7 @@ export const posts = [
       "Pre-sized insert cards that actually fit the wristband, a 12-play numbering system, and how to call plays without a huddle.",
     tag: "Football",
     date: "2026-08-03",
-    updated: "2026-10-12",
+    updated: "2026-12-31",
     readingTime: "5 min read",
     keywords: ["football play wristband template", "qb wristband template", "printable football play wristband", "flag football wristband plays", "wrist coach insert template"],
     body: [
@@ -5601,7 +5601,7 @@ export const posts = [
       { h2: "Wristbands are a flag football cheat code" },
       { p: "No huddle means more plays per game, and more plays per game means more touches per kid — which is the whole point of flag. Put the wristband on every player, not just the quarterback, and your team can line up and snap in ten seconds. Most flag leagues allow them; check yours, then enjoy running twice the offense of the team across the field." },
       { h2: "Filling it in without losing your evenings" },
-      { p: "Use the master sheet in the PDF to lock your twelve plays once — number, formation, play name, and when you'd call it. Then copying the cards is a five-minute job. If you run your team on My-Team Sports, the Coach's Playbook lets you draw the plays themselves on a proper field and print clean diagrams — your wristband calls the number, your printed playbook shows every kid their route." },
+      { p: "Use the master sheet in the PDF to lock your twelve plays once — number, formation, play name, and when you'd call it. Then copying the cards is a five-minute job. If you run your team on My-Team Sports, the Coach's Playbook lets you draw the plays themselves on a proper field, then prints them as wristband cards in both sizes and as a numbered play sheet, so the number you call is the same on the wrist and on your clipboard." },
     ],
     related: [
       { href: "/blog/flag-football-play-sheet-template", label: "Flag Football Play Sheet", note: "Ready-made plays to put on the wristband" },
@@ -6144,7 +6144,7 @@ export const posts = [
       "Draw your 8 plays, then cut out wristband cards your QB reads on the field. Free printable for 5v5 and 7v7 flag.",
     tag: "Flag Football",
     date: "2026-07-10",
-    updated: "2026-07-10",
+    updated: "2026-12-31",
     readingTime: "5 min read",
     keywords: ["flag football play sheet template", "flag football wristband template", "flag football plays printable", "flag football play card"],
     body: [
@@ -6162,7 +6162,7 @@ export const posts = [
         "Keep a spare printed sheet in your bag; wristbands walk off with kids' gear constantly.",
       ] },
       { h2: "Or draw them digitally" },
-      { p: "If you would rather skip the pencil, the Coach's Playbook in My-Team Sports gives you a digital field for flag football — drop your five or seven players, draw the routes, save the play to your team, and print clean sheets for game day. Players can even study the plays from the team site during the week." },
+      { p: "If you would rather skip the pencil, the Coach's Playbook in My-Team Sports gives you a digital field for flag football — drop your five or seven players, draw the routes and save the play to your team. It prints a numbered play sheet and wristband cards sized for a QB wristband, with the numbers already matched. Players can even study the plays from the team site during the week." },
     ],
     related: [
       { href: "/blog/flag-football-practice-plan-template", label: "Flag Football Practice Plan", note: "Free 60-minute template" },
