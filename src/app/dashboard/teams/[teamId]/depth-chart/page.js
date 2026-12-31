@@ -17,6 +17,7 @@ import { confirmDialog } from "@/components/confirm";
 import {
   DEPTH, MAX_POSITIONS, templateFor, blankChart, cleanChart, notPlaced, isUntouched, playerLabel, unitName, newPositionId,
 } from "@/lib/depthChart";
+import DepthNav from "./DepthNav";
 
 export default function DepthChartPage({ params }) {
   const { teamId } = use(params);
@@ -128,6 +129,8 @@ export default function DepthChartPage({ params }) {
 
   return (
     <div className="max-w-4xl">
+      <DepthNav teamId={teamId} current="chart" />
+
       <div className="flex flex-wrap items-start justify-between gap-3 mb-5">
         <div className="min-w-[220px] flex-1">
           <h2 className="text-xl font-bold mb-1">📊 Depth chart</h2>

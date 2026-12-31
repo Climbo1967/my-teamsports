@@ -10,7 +10,7 @@
 // Every claim here is something the app does for every sport: roster, schedule
 // with RSVPs, live score, stats entered once with totals worked out, the
 // Coach's Playbook (draw, save, print), a scouting report per opponent (the
-// Scouting tab), a depth chart (the Depth Chart tab), and the AI assistant coach (the Coach
+// Scouting tab), a depth chart and a rotation plan (the Depth Chart tab), and the AI assistant coach (the Coach
 // add-on) writing practice plans and game plans. Keep it that
 // way: do not promise a feature that only one sport has.
 
@@ -25,6 +25,7 @@ const KINDS = [
   ["plan", /game-plan/],
   ["plays", /wristband|play-sheet/],
   ["depth", /depth-chart/],
+  ["rotation", /rotation-chart|substitution-rotation/],
   ["lineup", /lineup|depth-chart|rotation|roster|line-chart|shift-chart|formation|substitution|positions/],
 ];
 
@@ -66,6 +67,11 @@ export function sheetPitch(slug, tag) {
       return {
         lead: "Tired of rewriting this every week?",
         text: "The same depth chart is in the app: pick players from your roster for each position, three deep, change it in a tap and print it on one page. Your other coaches always see the current one.",
+      };
+    case "rotation":
+      return {
+        lead: "Rather not do the math every week?",
+        text: "The same rotation plan is in the app: tap who plays each part of the game, and every player's total adds itself up. One tap fills in a fair plan from your roster, and it prints on one page.",
       };
     case "lineup":
       return {

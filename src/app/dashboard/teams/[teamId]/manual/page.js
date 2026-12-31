@@ -104,6 +104,7 @@ export default async function ManualPage({ params }) {
               <Step><strong>Fit it to how you play:</strong> the chart starts with the standard positions for your sport (football has offense, defense and special teams; hockey has lines). Rename any position, remove the ones you don&apos;t use, and add your own with &quot;Add position&quot;.</Step>
               <Step><strong>Nobody left out:</strong> under each group the chart lists the players who don&apos;t have a spot there yet.</Step>
               <Step><strong>Print:</strong> one page for your clipboard. It saves as you go, and your other coaches see the same chart. Parents and players never see it.</Step>
+              <Step><strong>Rotation plan:</strong> the second view on the same tab decides who plays each part of the game. Set how many parts the game has (quarters, half-quarters, innings, periods) and how many players are in at once, then tap a box to put a player in. Each player&apos;s total and the count for each part add themselves up, and anyone not playing is listed in red. &quot;Fill evenly&quot; writes a fair plan in one tap, starting with the first players on your roster; change it from there and print it.</Step>
             </ul>
           </Section>
 
