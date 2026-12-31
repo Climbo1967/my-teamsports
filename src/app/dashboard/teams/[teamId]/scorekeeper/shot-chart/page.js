@@ -212,7 +212,7 @@ export default function ShotChartsPage({ params }) {
             <div className="mt-10 pt-8 border-t border-white/10" id="shot-season">
               <h3 className="text-lg font-bold mb-1">Season so far</h3>
               <p className="text-slate-400 text-sm mb-4">
-                Every charted game added together: {season.att} shots in {gamesCharted} game{gamesCharted === 1 ? "" : "s"}, {season.made} made ({pctText(season.made, season.att)}).
+                Every charted game added together: {season.att} shot{season.att === 1 ? "" : "s"} in {gamesCharted} game{gamesCharted === 1 ? "" : "s"}, {season.made} made ({pctText(season.made, season.att)}).
               </p>
               <div className="grid md:grid-cols-2 gap-6 items-start">
                 <div className="max-w-[520px]">
